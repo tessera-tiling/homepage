@@ -42,7 +42,7 @@ const m = (key: string) => t(locale, key as MessageKey);
     display: flex;
     align-items: center;
     gap: 1rem 2rem;
-    max-width: 1400px;
+    max-width: 1280px;
     margin-inline: auto;
     padding-inline: clamp(1rem, 3vw, 2rem);
   }
@@ -52,5 +52,9 @@ const m = (key: string) => t(locale, key as MessageKey);
   p + nav { margin-left: 0; }
   nav a { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.5rem; color: var(--color-text-muted); text-decoration: none; }
   nav a:hover { color: var(--color-link); }
-  @media (max-width: 640px) { .inner { align-items: flex-start; flex-direction: column; } nav { margin-left: 0; } }
+  @media (max-width: 640px) {
+    .inner { align-items: flex-start; flex-direction: column; }
+    nav { margin-left: 0; }
+    nav a { min-height: 2.5rem; }
+  }
 </style>

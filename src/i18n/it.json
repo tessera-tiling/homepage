@@ -251,5 +251,13 @@
   "landing.feature11.title": "Menu nella tray e HUD su schermo",
   "landing.feature11.body": "Cambia layout o metti in pausa e riprendi l'affiancamento dalla tray nativa di sistema. Un HUD traslucido e notifiche native confermano le modifiche, con conteggio finestre opzionale.",
   "landing.feature12.title": "Config YAML e diagnostica CLI",
-  "landing.feature12.body": "Modifica un file YAML commentato che preserva le chiavi sconosciute o parti dal modello completo. Ispeziona lo stato con --debug-info e debug windows/apps, e controlla il servizio."
+  "landing.feature12.body": "Modifica un file YAML commentato che preserva le chiavi sconosciute o parti dal modello completo. Ispeziona lo stato con --debug-info e debug windows/apps, e controlla il servizio.",
+  "download.prereleaseNotice": "Non è ancora stata pubblicata alcuna release pacchettizzata. Puoi compilare dal codice sorgente qui sotto o seguire la guida all'installazione.",
+  "download.releaseNotes": "Note di rilascio",
+  "download.checksums": "Somme di controllo (SHA256SUMS)",
+  "download.verify": "Verifica il download",
+  "download.packagePage": "Pagina del pacchetto",
+  "docs.loading": "Caricamento…",
+  "docs.searchError": "La ricerca non è disponibile al momento.",
+  "docs.resultsCount": "{n} risultati"
 }

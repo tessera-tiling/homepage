@@ -44,11 +44,30 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
   function setNav(open: boolean, restoreFocus = false) {
     button.setAttribute('aria-expanded', String(open));
     nav.toggleAttribute('data-open', open);
-    if (!open && restoreFocus) button.focus();
+    if (open) {
+      languages.open = false;
+      document.dispatchEvent(new CustomEvent('tessera:menu-open', { detail: { source: 'nav' } }));
+    } else if (restoreFocus) {
+      button.focus();
+    }
   }
 
   button.hidden = false;
   button.addEventListener('click', () => setNav(button.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setNav(false);
+  });
+  languages.addEventListener('toggle', () => {
+    if (languages.open) {
+      setNav(false);
+      document.dispatchEvent(new CustomEvent('tessera:menu-open', { detail: { source: 'language' } }));
+    }
+  });
+  document.addEventListener('tessera:menu-open', (event) => {
+    const source = (event as CustomEvent<{ source: string }>).detail?.source;
+    if (source !== 'nav' && nav.hasAttribute('data-open')) setNav(false);
+    if (source !== 'language' && languages.open) languages.open = false;
+  });
   narrow.addEventListener('change', () => setNav(false));
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
@@ -89,7 +108,7 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
     align-items: center;
     gap: .5rem 1rem;
     min-height: var(--header-h, 3.75rem);
-    max-width: 1400px;
+    max-width: 1280px;
     margin-inline: auto;
     padding-inline: clamp(1rem, 3vw, 2rem);
   }
@@ -121,8 +140,10 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
   .nav-toggle {
     display: none;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     border: 0;
     border-radius: var(--radius-m);

@@ -251,5 +251,13 @@
   "landing.feature11.title": "Menú en bandeja y HUD en pantalla",
   "landing.feature11.body": "Cambia de diseño o pausa y reanuda el mosaico desde la bandeja nativa del sistema. Un HUD translúcido y notificaciones nativas confirman los cambios, con conteo opcional de ventanas.",
   "landing.feature12.title": "Configuración YAML y diagnóstico CLI",
-  "landing.feature12.body": "Edita un YAML comentado que conserva claves desconocidas o parte de la plantilla de ejemplo completa. Inspecciona el estado con --debug-info y debug windows/apps, y controla el servicio."
+  "landing.feature12.body": "Edita un YAML comentado que conserva claves desconocidas o parte de la plantilla de ejemplo completa. Inspecciona el estado con --debug-info y debug windows/apps, y controla el servicio.",
+  "download.prereleaseNotice": "Aún no se ha publicado ningún lanzamiento empaquetado. Puedes compilar desde el código fuente más abajo o seguir la guía de instalación.",
+  "download.releaseNotes": "Notas de la versión",
+  "download.checksums": "Sumas de verificación (SHA256SUMS)",
+  "download.verify": "Verificar descarga",
+  "download.packagePage": "Página del paquete",
+  "docs.loading": "Cargando…",
+  "docs.searchError": "La búsqueda no está disponible en este momento.",
+  "docs.resultsCount": "{n} resultados"
 }

@@ -251,5 +251,13 @@
   "landing.feature11.title": "系统托盘菜单与屏幕 HUD",
   "landing.feature11.body": "通过原生系统托盘快速切换布局或暂停/恢复平铺。半透明屏幕 HUD 与原生通知会确认更改，并支持可选的窗口计数。",
   "landing.feature12.title": "YAML 配置与 CLI 诊断",
-  "landing.feature12.body": "编辑带注释且保留未知键的 YAML 配置，或从完整示例模板开始。使用 --debug-info 和 debug windows/apps 检查状态，并控制后台服务。"
+  "landing.feature12.body": "编辑带注释且保留未知键的 YAML 配置，或从完整示例模板开始。使用 --debug-info 和 debug windows/apps 检查状态，并控制后台服务。",
+  "download.prereleaseNotice": "尚未发布打包版本。您可以按下方说明从源码构建，或参考安装指南。",
+  "download.releaseNotes": "发布说明",
+  "download.checksums": "校验和 (SHA256SUMS)",
+  "download.verify": "验证下载",
+  "download.packagePage": "软件包页面",
+  "docs.loading": "加载中…",
+  "docs.searchError": "搜索暂时不可用。",
+  "docs.resultsCount": "{n} 条结果"
 }

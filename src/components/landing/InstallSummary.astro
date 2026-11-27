@@ -8,7 +8,7 @@ const { locale } = Astro.props;
 const m = (key: string, vars = {}) => t(locale, key as MessageKey, vars);
 const active = channels.filter((c) => c.released);
 ---
-<section class="features shell" aria-labelledby="install-title">
+<section class="install-summary shell" aria-labelledby="install-title">
   <h2 id="install-title">{m('install.title')}</h2>
   <div class="os">
   <p>{active.length > 0 ? m('install.available', { channels: active.map((c) => (c.kind === 'source' ? m('install.source') : c.label)).join(', ') }) : m('install.soon')}</p>
@@ -17,6 +17,9 @@ const active = channels.filter((c) => c.released);
 </section>
 
 <style>
+  .install-summary {
+    padding-block: 40px 80px;
+  }
   .os {
     display: grid;
     gap: var(--space-3);

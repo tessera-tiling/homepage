@@ -251,5 +251,13 @@
   "landing.feature11.title": "Tray menu & on-screen HUD",
   "landing.feature11.body": "Switch layouts or pause and resume tiling from the native system tray. A translucent on-screen HUD and native notifications confirm changes, with an optional window count.",
   "landing.feature12.title": "YAML config & CLI diagnostics",
-  "landing.feature12.body": "Edit a commented YAML config that preserves unknown keys, or start from the full example template. Inspect state with --debug-info and debug windows or apps, and control the background service."
+  "landing.feature12.body": "Edit a commented YAML config that preserves unknown keys, or start from the full example template. Inspect state with --debug-info and debug windows or apps, and control the background service.",
+  "download.prereleaseNotice": "No packaged release has been published yet. You can build from source below or follow the install guide.",
+  "download.releaseNotes": "Release notes",
+  "download.checksums": "Checksums (SHA256SUMS)",
+  "download.verify": "Verify download",
+  "download.packagePage": "Package page",
+  "docs.loading": "Loading…",
+  "docs.searchError": "Search is unavailable right now.",
+  "docs.resultsCount": "{n} results"
 }

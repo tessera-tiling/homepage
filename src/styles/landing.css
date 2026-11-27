@@ -32,7 +32,8 @@ a {
 
 a:focus-visible,
 summary:focus-visible,
-button:focus-visible {
+button:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 4px
 }
@@ -64,12 +65,12 @@ h1 {
 
 h2 {
   overflow-wrap: break-word;
-  font-size: clamp(2.3rem, 4vw, 3.8rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.75rem);
   margin: 0 0 var(--space-8)
 }
 
 .shell {
-  width: min(var(--shell), calc(100% - 64px));
+  width: min(1280px, calc(100% - 64px));
   margin-inline: auto
 }
 
@@ -236,7 +237,11 @@ h2 {
 }
 
 .motion-toggle {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   margin: 0;
   padding: .3rem .7rem;
   border: 1px solid var(--color-stage-caption);

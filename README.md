@@ -2,7 +2,7 @@
 
 The Astro site builds its documentation from the Markdown pages in `wiki/`.
 `wiki/` is a git submodule of the Tessera wiki repository
-(`git@github.com:fabioluciano/tessera.wiki.git`, branch `launch` until `SITE-20`).
+(`git@github.com:fabioluciano/tessera.wiki.git`, branch `launch`).
 English is the reference; translated wiki pages use `<locale>--<page>.md`.
 Links to an untranslated page go to the English page.
 
@@ -37,6 +37,16 @@ otherwise `Configure Pages`, `Upload site` and `deploy` are skipped.
 The `CNAME` file prepares `tesseratilling.app`; a working deployment also
 requires a configured GitHub Pages site, domain verification and DNS. The file
 itself does not change external settings or prove publication.
+
+## Sync releases
+
+`.github/workflows/sync-release.yml` keeps `src/data/release.json` and `src/data/channels.json` aligned with the latest published GitHub release of `fabioluciano/tessera`:
+
+- `src/data/release.json` stores `{ version, date, url, notes_url }`, where `url` is the GitHub release asset download base and `notes_url` is the release notes page.
+- `src/data/channels.json` lists download and installation channels (`artifact`, `thirdparty`, `source`) rendered on `/<locale>/download`.
+- Runs every 6 hours via `schedule`, on `repository_dispatch` (`tessera-release`), or manually via `workflow_dispatch`.
+- Executes `node scripts/sync-release.mjs`, runs `npm run check`, and opens or updates a PR (`release/sync-v<version>`) when a new release or asset changes.
+- Verify the sync logic locally with `npm run test:sync`.
 
 ## Assets copied from the app repo
 

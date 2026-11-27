@@ -22,7 +22,14 @@ const layouts = Object.entries(files)
 <section class="gallery shell" aria-labelledby="gallery-title" data-claim="A-02">
   <h2 id="gallery-title">{m('gallery.title')}</h2>
   <p class="gallery-count">{m('gallery.count', { n: layouts.length })}</p>
-  <button class="gallery-toggle" type="button" hidden aria-pressed="false">{m('gallery.toggle')}</button>
+  <button
+    class="gallery-toggle"
+    type="button"
+    hidden
+    aria-pressed="false"
+    data-play={m('docs.play')}
+    data-pause={m('docs.pause')}
+  >{m('gallery.toggle')}</button>
   <ul class="gallery-grid" role="list">
     {layouts.map((l) => (
       <li class="gallery-item" data-layout={l.name}>
@@ -39,14 +46,28 @@ const layouts = Object.entries(files)
   .gallery { padding-block: 40px 80px; }
   .gallery-count { color: var(--color-text-muted); }
   .gallery-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
     min-block-size: 44px;
     padding-inline: var(--space-4);
     border: 1px solid var(--color-border-control);
     border-radius: var(--radius-s);
-    background: transparent;
+    background: var(--color-surface);
     color: inherit;
     font: inherit;
+    font-weight: 600;
     cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .gallery-toggle:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-brand);
+  }
+  .gallery-toggle[aria-pressed="true"] {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-on-brand);
   }
   .gallery-grid {
     display: grid;
@@ -74,6 +95,7 @@ const layouts = Object.entries(files)
         else { s.pauseAnimations(); s.setCurrentTime(STILL); }
       }
       toggle.setAttribute('aria-pressed', String(playing));
+      toggle.textContent = playing ? (toggle.dataset.pause ?? 'Pause animations') : (toggle.dataset.play ?? 'Play animations');
     };
     toggle.addEventListener('click', () => { playing = !playing; apply(); });
     toggle.hidden = false;

@@ -251,5 +251,13 @@
   "landing.feature11.title": "Tray-Menü & Bildschirm-HUD",
   "landing.feature11.body": "Wechseln Sie Layouts oder pausieren Sie das Kacheln über das native Tray-Menü. Ein transparentes HUD und native Benachrichtigungen bestätigen Änderungen, optional mit Fensteranzahl.",
   "landing.feature12.title": "YAML-Konfiguration & CLI-Diagnose",
-  "landing.feature12.body": "Bearbeiten Sie eine kommentierte YAML-Datei, die unbekannte Schlüssel bewahrt, oder nutzen Sie die vollständige Vorlage. Prüfen Sie den Zustand mit --debug-info sowie debug windows/apps und steuern Sie den Dienst."
+  "landing.feature12.body": "Bearbeiten Sie eine kommentierte YAML-Datei, die unbekannte Schlüssel bewahrt, oder nutzen Sie die vollständige Vorlage. Prüfen Sie den Zustand mit --debug-info sowie debug windows/apps und steuern Sie den Dienst.",
+  "download.prereleaseNotice": "Es wurde noch keine paketierte Version veröffentlicht. Sie können unten aus dem Quellcode kompilieren oder der Installationsanleitung folgen.",
+  "download.releaseNotes": "Versionshinweise",
+  "download.checksums": "Prüfsummen (SHA256SUMS)",
+  "download.verify": "Download überprüfen",
+  "download.packagePage": "Paketseite",
+  "docs.loading": "Wird geladen…",
+  "docs.searchError": "Die Suche ist derzeit nicht verfügbar.",
+  "docs.resultsCount": "{n} Ergebnisse"
 }

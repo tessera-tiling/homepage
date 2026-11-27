@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { t, type Locale, type MessageKey } from '../../i18n';
 import { docPath } from '../../lib/wiki-pages';
+import Icon from '../shell/Icon.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -47,7 +48,7 @@ const cards = await Promise.all(([
       return (
         <li class="feature" data-claim={c.claim}>
           <svg viewBox={svg.viewBox} width="32" height="32" aria-hidden="true" focusable="false" set:html={svg.body} />
-          <h3><a href={c.href}>{m(`landing.feature${c.n}.title`, c.vars)}</a></h3>
+          <h3><a href={c.href}>{m(`landing.feature${c.n}.title`, c.vars)}<Icon class="arrow" name="arrow" size={16} /></a></h3>
           <p>{m(`landing.feature${c.n}.body`, c.vars)}</p>
         </li>
       );
@@ -56,10 +57,43 @@ const cards = await Promise.all(([
 </section>
 
 <style>
-  .feature svg { color: var(--color-text); }
+  .feature {
+    position: relative;
+    transition: transform .2s var(--ease), box-shadow .2s, border-color .2s;
+  }
+  .feature:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-1);
+    border-color: var(--color-border-control);
+  }
+  .feature > svg { color: var(--color-text); }
   .feature h3 { margin: var(--space-3) 0; }
   .feature a { color: inherit; }
-  .feature h3 a { text-decoration: underline; text-underline-offset: .18em; }
-  .feature h3 a:hover { color: var(--color-link); }
+  .feature h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    text-decoration: none;
+  }
+  .feature h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .feature h3 a:hover,
+  .feature:hover h3 a { color: var(--color-link); }
+  .feature h3 a .arrow {
+    flex: none;
+    color: var(--color-link);
+    transition: transform .2s var(--ease);
+  }
+  .feature:hover h3 a .arrow { transform: translateX(3px); }
   .feature p { margin: 0; color: var(--color-text-muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .feature,
+    .feature h3 a .arrow { transition: none; }
+    .feature:hover,
+    .feature:hover h3 a .arrow { transform: none; }
+  }
 </style>

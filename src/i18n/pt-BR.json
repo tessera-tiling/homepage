@@ -251,5 +251,13 @@
   "landing.feature11.title": "Menu na bandeja e HUD na tela",
   "landing.feature11.body": "Troque layouts ou pause e retome a organização pela bandeja nativa do sistema. Um HUD translúcido e notificações nativas confirmam as mudanças, com contagem opcional de janelas.",
   "landing.feature12.title": "Configuração YAML e diagnóstico CLI",
-  "landing.feature12.body": "Edite um YAML comentado que preserva chaves desconhecidas ou comece pelo modelo de exemplo completo. Inspecione o estado com --debug-info e debug windows/apps, e controle o serviço em segundo plano."
+  "landing.feature12.body": "Edite um YAML comentado que preserva chaves desconhecidas ou comece pelo modelo de exemplo completo. Inspecione o estado com --debug-info e debug windows/apps, e controle o serviço em segundo plano.",
+  "download.prereleaseNotice": "Nenhuma versão empacotada foi publicada ainda. Você pode compilar do código-fonte abaixo ou seguir o guia de instalação.",
+  "download.releaseNotes": "Notas de lançamento",
+  "download.checksums": "Somas de verificação (SHA256SUMS)",
+  "download.verify": "Verificar download",
+  "download.packagePage": "Página do pacote",
+  "docs.loading": "Carregando…",
+  "docs.searchError": "A busca está indisponível no momento.",
+  "docs.resultsCount": "{n} resultados"
 }

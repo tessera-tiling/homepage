@@ -86,10 +86,10 @@ const cards = await Promise.all(
     border: 1px solid var(--color-border);
     border-radius: var(--radius-l);
   }
-  .pbody { display: grid; align-content: start; flex: 1; gap: var(--space-3); padding: var(--space-5); }
+  .pbody { display: flex; flex-direction: column; flex: 1; gap: var(--space-3); padding: var(--space-5); }
   .platform p, .platform dl { margin: 0; }
   .state {
-    justify-self: start;
+    align-self: flex-start;
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-s);
     font-size: var(--text-sm);
@@ -105,5 +105,5 @@ const cards = await Promise.all(
   /* CJK: phrase breaks; break-word keeps kana/latin words whole unless a lone token overflows. */
   :global(:lang(ja)) dd, :global(:lang(zh)) dd { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
   @supports not (word-break: auto-phrase) { :global(:lang(ja)) dd { word-break: keep-all; } }
-  a { display: inline-block; padding-block: var(--space-1); color: var(--color-link); text-decoration: underline; }
+  a { display: inline-block; margin-top: auto; align-self: flex-start; padding-block: var(--space-1); color: var(--color-link); text-decoration: underline; }
 </style>

@@ -1,0 +1,84 @@
+name: Sync latest release
+
+on:
+  schedule:
+    # Poll fabioluciano/tessera every 6 hours so new releases appear automatically.
+    - cron: '0 */6 * * *'
+  repository_dispatch:
+    types: [tessera-release]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the site and the wiki submodule
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: true
+
+      - name: Update wiki submodule
+        run: git submodule update --init --remote wiki
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.0
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync release metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-release.mjs
+
+      - name: Check for release changes
+        id: diff
+        run: |
+          if git diff --quiet -- src/data/release.json src/data/channels.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            VERSION="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/data/release.json','utf8')).version)")"
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify site build and checks
+        if: steps.diff.outputs.changed == 'true'
+        run: npm run check
+
+      - name: Create or update release sync PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.diff.outputs.version }}
+        run: |
+          BRANCH="release/sync-v${VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/data/release.json src/data/channels.json
+          git commit -m "chore(release): sync Tessera v${VERSION}"
+          git push --force-with-lease origin "$BRANCH"
+
+          if gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then
+            echo "Open PR already exists for $BRANCH"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(release): sync Tessera v${VERSION}" \
+              --body "Automatically synced \`src/data/release.json\` and \`src/data/channels.json\` from the published GitHub release \`v${VERSION}\` of \`fabioluciano/tessera\`. All site build, i18n, link, and wiki checks passed."
+          fi

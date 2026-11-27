@@ -14,6 +14,16 @@ const nearestHeading = (el: Element) => {
   return (heading ?? document.querySelector('.docs-article h1'))?.textContent?.replace(/#$/, '').trim();
 };
 
+const syncScrollableFocus = (el: HTMLElement) => {
+  if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+  else el.removeAttribute('tabindex');
+};
+const scrollObserver = typeof ResizeObserver !== 'undefined'
+  ? new ResizeObserver((entries) => {
+      for (const entry of entries) syncScrollableFocus(entry.target as HTMLElement);
+    })
+  : undefined;
+
 // --- Tables: scroll inside a focusable, named region instead of the page -------------------
 for (const table of document.querySelectorAll<HTMLTableElement>('.docs-article table')) {
   const region = document.createElement('div');
@@ -23,7 +33,8 @@ for (const table of document.querySelectorAll<HTMLTableElement>('.docs-article t
   if (label) region.setAttribute('aria-label', label);
   table.replaceWith(region);
   region.append(table);
-  if (table.scrollWidth > region.clientWidth) region.tabIndex = 0;
+  syncScrollableFocus(region);
+  scrollObserver?.observe(region);
 }
 
 // --- Code blocks: header with language and copy button -------------------------------------
@@ -65,7 +76,8 @@ for (const pre of document.querySelectorAll<HTMLPreElement>('.docs-article pre')
   header.append(language, button, status);
   pre.replaceWith(wrapper);
   wrapper.append(header, pre);
-  if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0;
+  syncScrollableFocus(pre);
+  scrollObserver?.observe(pre);
 }
 
 // --- Mermaid diagrams: lazy-loaded progressive enhancement ---------------------------------
@@ -84,7 +96,8 @@ if (mermaidBlocks.length > 0) {
       figure.setAttribute('aria-label', nearestHeading(pre) || 'Diagram');
       figure.append(pre.cloneNode(true));
       pre.replaceWith(figure);
-      if (figure.scrollWidth > figure.clientWidth) figure.tabIndex = 0;
+      syncScrollableFocus(figure);
+      scrollObserver?.observe(figure);
       diagrams.push({ figure, source, id: `tessera-mermaid-${index}` });
     });
 
@@ -149,8 +162,7 @@ if (mermaidBlocks.length > 0) {
           } catch {
             // Keep the original <pre> fallback visible if rendering fails.
           }
-          if (item.figure.scrollWidth > item.figure.clientWidth) item.figure.tabIndex = 0;
-          else item.figure.removeAttribute('tabindex');
+          syncScrollableFocus(item.figure);
         }
       });
       return renderQueue;
@@ -202,13 +214,22 @@ function setMenu(open: boolean, restoreFocus = false) {
   body.classList.toggle('menu-open', open);
   syncSidebarVisibility();
   if (main) main.inert = open && narrow.matches;
-  if (open) sidebar.querySelector<HTMLElement>('a[aria-current], a')?.focus();
-  else if (restoreFocus) menuButton.focus();
+  if (open) {
+    document.dispatchEvent(new CustomEvent('tessera:menu-open', { detail: { source: 'sidebar' } }));
+    sidebar.querySelector<HTMLElement>('a[aria-current], a')?.focus();
+  } else if (restoreFocus) {
+    menuButton.focus();
+  }
 }
 menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
 document.querySelector('[data-backdrop]')?.addEventListener('click', () => setMenu(false, true));
+document.querySelector('[data-sidebar-close]')?.addEventListener('click', () => setMenu(false, true));
 sidebar?.addEventListener('click', (event) => { if ((event.target as HTMLElement).closest('a')) setMenu(false); });
 narrow.addEventListener('change', () => setMenu(false));
+document.addEventListener('tessera:menu-open', (event) => {
+  const source = (event as CustomEvent<{ source: string }>).detail?.source;
+  if (source !== 'sidebar' && body.classList.contains('menu-open')) setMenu(false);
+});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false, true);
 });
@@ -249,9 +270,15 @@ if (dialog && input && list && status) {
   let active = -1;
 
   const load = () => loading ??= fetch(data.searchUrl ?? '')
-    .then((response) => response.json() as Promise<SearchRow[]>)
+    .then((response) => {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json() as Promise<SearchRow[]>;
+    })
     .then((json) => { rows = json.map((row) => ({ row, title: fold(row[1]), heading: fold(row[2]), haystack: fold(`${row[1]} ${row[2]} ${row[4]}`) })); })
-    .catch(() => { loading = undefined; });
+    .catch(() => {
+      loading = undefined;
+      status.textContent = data.searchError ?? 'Could not load search index.';
+    });
 
   const setActive = (index: number) => {
     const items = [...list.children] as HTMLElement[];
@@ -318,7 +345,10 @@ if (dialog && input && list && status) {
       li.addEventListener('pointermove', () => { if (active !== i) setActive(i); });
       list.append(li);
     });
-    status.textContent = hits.length === 0 ? data.noResults ?? '' : `${hits.length} ${hits.length === 1 ? 'result' : 'results'}`;
+    const countTemplate = data.resultsCount ?? '{n} results';
+    status.textContent = hits.length === 0
+      ? data.noResults ?? 'No results'
+      : countTemplate.replace(/\{n\}/g, String(hits.length));
     input.setAttribute('aria-expanded', String(hits.length > 0));
     setActive(hits.length > 0 ? 0 : -1);
   };
@@ -326,7 +356,8 @@ if (dialog && input && list && status) {
   const open = () => {
     if (!dialog.open) dialog.showModal();
     input.select();
-    void load()?.then(render);
+    if (!rows && !loading) status.textContent = data.loading ?? 'Loading…';
+    void load()?.then(() => { if (rows) render(); });
   };
   document.querySelectorAll('[data-search-open]').forEach((button) => button.addEventListener('click', open));
   document.addEventListener('keydown', (event) => {
@@ -347,7 +378,7 @@ if (dialog && input && list && status) {
   });
   list.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { input.value = ''; render(); });
+  dialog.addEventListener('close', () => { input.value = ''; render(); status.textContent = ''; });
   if (/Mac|iPhone|iPad/.test(navigator.platform)) {
     document.querySelectorAll('.search-btn kbd').forEach((kbd) => { kbd.textContent = '⌘ K'; });
   }

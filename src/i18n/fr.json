@@ -251,5 +251,13 @@
   "landing.feature11.title": "Menu de zone de notification et HUD",
   "landing.feature11.body": "Changez de disposition ou suspendez le pavage depuis la zone de notification native. Un HUD translucide et des notifications natives confirment les changements, avec compteur de fenêtres en option.",
   "landing.feature12.title": "Config YAML et diagnostics CLI",
-  "landing.feature12.body": "Modifiez un fichier YAML commenté qui préserve les clés inconnues, ou partez du modèle complet. Inspectez l'état avec --debug-info et debug windows/apps, et contrôlez le service."
+  "landing.feature12.body": "Modifiez un fichier YAML commenté qui préserve les clés inconnues, ou partez du modèle complet. Inspectez l'état avec --debug-info et debug windows/apps, et contrôlez le service.",
+  "download.prereleaseNotice": "Aucune version empaquetée n'a encore été publiée. Vous pouvez compiler depuis les sources ci-dessous ou suivre le guide d'installation.",
+  "download.releaseNotes": "Notes de version",
+  "download.checksums": "Sommes de contrôle (SHA256SUMS)",
+  "download.verify": "Vérifier le téléchargement",
+  "download.packagePage": "Page du paquet",
+  "docs.loading": "Chargement…",
+  "docs.searchError": "La recherche est indisponible pour le moment.",
+  "docs.resultsCount": "{n} résultats"
 }

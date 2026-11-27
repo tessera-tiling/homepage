@@ -75,8 +75,10 @@ kbd {
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 0;
   border-radius: var(--radius-m);
@@ -101,7 +103,7 @@ kbd {
   align-items: center;
   gap: .6rem;
   min-width: 11rem;
-  height: 2.25rem;
+  min-height: 2.75rem;
   padding: 0 .5rem 0 .75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-m);
@@ -149,6 +151,12 @@ kbd {
   overscroll-behavior: contain;
   padding-block: 1.75rem 2rem;
   scrollbar-width: thin;
+}
+
+.sidebar-head {
+  display: none;
+  justify-content: flex-end;
+  margin-bottom: .5rem;
 }
 
 .nav-group+.nav-group {
@@ -414,6 +422,12 @@ kbd {
   opacity: 1;
 }
 
+@media (hover: none) {
+  .docs-article .anchor {
+    opacity: .45;
+  }
+}
+
 .docs-article .anchor:hover {
   color: var(--color-link);
 }
@@ -507,7 +521,10 @@ kbd {
 .docs-article th:first-child,
 .docs-article td:first-child {
   font-weight: 600;
-  white-space: nowrap;
+}
+
+.docs-article td:first-child {
+  overflow-wrap: break-word;
 }
 
 .docs-article td code {
@@ -963,8 +980,8 @@ kbd {
 /* ---- Search palette -------------------------------------------------------------------- */
 .search-dialog {
   width: min(40rem, calc(100% - 2rem));
-  max-height: min(34rem, calc(100vh - 8rem));
-  margin: 10vh auto auto;
+  max-height: min(34rem, calc(100dvh - 8rem));
+  margin: 10dvh auto auto;
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-l);
@@ -1013,9 +1030,15 @@ kbd {
   display: none;
 }
 
-.search-input .icon-btn {
+.search-input .search-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
   width: auto;
-  padding: 0 .3rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 .55rem;
 }
 
 #search-results {
@@ -1108,14 +1131,26 @@ kbd {
   }
 
   .search-btn {
-    min-width: 0;
-    width: 2.25rem;
+    min-width: 2.75rem;
+    width: 2.75rem;
     padding: 0;
     justify-content: center;
   }
 }
 
 @media (max-width: 640px) {
+  .search-input .search-close {
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .search-input .search-close kbd {
+    display: none;
+  }
+
+  .js .sidebar-head {
+    display: flex;
+  }
   .docs-shell {
     grid-template-columns: minmax(0, 1fr);
   }

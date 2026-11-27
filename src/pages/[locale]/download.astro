@@ -49,7 +49,7 @@ const claimKeys: Record<string, string> = {
 };
 const claim = (c: (typeof channels)[number]) => (c.kind === 'source' ? m('download.claim.source') : claimKeys[c.claim] ? m(`download.claim.${claimKeys[c.claim]}`) : c.claim);
 const label = (c: (typeof channels)[number]) => (c.kind === 'source' ? m('download.label.source') : c.label.replace('(universal)', `(${m('download.universal')})`));
-const releaseDate = release.date ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(release.date)) : '';
+const releaseDate = release.date ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(release.date)) : '';
 const fill = (s: string, arch?: string) =>
   s.replaceAll('{version}', release.version).replaceAll('{arch}', arch && arch !== 'any' ? arch : 'x86_64');
 const href = (c: (typeof channels)[number]) => `${release.url.replace(/\/$/, '')}/${fill(c.artifact, c.arch)}`;
@@ -57,14 +57,33 @@ const warnings: Record<string, string> = {
   'macos-gatekeeper': m('download.warnMacos'),
   'windows-smartscreen': m('download.warnWindows'),
 };
+const installGuide = await doc('install');
 const macosGuide = await doc('profile-macos');
+const windowsGuide = await doc('profile-windows');
 ---
 <BaseLayout locale={locale} title={m('download.title')} description={m('download.description')} skip={m('landing.skip')}>
   <Header locale={locale} links={navLinks} nav={m('nav.main')} languageLabel={m('nav.language')} hrefFor={download} />
   <main id="content" tabindex="-1">
     <section class="features shell" aria-labelledby="download-title" data-copy={m('docs.copy')} data-copied={m('docs.copied')}>
       <h1 id="download-title">{m('install.cta')}</h1>
-      {release.version && <p>{m('download.version')} {release.version}{releaseDate && <> · {releaseDate}</>}</p>}
+      {release.version && release.url ? (
+        <p class="release-summary">
+          {m('download.version')} {release.version}
+          {releaseDate && <> · {releaseDate}</>}
+          {' · '}
+          <a href={release.notes_url || release.url}>{m('download.releaseNotes')}</a>
+          {' · '}
+          <a href={`${release.url.replace(/\/$/, '')}/SHA256SUMS`}>{m('download.checksums')}</a>
+          {' · '}
+          <a href={`${installGuide}#verify-a-release-download`}>{m('download.verify')}</a>
+        </p>
+      ) : release.version ? (
+        <p>{m('download.version')} {release.version}{releaseDate && <> · {releaseDate}</>}</p>
+      ) : (
+        <p class="channel-warning" role="note">
+          {m('download.prereleaseNotice')} <a href="#channel-source">{m('download.label.source')}</a> · <a href={installGuide}>{m('download.guide')}</a>
+        </p>
+      )}
       {systems.map((s) => {
         const list = visible.filter((c) => c.system === s.id);
         if (!list.length) return null;
@@ -72,17 +91,20 @@ const macosGuide = await doc('profile-macos');
           <section class="os-block" data-os={s.id} aria-labelledby={`os-${s.id}`}>
             <h2 id={`os-${s.id}`}>{s.name}</h2>
             {list.map((c) => (
-              <article class="channel" data-channel={c.id}>
+              <article class="channel" id={`channel-${c.id}`} data-channel={c.id}>
                 <h3>{label(c)}</h3>
                 <p>{claim(c)}</p>
                 {c.released && (release.version || !/{version}/.test(`${c.artifact} ${c.command ?? ''}`)) ? (
                   <>
                     {c.warning && warnings[c.warning] && (
                       <p class="channel-warning" role="note">
-                        {warnings[c.warning]} {c.warning === 'macos-gatekeeper' && <a href={macosGuide}>{m('download.guide')}</a>}
+                        {warnings[c.warning]}{' '}
+                        {c.warning === 'macos-gatekeeper' && <a href={macosGuide}>{m('download.guide')}</a>}
+                        {c.warning === 'windows-smartscreen' && <a href={windowsGuide}>{m('download.guide')}</a>}
                       </p>
                     )}
                     {c.kind === 'artifact' && release.url && <p><a class="button button-primary" href={href(c)}>{t(locale, 'download.get', { label: label(c) })}</a></p>}
+                    {c.kind === 'thirdparty' && 'package_url' in c && c.package_url && <p><a href={c.package_url}>{m('download.packagePage')}</a></p>}
                     {c.command && <pre tabindex="0" aria-label={t(locale, 'download.commandLabel', { label: label(c) })}><code>{fill(c.command, c.arch)}</code></pre>}
                     {c.kind === 'source' && <p><a href={c.artifact}>{m('download.source')}</a></p>}
                   </>

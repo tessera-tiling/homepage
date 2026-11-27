@@ -251,5 +251,13 @@
   "landing.feature11.title": "트레이 메뉴 및 화면 HUD",
   "landing.feature11.body": "네이티브 시스템 트레이에서 레이아웃을 전환하거나 타일링을 일시 중지·재개합니다. 반투명 화면 HUD와 네이티브 알림이 변경을 알리며 창 개수 표시도 선택할 수 있습니다.",
   "landing.feature12.title": "YAML 설정 및 CLI 진단",
-  "landing.feature12.body": "알 수 없는 키를 보존하는 주석 달린 YAML 설정을 편집하거나 전체 예제 템플릿으로 시작하세요. --debug-info와 debug windows/apps로 상태를 확인하고 백그라운드 서비스를 제어합니다."
+  "landing.feature12.body": "알 수 없는 키를 보존하는 주석 달린 YAML 설정을 편집하거나 전체 예제 템플릿으로 시작하세요. --debug-info와 debug windows/apps로 상태를 확인하고 백그라운드 서비스를 제어합니다.",
+  "download.prereleaseNotice": "패키지된 릴리스가 아직 게시되지 않았습니다. 아래에서 소스로부터 빌드하거나 설치 가이드를 따르세요.",
+  "download.releaseNotes": "릴리스 노트",
+  "download.checksums": "체크섬 (SHA256SUMS)",
+  "download.verify": "다운로드 확인",
+  "download.packagePage": "패키지 페이지",
+  "docs.loading": "불러오는 중…",
+  "docs.searchError": "현재 검색을 사용할 수 없습니다.",
+  "docs.resultsCount": "결과 {n}개"
 }
