@@ -22,12 +22,17 @@ const layoutCount = readdirSync(resolve(assets, 'layouts')).filter((f) => f.ends
 // A guide a locale has not translated links to the English one.
 const cards = await Promise.all(([
   { n: 1, claim: 'A-02', page: 'layouts', icon: 'layouts', vars: { n: layoutCount } },
-  { n: 2, claim: 'A-11', page: 'shortcuts', icon: 'spacing', vars: {} },
+  { n: 2, claim: 'A-11', page: 'shortcuts', icon: 'shortcuts', vars: {} },
   { n: 3, claim: 'A-03', page: 'custom-layouts', icon: 'layouts', vars: {} },
+  { n: 4, claim: 'A-01', page: 'user-guide', icon: 'areas', vars: {} },
   { n: 5, claim: 'A-07, A-08', page: 'preferences', icon: 'application', vars: {} },
-  { n: 6, claim: 'A-05', page: 'preferences', icon: 'spacing', vars: {} },
+  { n: 6, claim: 'A-05', page: 'configuration', icon: 'application', vars: {} },
   { n: 7, claim: 'A-12', page: 'rules', icon: 'rules', vars: {} },
+  { n: 8, claim: 'A-05', page: 'configuration', icon: 'spacing', vars: {} },
   { n: 9, claim: 'A-14', page: 'ai-agents', icon: 'agents', vars: {} },
+  { n: 10, claim: 'A-07', page: 'preferences', icon: 'mouse', vars: {} },
+  { n: 11, claim: 'A-09', page: 'tray-and-hud', icon: 'about', vars: {} },
+  { n: 12, claim: 'A-30', page: 'cli-and-diagnostics', icon: 'about', vars: {} },
 ] as { n: number; claim: string; page: string; icon: string; vars: Record<string, string | number> }[]).map(async (c) => ({ ...c, href: await docPath(locale, c.page) })));
 ---
 <section class="features shell" aria-labelledby="features-title">
@@ -44,9 +49,6 @@ const cards = await Promise.all(([
 </section>
 
 <style>
-  .features { padding-block: 40px 80px; }
-  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-5); padding: 0; list-style: none; }
-  .feature { border: 1px solid var(--color-border); padding: var(--space-4); }
   .feature svg { color: var(--color-text); }
   .feature h3 { margin: var(--space-3) 0; }
   .feature a { color: inherit; }

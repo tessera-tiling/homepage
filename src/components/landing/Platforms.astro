@@ -56,7 +56,7 @@ const cards = await Promise.all(
           <dt>{m('platform.integrationLabel')}</dt>
           <dd>{m(`platform.profile.${p.profile_id}.integration`)}</dd>
           <dt>{m('platform.sessionLabel')}</dt>
-          <dd>{[p.session, p.arch].map((v) => v ?? m('platform.pending')).join(' · ')}</dd>
+          <dd>{[p.session, p.arch].filter(Boolean).join(' · ') || m('platform.pending')}</dd>
           <dt>{m('platform.operationsLabel')}</dt>
           <dd>{m('platform.operations', { n: p.operations.length })}</dd>
         </dl>

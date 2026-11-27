@@ -46,7 +46,7 @@ that repo; to refresh them, copy the files again.
 | Source in the app repo | Destination here |
 | --- | --- |
 | `crates/tessera-ui/assets/icons/app.tesseratilling.Tessera.svg`, `tessera-window.svg`, `tessera-tray.svg`, `tessera-tray-24.svg`, `tessera.ico` | `src/assets/app/icons/` |
-| `crates/tessera-ui/assets/icons/app.tesseratilling.Tessera-{agents,application,layouts,rules,spacing}-symbolic.svg` | `src/assets/app/icons/` |
+| `crates/tessera-ui/assets/icons/app.tesseratilling.Tessera-{about,agents,application,areas,layouts,mouse,rules,shortcuts,spacing}-symbolic.svg` | `src/assets/app/icons/` |
 | `crates/tessera-ui/assets/layouts/*.svg` | `src/assets/app/layouts/` |
 | `docs/compatibility/support-manifest.yaml` | `src/data/support-manifest.yaml` |
 | `LICENSE` | `LICENSE` |

@@ -13,7 +13,7 @@ const here = dirname(import.meta.filename);
 const NAMES = ['Tessera', 'GitHub', 'GNOME', 'KDE Plasma', 'macOS', 'Windows', 'XFCE', 'HUD', 'MCP', 'YAML', 'JavaScript'];
 // Real cognates: this word is spelled the same in English and in that language. locale -> keys.
 const COGNATES = {
-  'pt-BR': ['nav.layouts', 'docs.menu'],
+  'pt-BR': ['nav.layouts', 'docs.menu', 'gallery.count'],
   fr: ['nav.docs', 'nav.install', 'nav.config', 'docs.menu', 'docs.important', 'docs.guides', 'docs.note'],
   de: ['nav.install', 'nav.layouts'],
   it: ['nav.home', 'docs.menu'],

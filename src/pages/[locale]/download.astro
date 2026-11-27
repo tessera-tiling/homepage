@@ -27,12 +27,19 @@ const navLinks: NavLink[] = [
 // Only released channels are rendered: an unpublished third-party channel is absent, an unpublished
 // release artifact says so and carries no command.
 const visible = channels.filter((c) => c.released || c.kind === 'artifact');
-const systems = [
-  { id: 'linux', name: 'Linux' },
-  { id: 'macos', name: 'macOS' },
-  { id: 'windows', name: 'Windows' },
-  { id: 'any', name: m('download.systemAny') },
-];
+const systems = release.version
+  ? [
+      { id: 'linux', name: 'Linux' },
+      { id: 'macos', name: 'macOS' },
+      { id: 'windows', name: 'Windows' },
+      { id: 'any', name: m('download.systemAny') },
+    ]
+  : [
+      { id: 'any', name: m('download.systemAny') },
+      { id: 'linux', name: 'Linux' },
+      { id: 'macos', name: 'macOS' },
+      { id: 'windows', name: 'Windows' },
+    ];
 // Channel text lives in channels.json in English; names (Homebrew, AppImage, ...) stay as written, descriptions go through the catalog.
 const claimKeys: Record<string, string> = {
   'Debian and Ubuntu package': 'deb', 'Fedora package': 'rpm', 'Flatpak bundle': 'flatpak', 'Portable tarball': 'tarball',
@@ -40,8 +47,9 @@ const claimKeys: Record<string, string> = {
 };
 const claim = (c: (typeof channels)[number]) => (c.kind === 'source' ? m('download.claim.source') : claimKeys[c.claim] ? m(`download.claim.${claimKeys[c.claim]}`) : c.claim);
 const label = (c: (typeof channels)[number]) => (c.kind === 'source' ? m('download.label.source') : c.label);
-const fill = (s: string) => s.replaceAll('{version}', release.version).replaceAll('{arch}', 'x86_64');
-const href = (artifact: string) => `${release.url.replace(/\/$/, '')}/${fill(artifact)}`;
+const fill = (s: string, arch?: string) =>
+  s.replaceAll('{version}', release.version).replaceAll('{arch}', arch && arch !== 'any' ? arch : 'x86_64');
+const href = (c: (typeof channels)[number]) => `${release.url.replace(/\/$/, '')}/${fill(c.artifact, c.arch)}`;
 const warnings: Record<string, string> = {
   'macos-gatekeeper': m('download.warnMacos'),
   'windows-smartscreen': m('download.warnWindows'),
@@ -71,8 +79,8 @@ const macosGuide = await doc('profile-macos');
                         {warnings[c.warning]} {c.warning === 'macos-gatekeeper' && <a href={macosGuide}>{m('download.guide')}</a>}
                       </p>
                     )}
-                    {c.kind === 'artifact' && release.url && <p><a class="button button-primary" href={href(c.artifact)}>{t(locale, 'download.get', { label: label(c) })}</a></p>}
-                    {c.command && <pre tabindex="0" aria-label={t(locale, 'download.commandLabel', { label: label(c) })}><code>{fill(c.command)}</code></pre>}
+                    {c.kind === 'artifact' && release.url && <p><a class="button button-primary" href={href(c)}>{t(locale, 'download.get', { label: label(c) })}</a></p>}
+                    {c.command && <pre tabindex="0" aria-label={t(locale, 'download.commandLabel', { label: label(c) })}><code>{fill(c.command, c.arch)}</code></pre>}
                     {c.kind === 'source' && <p><a href={c.artifact}>{m('download.source')}</a></p>}
                   </>
                 ) : (

@@ -58,14 +58,14 @@ ignore-menu-bar: false
 # ==============================================================================
 
 # Applications or window title patterns that float instead of tiling.
-# Entries may be strings or rule objects (app, title, workspace).
+# Entries may be strings or rule objects (`id` and optional `window-titles`).
 # Type: list | Default: []
 floating: []
 # Example:
 # floating:
 #   - "Calculator"
-#   - app: "org.xfce.terminal"
-#     title: "*Preferences*"
+#   - id: "org.xfce.terminal"
+#     window-titles: ["Preferences"]
 
 # Whether `floating` acts as a blacklist (true) or whitelist (false).
 # Type: boolean | Default: true
