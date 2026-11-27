@@ -50,7 +50,6 @@ img {
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-  border-radius: var(--radius-s);
 }
 
 .sr-only {
@@ -585,6 +584,7 @@ kbd {
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-m);
+  background: var(--color-surface);
   font: .85rem/1.65 var(--font-mono);
   tab-size: 2;
 }
@@ -1245,6 +1245,7 @@ kbd {
 }
 .mermaid-diagram pre {
   margin: 0;
+  padding: 0;
   border: 0;
   background: transparent;
 }

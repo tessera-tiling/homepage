@@ -8,18 +8,22 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName));
 
+const nearestHeading = (el: Element) => {
+  let heading = el.previousElementSibling;
+  while (heading && !/^H[1-6]$/.test(heading.tagName)) heading = heading.previousElementSibling;
+  return (heading ?? document.querySelector('.docs-article h1'))?.textContent?.replace(/#$/, '').trim();
+};
+
 // --- Tables: scroll inside a focusable, named region instead of the page -------------------
 for (const table of document.querySelectorAll<HTMLTableElement>('.docs-article table')) {
   const region = document.createElement('div');
   region.className = 'table-scroll';
   region.setAttribute('role', 'region');
-  region.tabIndex = 0;
-  let heading = table.previousElementSibling;
-  while (heading && !/^H[1-6]$/.test(heading.tagName)) heading = heading.previousElementSibling;
-  const label = (heading ?? document.querySelector('.docs-article h1'))?.textContent?.replace(/#$/, '').trim();
+  const label = nearestHeading(table);
   if (label) region.setAttribute('aria-label', label);
   table.replaceWith(region);
   region.append(table);
+  if (table.scrollWidth > region.clientWidth) region.tabIndex = 0;
 }
 
 // --- Code blocks: header with language and copy button -------------------------------------
@@ -76,26 +80,80 @@ if (mermaidBlocks.length > 0) {
       const source = (pre.textContent ?? '').trim();
       const figure = document.createElement('figure');
       figure.className = 'mermaid-diagram';
-      figure.dataset.mermaidSource = source;
+      figure.setAttribute('role', 'region');
+      figure.setAttribute('aria-label', nearestHeading(pre) || 'Diagram');
       figure.append(pre.cloneNode(true));
       pre.replaceWith(figure);
+      if (figure.scrollWidth > figure.clientWidth) figure.tabIndex = 0;
       diagrams.push({ figure, source, id: `tessera-mermaid-${index}` });
     });
 
-    const renderAll = async () => {
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'strict',
-        theme: darkQuery.matches ? 'dark' : 'neutral',
-      });
-      for (const item of diagrams) {
-        try {
-          const { svg } = await mermaid.render(item.id, item.source);
-          item.figure.innerHTML = svg;
-        } catch {
-          // Keep the original <pre> fallback visible if rendering fails.
+    let renderCycle = 0;
+    let renderQueue: Promise<void> = Promise.resolve();
+
+    const renderAll = () => {
+      renderQueue = renderQueue.then(async () => {
+        const cycle = ++renderCycle;
+        const styles = getComputedStyle(document.documentElement);
+        const token = (name: string) => styles.getPropertyValue(name).trim();
+        const surface = token('--color-surface');
+        const surface2 = token('--color-surface-2');
+        const text = token('--color-text');
+        const textMuted = token('--color-text-muted');
+        const border = token('--color-border');
+        const brand = token('--color-brand');
+        const fontSans = token('--font-sans');
+
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          suppressErrorRendering: true,
+          theme: 'base',
+          darkMode: darkQuery.matches,
+          themeVariables: {
+            darkMode: darkQuery.matches,
+            background: surface,
+            primaryColor: surface,
+            primaryTextColor: text,
+            primaryBorderColor: border,
+            secondaryColor: surface2,
+            secondaryTextColor: text,
+            secondaryBorderColor: border,
+            tertiaryColor: surface2,
+            tertiaryTextColor: textMuted,
+            tertiaryBorderColor: border,
+            lineColor: textMuted,
+            textColor: text,
+            mainBkg: surface,
+            nodeBorder: border,
+            clusterBkg: surface2,
+            clusterBorder: border,
+            titleColor: text,
+            edgeLabelBackground: surface,
+            actorBkg: surface,
+            actorBorder: border,
+            actorTextColor: text,
+            actorLineColor: textMuted,
+            signalColor: text,
+            signalTextColor: text,
+            noteBkgColor: surface2,
+            noteBorderColor: brand,
+            noteTextColor: text,
+            fontFamily: fontSans,
+          },
+        });
+        for (const item of diagrams) {
+          try {
+            const { svg } = await mermaid.render(`${item.id}-${cycle}`, item.source);
+            item.figure.innerHTML = svg;
+          } catch {
+            // Keep the original <pre> fallback visible if rendering fails.
+          }
+          if (item.figure.scrollWidth > item.figure.clientWidth) item.figure.tabIndex = 0;
+          else item.figure.removeAttribute('tabindex');
         }
-      }
+      });
+      return renderQueue;
     };
 
     await renderAll();
@@ -260,7 +318,7 @@ if (dialog && input && list && status) {
       li.addEventListener('pointermove', () => { if (active !== i) setActive(i); });
       list.append(li);
     });
-    status.textContent = hits.length === 0 ? data.noResults ?? '' : '';
+    status.textContent = hits.length === 0 ? data.noResults ?? '' : `${hits.length} ${hits.length === 1 ? 'result' : 'results'}`;
     input.setAttribute('aria-expanded', String(hits.length > 0));
     setActive(hits.length > 0 ? 0 : -1);
   };

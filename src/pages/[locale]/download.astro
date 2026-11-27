@@ -42,11 +42,14 @@ const systems = release.version
     ];
 // Channel text lives in channels.json in English; names (Homebrew, AppImage, ...) stay as written, descriptions go through the catalog.
 const claimKeys: Record<string, string> = {
-  'Debian and Ubuntu package': 'deb', 'Fedora package': 'rpm', 'Flatpak bundle': 'flatpak', 'Portable tarball': 'tarball',
-  'macOS disk image, universal': 'dmg', 'Windows installer': 'msi', 'Windows portable archive': 'zip',
+  'Debian and Ubuntu package': 'deb', 'Fedora package': 'rpm', 'Arch Linux PKGBUILD': 'pkgbuild',
+  'Flatpak bundle': 'flatpak', 'Portable tarball': 'tarball', 'macOS disk image, universal': 'dmg',
+  'Windows installer': 'msi', 'Windows portable archive': 'zip',
+  'Arch User Repository': 'aur', 'Windows Package Manager': 'winget',
 };
 const claim = (c: (typeof channels)[number]) => (c.kind === 'source' ? m('download.claim.source') : claimKeys[c.claim] ? m(`download.claim.${claimKeys[c.claim]}`) : c.claim);
-const label = (c: (typeof channels)[number]) => (c.kind === 'source' ? m('download.label.source') : c.label);
+const label = (c: (typeof channels)[number]) => (c.kind === 'source' ? m('download.label.source') : c.label.replace('(universal)', `(${m('download.universal')})`));
+const releaseDate = release.date ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(release.date)) : '';
 const fill = (s: string, arch?: string) =>
   s.replaceAll('{version}', release.version).replaceAll('{arch}', arch && arch !== 'any' ? arch : 'x86_64');
 const href = (c: (typeof channels)[number]) => `${release.url.replace(/\/$/, '')}/${fill(c.artifact, c.arch)}`;
@@ -59,9 +62,9 @@ const macosGuide = await doc('profile-macos');
 <BaseLayout locale={locale} title={m('download.title')} description={m('download.description')} skip={m('landing.skip')}>
   <Header locale={locale} links={navLinks} nav={m('nav.main')} languageLabel={m('nav.language')} hrefFor={download} />
   <main id="content" tabindex="-1">
-    <section class="features shell" aria-labelledby="download-title">
+    <section class="features shell" aria-labelledby="download-title" data-copy={m('docs.copy')} data-copied={m('docs.copied')}>
       <h1 id="download-title">{m('install.cta')}</h1>
-      {release.version && <p>{m('download.version')} {release.version}{release.date && <> · {release.date}</>}</p>}
+      {release.version && <p>{m('download.version')} {release.version}{releaseDate && <> · {releaseDate}</>}</p>}
       {systems.map((s) => {
         const list = visible.filter((c) => c.system === s.id);
         if (!list.length) return null;
@@ -97,9 +100,46 @@ const macosGuide = await doc('profile-macos');
   <script is:inline>
     (() => {
       const p = navigator.userAgent;
-      const os = /Windows/i.test(p) ? 'windows' : /Mac/i.test(p) ? 'macos' : /Linux|X11/i.test(p) ? 'linux' : '';
+      const os = /Windows/i.test(p) ? 'windows' : /Mac/i.test(p) ? 'macos' : !/Android/i.test(p) && /Linux|X11/i.test(p) ? 'linux' : '';
       const block = os && document.querySelector(`.os-block[data-os="${os}"]`);
       if (block) block.setAttribute('data-current', 'true');
+
+      const section = document.querySelector('[data-copy]');
+      const copyLabel = section?.getAttribute('data-copy') || 'Copy';
+      const copiedLabel = section?.getAttribute('data-copied') || 'Copied';
+      for (const pre of document.querySelectorAll('.channel pre')) {
+        const wrap = document.createElement('div');
+        wrap.className = 'channel-command';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = copyLabel;
+        const status = document.createElement('span');
+        status.className = 'sr-only';
+        status.setAttribute('role', 'status');
+        let timer;
+        btn.addEventListener('click', async () => {
+          const text = (pre.textContent || '').replace(/\n$/, '');
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(pre);
+            const sel = getSelection();
+            sel?.removeAllRanges();
+            sel?.addRange(range);
+            document.execCommand('copy');
+            sel?.removeAllRanges();
+          }
+          btn.textContent = copiedLabel;
+          btn.classList.add('done');
+          status.textContent = copiedLabel;
+          clearTimeout(timer);
+          timer = setTimeout(() => { btn.textContent = copyLabel; btn.classList.remove('done'); status.textContent = ''; }, 1800);
+        });
+        pre.replaceWith(wrap);
+        wrap.append(pre, btn, status);
+      }
     })();
   </script>
   <style>
@@ -111,6 +151,11 @@ const macosGuide = await doc('profile-macos');
     .channel p { color: var(--color-text-muted); line-height: 1.6; }
     .channel-warning { border-inline-start: 3px solid var(--color-brand); padding-inline-start: .75rem; }
     .channel-unpublished { font-style: italic; }
+    .channel-command { display: flex; flex-direction: column; align-items: flex-end; gap: .45rem; }
+    .channel-command pre { width: 100%; margin: 0; }
+    .copy-btn { padding: .3rem .7rem; border: 1px solid var(--color-border); border-radius: var(--radius-s); background: var(--color-surface); color: var(--color-text); font: 600 .75rem/1.2 var(--font-sans); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+    .copy-btn:hover { border-color: var(--color-brand); color: var(--color-link); }
+    .copy-btn.done { border-color: var(--color-state-ok); color: var(--color-state-ok); }
     pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
     pre:focus-visible { outline: 2px solid var(--color-link, currentColor); outline-offset: 2px; }
   </style>

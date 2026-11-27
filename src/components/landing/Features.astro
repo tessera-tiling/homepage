@@ -10,12 +10,16 @@ const m = (key: string, vars?: Record<string, string | number>) => t(locale, key
 
 // The app's own symbolic icons (src/assets/app/icons) are read, never edited.
 const assets = resolve(process.cwd(), 'src/assets/app');
-const icon = (name: string) =>
-  readFileSync(resolve(assets, `icons/app.tesseratilling.Tessera-${name}-symbolic.svg`), 'utf8')
+const icon = (name: string) => {
+  const raw = readFileSync(resolve(assets, `icons/app.tesseratilling.Tessera-${name}-symbolic.svg`), 'utf8');
+  const viewBox = raw.match(/<svg[^>]*\bviewBox="([^"]+)"/)?.[1] ?? '0 0 24 24';
+  const body = raw
     .replace(/<style[\s\S]*?<\/style>/, '')
     .replace(/ class="[^"]*"/g, '')
     .replace(/<svg[^>]*>/, '')
     .replace('</svg>', '');
+  return { viewBox, body };
+};
 const layoutCount = readdirSync(resolve(assets, 'layouts')).filter((f) => f.endsWith('.svg')).length;
 
 // n: card number in the catalog; claim: line of the claims register (diagnostico-site-wiki.md); page: wiki guide.
@@ -38,13 +42,16 @@ const cards = await Promise.all(([
 <section class="features shell" aria-labelledby="features-title">
   <h2 id="features-title">{m('landing.featuresTitle')}</h2>
   <ul class="feature-grid">
-    {cards.map((c) => (
-      <li class="feature" data-claim={c.claim}>
-        <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false" set:html={icon(c.icon)} />
-        <h3><a href={c.href}>{m(`landing.feature${c.n}.title`, c.vars)}</a></h3>
-        <p>{m(`landing.feature${c.n}.body`, c.vars)}</p>
-      </li>
-    ))}
+    {cards.map((c) => {
+      const svg = icon(c.icon);
+      return (
+        <li class="feature" data-claim={c.claim}>
+          <svg viewBox={svg.viewBox} width="32" height="32" aria-hidden="true" focusable="false" set:html={svg.body} />
+          <h3><a href={c.href}>{m(`landing.feature${c.n}.title`, c.vars)}</a></h3>
+          <p>{m(`landing.feature${c.n}.body`, c.vars)}</p>
+        </li>
+      );
+    })}
   </ul>
 </section>
 
@@ -52,5 +59,7 @@ const cards = await Promise.all(([
   .feature svg { color: var(--color-text); }
   .feature h3 { margin: var(--space-3) 0; }
   .feature a { color: inherit; }
+  .feature h3 a { text-decoration: underline; text-underline-offset: .18em; }
+  .feature h3 a:hover { color: var(--color-link); }
   .feature p { margin: 0; color: var(--color-text-muted); }
 </style>
