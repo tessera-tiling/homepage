@@ -1227,3 +1227,24 @@ kbd {
 @media (prefers-color-scheme: dark) {
   .docs-note { background: color-mix(in srgb, var(--color-brand) 12%, var(--color-surface)); }
 }
+
+/* ---- Mermaid diagrams ------------------------------------------------ */
+.mermaid-diagram {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background: var(--color-surface-2);
+  overflow-x: auto;
+}
+.mermaid-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.mermaid-diagram pre {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}

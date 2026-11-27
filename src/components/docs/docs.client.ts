@@ -24,6 +24,7 @@ for (const table of document.querySelectorAll<HTMLTableElement>('.docs-article t
 
 // --- Code blocks: header with language and copy button -------------------------------------
 for (const pre of document.querySelectorAll<HTMLPreElement>('.docs-article pre')) {
+  if (pre.dataset.language === 'mermaid') continue;
   const wrapper = document.createElement('div');
   wrapper.className = 'code-block';
   const header = document.createElement('div');
@@ -61,6 +62,45 @@ for (const pre of document.querySelectorAll<HTMLPreElement>('.docs-article pre')
   pre.replaceWith(wrapper);
   wrapper.append(header, pre);
   if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0;
+}
+
+// --- Mermaid diagrams: lazy-loaded progressive enhancement ---------------------------------
+const mermaidBlocks = [...document.querySelectorAll<HTMLPreElement>('.docs-article pre[data-language="mermaid"]')];
+if (mermaidBlocks.length > 0) {
+  void (async () => {
+    const { default: mermaid } = await import('mermaid');
+    const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+    const diagrams: { figure: HTMLElement; source: string; id: string }[] = [];
+
+    mermaidBlocks.forEach((pre, index) => {
+      const source = (pre.textContent ?? '').trim();
+      const figure = document.createElement('figure');
+      figure.className = 'mermaid-diagram';
+      figure.dataset.mermaidSource = source;
+      figure.append(pre.cloneNode(true));
+      pre.replaceWith(figure);
+      diagrams.push({ figure, source, id: `tessera-mermaid-${index}` });
+    });
+
+    const renderAll = async () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: darkQuery.matches ? 'dark' : 'neutral',
+      });
+      for (const item of diagrams) {
+        try {
+          const { svg } = await mermaid.render(item.id, item.source);
+          item.figure.innerHTML = svg;
+        } catch {
+          // Keep the original <pre> fallback visible if rendering fails.
+        }
+      }
+    };
+
+    await renderAll();
+    darkQuery.addEventListener('change', () => { void renderAll(); });
+  })();
 }
 
 // --- Table of contents: highlight the visible section --------------------------------------
