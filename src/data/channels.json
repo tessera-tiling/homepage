@@ -167,7 +167,7 @@
     "system": "macos",
     "arch": "any",
     "artifact": "",
-    "command": "brew install --cask fabioluciano/tap/tessera",
+    "command": "brew install --cask tessera-tilling/tessera-tilling/tessera",
     "claim": "Homebrew",
     "released": false,
     "evidence": "",
