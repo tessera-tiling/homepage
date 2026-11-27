@@ -1,0 +1,71 @@
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to GitHub Pages (also needs repository variable SITE_PUBLISH_AUTHORIZED=true)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tessera-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the site and the wiki submodule
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Require wiki submodule
+        run: |
+          case "$(git ls-files --stage -- wiki)" in
+            "160000 "*) ;;
+            *) echo "::error::wiki must be a git submodule"; exit 1 ;;
+          esac
+      - name: Use the latest wiki launch
+        run: git submodule update --init --remote wiki
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.0
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build and check
+        run: npm run check
+      - name: Configure Pages
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && vars.SITE_PUBLISH_AUTHORIZED == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - name: Upload site
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && vars.SITE_PUBLISH_AUTHORIZED == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: dist
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && vars.SITE_PUBLISH_AUTHORIZED == 'true'
+    needs: [build]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

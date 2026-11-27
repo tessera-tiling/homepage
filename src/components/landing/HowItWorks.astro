@@ -1,0 +1,47 @@
+---
+import { t, type Locale, type MessageKey } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string) => t(locale, key as MessageKey);
+// ja: ZWSP at word boundaries; with word-break: keep-all (tokens.css) browsers without auto-phrase never split inside a word.
+const seg = locale === 'ja' ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+const phrase = (text: string) => seg ? [...seg.segment(text)].map((x) => x.segment).join('\u200b') : text;
+// Mini stage per step, same pane geometry as the prototype (index.html:49-51).
+const minis = [
+  [['6%', '10%', '46%', '52%', 2], ['30%', '28%', '44%', '50%', 1], ['52%', '8%', '40%', '46%', 3]],
+  [['2.81%', '4.5%', '46.56%', '91%', 1, 1], ['50.62%', '4.5%', '46.56%', '28.69%', 2], ['50.62%', '35.19%', '46.56%', '29.62%', 3], ['50.62%', '66.81%', '46.56%', '28.69%', 4]],
+  [['2.81%', '4.5%', '46.56%', '80.08%', 1, 1], ['50.62%', '4.5%', '46.56%', '25.25%', 2], ['50.62%', '35.19%', '46.56%', '26.07%', 3], ['50.62%', '66.81%', '46.56%', '25.25%', 4]],
+];
+---
+<section class="how shell" aria-labelledby="how-title">
+  <h2 id="how-title">{m('how.title')}</h2>
+  <ol class="how-steps">
+    {[1, 2, 3].map((n) => (
+      <li>
+        <div class="mini" aria-hidden="true">
+          {minis[n - 1].map(([left, top, width, height, tile, accent]) => (
+            <span class:list={['pane', { 'is-accent': accent }]} style={`left:${left};top:${top};width:${width};height:${height};--pane:var(--color-tile-${tile})`}></span>
+          ))}
+          {n === 3 && <span class="wm"></span>}
+        </div>
+        <h3>{phrase(m(`how.step${n}.title`))}</h3>
+        <p>{m(`how.step${n}.body`)}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="how-note" data-claim="A-01"><p>{m('how.note')}</p></div>
+</section>
+
+<style>
+  .how { padding-block: 40px 80px; }
+  .how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-5); padding: 0; margin: 0; list-style: none; counter-reset: step; }
+  .how-steps li { counter-increment: step; border: 1px solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-5); }
+  .how-steps h3 { margin: 0 0 var(--space-2); }
+  .how-steps h3::before { content: counter(step); display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-inline-end: var(--space-3); border-radius: var(--radius-s); background: var(--color-text); color: var(--color-surface); }
+  .how-steps p { margin: 0; color: var(--color-text-muted); }
+  .mini { position: relative; aspect-ratio: 16 / 10; background: var(--color-stage-bg); border-radius: var(--radius-m); margin-block-end: var(--space-4); overflow: hidden; }
+  .mini .wm { position: absolute; inset-inline: 6%; inset-block-end: 5%; height: 9%; border-radius: 3px; background: var(--color-stage-chrome); }
+  .how-note { margin-top: var(--space-6); padding: var(--space-4) var(--space-5); border-inline-start: 4px solid var(--color-border-control); border-radius: var(--radius-s); max-width: 60ch; font-weight: 600; }
+  .how-note p { margin: 0; }
+</style>

@@ -1,0 +1,54 @@
+---
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { docPath } from '../../lib/wiki-pages';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string, vars?: Record<string, string | number>) => t(locale, key as MessageKey, vars);
+
+// The app's own symbolic icons (src/assets/app/icons) are read, never edited.
+const assets = resolve(process.cwd(), 'src/assets/app');
+const icon = (name: string) =>
+  readFileSync(resolve(assets, `icons/app.tesseratilling.Tessera-${name}-symbolic.svg`), 'utf8')
+    .replace(/<style[\s\S]*?<\/style>/, '')
+    .replace(/ class="[^"]*"/g, '')
+    .replace(/<svg[^>]*>/, '')
+    .replace('</svg>', '');
+const layoutCount = readdirSync(resolve(assets, 'layouts')).filter((f) => f.endsWith('.svg')).length;
+
+// n: card number in the catalog; claim: line of the claims register (diagnostico-site-wiki.md); page: wiki guide.
+// A guide a locale has not translated links to the English one.
+const cards = await Promise.all(([
+  { n: 1, claim: 'A-02', page: 'layouts', icon: 'layouts', vars: { n: layoutCount } },
+  { n: 2, claim: 'A-11', page: 'shortcuts', icon: 'spacing', vars: {} },
+  { n: 3, claim: 'A-03', page: 'custom-layouts', icon: 'layouts', vars: {} },
+  { n: 5, claim: 'A-07, A-08', page: 'preferences', icon: 'application', vars: {} },
+  { n: 6, claim: 'A-05', page: 'preferences', icon: 'spacing', vars: {} },
+  { n: 7, claim: 'A-12', page: 'rules', icon: 'rules', vars: {} },
+  { n: 9, claim: 'A-14', page: 'ai-agents', icon: 'agents', vars: {} },
+] as { n: number; claim: string; page: string; icon: string; vars: Record<string, string | number> }[]).map(async (c) => ({ ...c, href: await docPath(locale, c.page) })));
+---
+<section class="features shell" aria-labelledby="features-title">
+  <h2 id="features-title">{m('landing.featuresTitle')}</h2>
+  <ul class="feature-grid">
+    {cards.map((c) => (
+      <li class="feature" data-claim={c.claim}>
+        <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false" set:html={icon(c.icon)} />
+        <h3><a href={c.href}>{m(`landing.feature${c.n}.title`, c.vars)}</a></h3>
+        <p>{m(`landing.feature${c.n}.body`, c.vars)}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .features { padding-block: 40px 80px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-5); padding: 0; list-style: none; }
+  .feature { border: 1px solid var(--color-border); padding: var(--space-4); }
+  .feature svg { color: var(--color-text); }
+  .feature h3 { margin: var(--space-3) 0; }
+  .feature a { color: inherit; }
+  .feature p { margin: 0; color: var(--color-text-muted); }
+</style>

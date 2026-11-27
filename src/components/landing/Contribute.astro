@@ -1,0 +1,26 @@
+---
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { ISSUES_URL, REPO_URL } from '../../lib/links';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string) => t(locale, key as MessageKey);
+const links = [
+  [REPO_URL, 'contribute.code'],
+  [ISSUES_URL, 'contribute.issues'],
+  [`${REPO_URL}/blob/main/CONTRIBUTING.md`, 'contribute.guide'],
+  [`${REPO_URL}/blob/main/SECURITY.md`, 'contribute.security'],
+] as const;
+---
+<section class="contribute shell" aria-labelledby="contribute-title">
+  <h2 id="contribute-title">{m('contribute.title')}</h2>
+  <p>{m('contribute.body')}</p>
+  <ul>{links.map(([href, key]) => <li><a href={href} rel="noopener">{m(key)}</a></li>)}</ul>
+</section>
+
+<style>
+  .contribute { padding-block: 40px 80px; }
+  .contribute p { max-width: 60ch; color: var(--color-text-muted); }
+  .contribute ul { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); padding: 0; list-style: none; }
+  .contribute a { color: var(--color-link); text-decoration: underline; }
+</style>

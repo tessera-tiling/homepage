@@ -1,0 +1,30 @@
+---
+import '../styles/tokens.css';
+import text from '../../LICENSE?raw';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/shell/Header.astro';
+import Footer from '../components/shell/Footer.astro';
+import { ISSUES_URL } from '../lib/links';
+import { doc, landing, type NavLink } from '../lib/routes';
+
+// Locale-neutral on purpose: the app's "View license" button opens /license/ with no locale prefix.
+const links: NavLink[] = [
+  { href: doc('en', 'Home'), label: 'Documentation' }, { href: doc('en', 'install'), label: 'Installation' },
+  { href: doc('en', 'configuration'), label: 'Configuration' }, { href: doc('en', 'layouts'), label: 'Layouts' },
+  { href: ISSUES_URL, label: 'Support', external: true },
+];
+---
+<BaseLayout locale="en" title="Tessera — License" description="Tessera is released under the MIT License. Read the full license text." skip="Skip to content">
+  <Header locale="en" links={links} nav="Main navigation" languageLabel="Language" hrefFor={landing} />
+  <main id="content" tabindex="-1">
+    <h1>License</h1>
+    <pre>{text}</pre>
+  </main>
+  <Footer locale="en" links={links} nav="Main navigation" />
+</BaseLayout>
+
+<style is:global>
+  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); line-height: 1.5; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; }
+  pre { white-space: pre-wrap; font: inherit; }
+</style>

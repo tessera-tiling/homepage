@@ -1,0 +1,73 @@
+---
+import '../styles/tokens.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/shell/Header.astro';
+import Footer from '../components/shell/Footer.astro';
+import { locales, t, type Locale, type MessageKey } from '../i18n';
+import { ISSUES_URL } from '../lib/links';
+import { landing, type NavLink } from '../lib/routes';
+import { docPath } from '../lib/wiki-pages';
+
+// GitHub Pages serves one 404.html for every path, so the page cannot be built per locale. English is the static
+// page; the other nine shells (header, message, footer) sit in <template>s and a script swaps in the visitor's.
+const m = (locale: Locale, key: string) => t(locale, key as MessageKey);
+const shells = await Promise.all(locales.map(async (locale) => {
+  const links: NavLink[] = [
+    { href: await docPath(locale, 'Home'), label: m(locale, 'nav.docs') },
+    { href: await docPath(locale, 'install'), label: m(locale, 'nav.install') },
+    { href: await docPath(locale, 'configuration'), label: m(locale, 'nav.config') },
+    { href: ISSUES_URL, label: m(locale, 'nav.support'), external: true },
+  ];
+  return { locale, links, home: links[0].href };
+}));
+const others = shells.filter((s) => s.locale !== 'en');
+const en = shells.find((s) => s.locale === 'en')!;
+---
+<BaseLayout locale="en" title="Tessera — 404" skip={m('en', 'nav.skip')}>
+  <div id="not-found">
+    <Header locale="en" links={en.links} nav={m('en', 'nav.main')} languageLabel={m('en', 'nav.language')} hrefFor={landing} />
+    <main id="content" tabindex="-1">
+      <h1>{m('en', 'notfound.title')}</h1>
+      <p>{m('en', 'notfound.body')}</p>
+      <p><a href={landing('en')}>{m('en', 'notfound.home')}</a> · <a href={en.home}>{m('en', 'notfound.docs')}</a></p>
+    </main>
+    <Footer locale="en" links={en.links} nav={m('en', 'nav.main')} tagline={m('en', 'landing.footer')} />
+  </div>
+  {others.map(({ locale, links, home }) => (
+    <template data-lang={locale} data-skip={m(locale, 'nav.skip')} data-title={`Tessera — 404 · ${m(locale, 'notfound.title')}`}>
+      <Header locale={locale} links={links} nav={m(locale, 'nav.main')} languageLabel={m(locale, 'nav.language')} hrefFor={landing} />
+      <main id="content" tabindex="-1">
+        <h1>{m(locale, 'notfound.title')}</h1>
+        <p>{m(locale, 'notfound.body')}</p>
+        <p><a href={landing(locale)}>{m(locale, 'notfound.home')}</a> · <a href={home}>{m(locale, 'notfound.docs')}</a></p>
+      </main>
+      <Footer locale={locale} links={links} nav={m(locale, 'nav.main')} tagline={m(locale, 'landing.footer')} />
+    </template>
+  ))}
+  <script is:inline>
+    (function () {
+      var tpl = Array.prototype.slice.call(document.querySelectorAll('template[data-lang]'));
+      // A path such as /de/missing names the language best; it goes ahead of the browser's list.
+      var want = location.pathname.split('/').filter(Boolean).slice(0, 1)
+        .concat((navigator.languages || [navigator.language || 'en']).map(String))
+        .map(function (l) { return l.toLowerCase(); });
+      for (var i = 0; i < want.length; i++) {
+        if (want[i].split('-')[0] === 'en') return;
+        var hit = tpl.filter(function (t) { var d = t.getAttribute('data-lang').toLowerCase(); return d === want[i] || d.split('-')[0] === want[i].split('-')[0]; })[0];
+        if (!hit) continue;
+        document.getElementById('not-found').replaceChildren(hit.content.cloneNode(true));
+        document.documentElement.lang = hit.getAttribute('data-lang');
+        document.title = hit.getAttribute('data-title');
+        document.querySelector('.skip-link').textContent = hit.getAttribute('data-skip');
+        return;
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style is:global>
+  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); line-height: 1.5; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; }
+  main h1 { text-wrap: balance; }
+  main a { color: var(--color-link); }
+</style>

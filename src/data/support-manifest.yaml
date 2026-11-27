@@ -1,0 +1,166 @@
+# Operações são inventário do contrato-alvo, não alegação de disponibilidade.
+operacoes_contrato: &operacoes
+  - WindowEnumerate
+  - WindowObserve
+  - WindowGeometryRead
+  - WindowMove
+  - WindowResize
+  - WindowUnmaximize
+  - WindowMinimize
+  - WindowMaximize
+  - WindowFocusRead
+  - WindowFocusRequest
+  - WorkspaceEnumerate
+  - WorkspaceObserve
+  - WorkspaceActivate
+  - WindowWorkspaceMove
+  - WindowSticky
+  - OutputEnumerate
+  - OutputGeometryRead
+  - OutputObserve
+  - GlobalHotkeyRegister
+  - GlobalHotkeyUnregister
+  - DecorationRead
+  - DecorationSet
+  - WindowPick
+  - WindowInspect
+  - WindowAbove
+  - WindowBackground
+  - PointerRead
+
+perfis:
+  - profile_id: xfce-x11
+    os: Linux
+    edicao: Linux (XFCE)
+    build: release
+    versao_do_wm: xfwm4 4.20.0
+    sessao: x11
+    arquitetura: x86_64
+    versao_da_integracao_ou_protocolo: X11/EWMH
+    fonte_oficial_url: https://gitlab.xfce.org/xfce/xfwm4/-/tags/xfwm4-4.20.0
+    data_da_consulta: 2026-11-02
+    referencia_verificada: tag xfwm4-4.20.0; commit 7cadce33226be955fa2677b97a1969701d246b80
+    modelo_de_declaracao: por operação
+    operacoes:
+      - WindowEnumerate
+      - WindowObserve
+      - WindowGeometryRead
+      - WindowMove
+      - WindowResize
+      - WindowUnmaximize
+      - WindowMinimize
+      - WindowMaximize
+      - WindowFocusRead
+      - WindowFocusRequest
+      - WorkspaceEnumerate
+      - WorkspaceObserve
+      - WorkspaceActivate
+      - WindowWorkspaceMove
+      - WindowSticky
+      - OutputEnumerate
+      - OutputGeometryRead
+      - OutputObserve
+      - GlobalHotkeyRegister
+      - GlobalHotkeyUnregister
+      - DecorationRead
+      - DecorationSet
+      - WindowPick
+      - WindowInspect
+      - WindowAbove
+      - WindowBackground
+      - PointerRead
+    estado_de_evidencia: supported
+    escopo_da_evidencia: XFCE on X11 with xfwm4 and native GTK 4 UI provider
+    motivo_do_bloqueio: null
+    host_runner:
+      ci: GitHub Actions ubuntu-latest
+      smoke: XFCE/X11
+  - profile_id: gnome-wayland
+    os: Linux
+    edicao: GNOME Shell (Wayland)
+    build: release
+    versao_do_wm: GNOME Shell / Mutter
+    sessao: wayland
+    arquitetura: x86_64
+    versao_da_integracao_ou_protocolo: extensão GNOME opt-in
+    fonte_oficial_url: null
+    data_da_consulta: null
+    modelo_de_declaracao: por operação
+    operacoes: *operacoes
+    estado_de_evidencia: supported
+    escopo_da_evidencia: GNOME Shell on Wayland with opt-in extension and libadwaita UI provider
+    motivo_do_bloqueio: null
+    host_runner:
+      ci: GitHub Actions ubuntu-latest
+      smoke: GNOME Wayland
+  - profile_id: plasma-wayland
+    os: Linux
+    edicao: KDE Plasma 6
+    build: release
+    versao_do_wm: KWin 6
+    sessao: wayland
+    arquitetura: x86_64
+    versao_da_integracao_ou_protocolo: script KWin opt-in; D-Bus app.tesseratilling.Tessera.KWin1
+    fonte_oficial_url: "https://invent.kde.org/plasma/kwin/-/tags/v6.8.2"
+    data_da_consulta: 2026-11-07
+    referencia_verificada: "tag v6.8.2; commit f130ab33c8e6f3b9d728aade87836086ae9a8ed4"
+    modelo_de_declaracao: por operação
+    operacoes: *operacoes
+    estado_de_evidencia: supported
+    escopo_da_evidencia: KDE Plasma on Wayland with opt-in KWin script and Qt 6 / Kirigami UI provider
+    motivo_do_bloqueio: null
+    host_runner:
+      ci: GitHub Actions ubuntu-latest
+      smoke: KDE Plasma Wayland
+  - profile_id: macos
+    os: macOS
+    edicao: macOS (Apple Silicon)
+    build: release
+    versao_do_wm: WindowServer
+    sessao: null
+    arquitetura: arm64
+    versao_da_integracao_ou_protocolo: Accessibility API (AXUIElement) e CoreGraphics
+    fonte_oficial_url: "https://support.apple.com/en-us/109033"
+    data_da_consulta: 2026-11-04
+    modelo_de_declaracao: por operação
+    operacoes:
+      - WindowEnumerate
+      - WindowObserve
+      - WindowGeometryRead
+      - WindowMove
+      - WindowResize
+      - WindowMinimize
+      - WindowFocusRead
+      - WindowFocusRequest
+      - OutputEnumerate
+      - OutputGeometryRead
+      - OutputObserve
+      - GlobalHotkeyRegister
+      - GlobalHotkeyUnregister
+      - WindowPick
+      - WindowInspect
+      - PointerRead
+    estado_de_evidencia: supported
+    escopo_da_evidencia: macOS Accessibility API with native AppKit UI provider
+    motivo_do_bloqueio: null
+    host_runner:
+      ci: GitHub Actions macos
+      smoke: macOS arm64
+  - profile_id: windows-11
+    os: Windows
+    edicao: Windows 11
+    build: release
+    versao_do_wm: DWM
+    sessao: null
+    arquitetura: x86_64 / arm64
+    versao_da_integracao_ou_protocolo: Win32 User32 e DWM
+    fonte_oficial_url: null
+    data_da_consulta: null
+    modelo_de_declaracao: por operação
+    operacoes: *operacoes
+    estado_de_evidencia: supported
+    escopo_da_evidencia: Windows 11 Win32/DWM backend with native WinUI 3 Preferences and Win32 shell
+    motivo_do_bloqueio: null
+    host_runner:
+      ci: GitHub Actions windows-latest
+      smoke: Windows 11

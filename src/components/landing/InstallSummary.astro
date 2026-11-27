@@ -1,0 +1,29 @@
+---
+import channels from '../../data/channels.json';
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { download } from '../../lib/routes';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string, vars = {}) => t(locale, key as MessageKey, vars);
+const active = channels.filter((c) => c.released);
+---
+<section class="features shell" aria-labelledby="install-title">
+  <h2 id="install-title">{m('install.title')}</h2>
+  <div class="os">
+  <p>{active.length > 0 ? m('install.available', { channels: active.map((c) => (c.kind === 'source' ? m('install.source') : c.label)).join(', ') }) : m('install.soon')}</p>
+  <p><a class="button button-primary" href={download(locale)}>{m('install.cta')}</a></p>
+  </div>
+</section>
+
+<style>
+  .os {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+  }
+  .os p { margin: 0; }
+</style>

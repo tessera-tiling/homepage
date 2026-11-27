@@ -1,0 +1,109 @@
+---
+import ProfileStrip from '../brand/ProfileStrip.astro';
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { docPath } from '../../lib/wiki-pages';
+import { loadProfiles, type EvidenceState } from '../../lib/support-manifest';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string, vars = {}) => t(locale, key as MessageKey, vars);
+
+// Colour group and a glyph per state: the state word is always printed next to them.
+const tone: Record<EvidenceState, 'ok' | 'mid' | 'bad'> = {
+  supported: 'ok',
+  verified: 'ok',
+  'implemented-unverified': 'mid',
+  experimental: 'mid',
+  candidate: 'mid',
+  'spike-proven': 'mid',
+  blocked: 'bad',
+  rejected: 'bad',
+};
+const glyph = { ok: '✓', mid: '!', bad: '✕' } as const;
+// manifest profile_id -> wiki page name (wiki/_Sidebar.md, Platforms group)
+const wikiPage: Record<string, string> = {
+  'xfce-x11': 'profile-xfce-x11',
+  'gnome-wayland': 'profile-gnome-wayland',
+  'plasma-wayland': 'profile-kde-plasma-wayland',
+  macos: 'profile-macos',
+  'windows-11': 'profile-windows',
+};
+const cards = await Promise.all(
+  loadProfiles().map(async (p) => ({
+    ...p,
+    name: m(`platform.profile.${p.profile_id}.name`),
+    state: m(`platform.state.${p.evidence_state}`),
+    guide: await docPath(locale, wikiPage[p.profile_id] ?? 'Support'),
+  })),
+);
+---
+<section class="platforms shell" aria-labelledby="platforms-title">
+  <h2 id="platforms-title">{m('platform.title')}</h2>
+  <p class="platforms-intro">{m('platform.intro')}</p>
+  <ul class="platform-grid">
+    {cards.map((p) => (
+      <li class="platform" data-profile={p.profile_id} data-state={p.evidence_state}>
+        <ProfileStrip profile={p.profile_id as 'xfce-x11'} label={p.name} />
+        <div class="pbody">
+        <p class={`state state-${tone[p.evidence_state]}`}>
+          <span aria-hidden="true">{glyph[tone[p.evidence_state]]}</span>
+          {m('platform.status')}: <strong>{p.state}</strong>
+        </p>
+        {p.evidence_state !== 'supported' && <p class="not-supported">{m('platform.notSupported')}</p>}
+        <dl>
+          <dt>{m('platform.versionLabel')}</dt>
+          <dd>{p.version ?? m('platform.pending')}</dd>
+          <dt>{m('platform.integrationLabel')}</dt>
+          <dd>{m(`platform.profile.${p.profile_id}.integration`)}</dd>
+          <dt>{m('platform.sessionLabel')}</dt>
+          <dd>{[p.session, p.arch].map((v) => v ?? m('platform.pending')).join(' · ')}</dd>
+          <dt>{m('platform.operationsLabel')}</dt>
+          <dd>{m('platform.operations', { n: p.operations.length })}</dd>
+        </dl>
+        <a href={p.guide}>{m('platform.guide', { name: p.name })}</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .platforms { padding-block: 40px 110px; }
+  .platforms-intro { max-width: 60ch; color: var(--color-text-muted); }
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-5);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .platform {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+  }
+  .pbody { display: grid; align-content: start; flex: 1; gap: var(--space-3); padding: var(--space-5); }
+  .platform p, .platform dl { margin: 0; }
+  .state {
+    justify-self: start;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-s);
+    font-size: var(--text-sm);
+  }
+  .state > span { margin-inline-end: var(--space-2); }
+  .state-ok { color: var(--color-state-ok); background: var(--color-state-ok-bg); }
+  .state-mid { color: var(--color-state-mid); background: var(--color-state-mid-bg); }
+  .state-bad { color: var(--color-state-bad); background: var(--color-state-bad-bg); }
+  .not-supported { font-size: var(--text-sm); font-weight: 600; }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+  dt { color: var(--color-text-muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  /* CJK: phrase breaks; break-word keeps kana/latin words whole unless a lone token overflows. */
+  :global(:lang(ja)) dd, :global(:lang(zh)) dd { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
+  @supports not (word-break: auto-phrase) { :global(:lang(ja)) dd { word-break: keep-all; } }
+  a { display: inline-block; padding-block: var(--space-1); color: var(--color-link); text-decoration: underline; }
+</style>
