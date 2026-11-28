@@ -1,4 +1,4 @@
 [submodule "wiki"]
 	path = wiki
-	url = git@github.com:fabioluciano/tessera.wiki.git
+	url = git@github.com:tessera-tiling/tessera-tiling.wiki.git
 	branch = launch
