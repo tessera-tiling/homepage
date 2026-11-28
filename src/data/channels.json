@@ -256,8 +256,8 @@
     "kind": "source",
     "system": "any",
     "arch": "any",
-    "artifact": "https://github.com/fabioluciano/tessera",
-    "command": "git clone https://github.com/fabioluciano/tessera.git\ncd tessera\ncargo build --release --locked -p tessera-app -p tessera-worker -p tessera-ui-plugin-gtk\nTESSERA_UI_PLUGIN_DIR=\"$PWD/target/release\" target/release/tessera",
+    "artifact": "https://github.com/tessera-tiling/tessera-tilling",
+    "command": "git clone https://github.com/tessera-tiling/tessera-tilling.git\ncd tessera-tilling\ncargo build --release --locked -p tessera-app -p tessera-worker -p tessera-ui-plugin-gtk\nTESSERA_UI_PLUGIN_DIR=\"$PWD/target/release\" target/release/tessera",
     "claim": "Needs Rust 1.100+ and, on Linux, the GTK 4.18+ development files.",
     "released": true,
     "evidence": "README.md#install"

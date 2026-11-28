@@ -77,5 +77,5 @@ jobs:
               --base main \
               --head "$BRANCH" \
               --title "chore(release): sync Tessera v${VERSION}" \
-              --body "Automatically synced \`src/data/release.json\` and \`src/data/channels.json\` from the published GitHub release \`v${VERSION}\` of \`fabioluciano/tessera\`. All site build, i18n, link, and wiki checks passed."
+              --body "Automatically synced \`src/data/release.json\` and \`src/data/channels.json\` from the published GitHub release \`v${VERSION}\` of \`tessera-tiling/tessera-tilling\`. All site build, i18n, link, and wiki checks passed."
           fi
