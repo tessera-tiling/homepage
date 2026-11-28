@@ -44,7 +44,7 @@ itself does not change external settings or prove publication.
 
 - `src/data/release.json` stores `{ version, date, url, notes_url }`, where `url` is the GitHub release asset download base and `notes_url` is the release notes page.
 - `src/data/channels.json` lists download and installation channels (`artifact`, `thirdparty`, `source`) rendered on `/<locale>/download`.
-- Runs every 6 hours via `schedule`, on `repository_dispatch` (`tessera-release`), or manually via `workflow_dispatch`.
+- Triggered by `fabioluciano/tessera` via `repository_dispatch` (`tessera-release`) or manually via `workflow_dispatch`.
 - Executes `node scripts/sync-release.mjs`, runs `npm run check`, and opens or updates a PR (`release/sync-v<version>`) when a new release or asset changes.
 - Verify the sync logic locally with `npm run test:sync`.
 
