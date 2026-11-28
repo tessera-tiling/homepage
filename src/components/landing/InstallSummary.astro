@@ -1,7 +1,7 @@
 ---
 import channels from '../../data/channels.json';
 import { t, type Locale, type MessageKey } from '../../i18n';
-import { download } from '../../lib/routes';
+import { PKG_URL } from '../../lib/links';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -12,7 +12,7 @@ const active = channels.filter((c) => c.released);
   <h2 id="install-title">{m('install.title')}</h2>
   <div class="os">
   <p>{active.length > 0 ? m('install.available', { channels: active.map((c) => (c.kind === 'source' ? m('install.source') : c.label)).join(', ') }) : m('install.soon')}</p>
-  <p><a class="button button-primary" href={download(locale)}>{m('install.cta')}</a></p>
+  <p><a class="button button-primary" href={PKG_URL}>{m('install.cta')}</a></p>
   </div>
 </section>
 
