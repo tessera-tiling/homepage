@@ -2,7 +2,7 @@
 
 The Astro site builds its documentation from the Markdown pages in `wiki/`.
 `wiki/` is a git submodule of the Tessera wiki repository
-(`git@github.com:tessera-tiling/tessera-tiling.wiki.git`, branch `launch`).
+(`https://github.com/tessera-tiling/tessera-tiling.wiki.git`, branch `master`).
 English is the reference; translated wiki pages use `<locale>--<page>.md`.
 Links to an untranslated page go to the English page.
 
@@ -21,12 +21,12 @@ mise run check      # build and every check script
 ```
 
 Without a submodule checkout, run `git submodule update --init --recursive`.
-To move the wiki to its latest `launch`: `git submodule update --remote wiki`.
+To move the wiki to its latest `master`: `git submodule update --remote wiki`.
 
 ## Publish
 
 The Pages workflow checks out the submodule and moves it to the latest wiki
-`launch` before it builds, so a wiki change is published by the next run.
+`master` before it builds, so a wiki change is published by the next run.
 
 Publishing is locked. A push to `main` or a pull request only runs `build`.
 To publish, the owner must set the repository variable
