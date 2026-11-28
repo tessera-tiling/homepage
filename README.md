@@ -2,7 +2,7 @@
 
 The Astro site builds its documentation from the Markdown pages in `wiki/`.
 `wiki/` is a git submodule of the Tessera wiki repository
-(`git@github.com:tessera-tiling/tessera-tilling.wiki.git`, branch `launch`).
+(`git@github.com:tessera-tiling/tessera-tiling.wiki.git`, branch `launch`).
 English is the reference; translated wiki pages use `<locale>--<page>.md`.
 Links to an untranslated page go to the English page.
 
@@ -34,17 +34,17 @@ To publish, the owner must set the repository variable
 (`workflow_dispatch`) with the `publish` input checked. Both are required;
 otherwise `Configure Pages`, `Upload site` and `deploy` are skipped.
 
-The `CNAME` file prepares `tesseratilling.app`; a working deployment also
+The `CNAME` file prepares `tesseratiling.app`; a working deployment also
 requires a configured GitHub Pages site, domain verification and DNS. The file
 itself does not change external settings or prove publication.
 
 ## Sync releases
 
-`.github/workflows/sync-release.yml` keeps `src/data/release.json` and `src/data/channels.json` aligned with the latest published GitHub release of `tessera-tiling/tessera-tilling`:
+`.github/workflows/sync-release.yml` keeps `src/data/release.json` and `src/data/channels.json` aligned with the latest published GitHub release of `tessera-tiling/tessera-tiling`:
 
 - `src/data/release.json` stores `{ version, date, url, notes_url }`, where `url` is the GitHub release asset download base and `notes_url` is the release notes page.
 - `src/data/channels.json` lists download and installation channels (`artifact`, `thirdparty`, `source`) rendered on `/<locale>/download`.
-- Triggered by `tessera-tiling/tessera-tilling` via `repository_dispatch` (`tessera-release`) or manually via `workflow_dispatch`.
+- Triggered by `tessera-tiling/tessera-tiling` via `repository_dispatch` (`tessera-release`) or manually via `workflow_dispatch`.
 - Executes `node scripts/sync-release.mjs`, runs `npm run check`, and opens or updates a PR (`release/sync-v<version>`) when a new release or asset changes.
 - Verify the sync logic locally with `npm run test:sync`.
 
@@ -55,8 +55,8 @@ that repo; to refresh them, copy the files again.
 
 | Source in the app repo | Destination here |
 | --- | --- |
-| `crates/tessera-ui/assets/icons/app.tesseratilling.Tessera.svg`, `tessera-window.svg`, `tessera-tray.svg`, `tessera-tray-24.svg`, `tessera.ico` | `src/assets/app/icons/` |
-| `crates/tessera-ui/assets/icons/app.tesseratilling.Tessera-{about,agents,application,areas,layouts,mouse,rules,shortcuts,spacing}-symbolic.svg` | `src/assets/app/icons/` |
+| `crates/tessera-ui/assets/icons/app.tesseratiling.Tessera.svg`, `tessera-window.svg`, `tessera-tray.svg`, `tessera-tray-24.svg`, `tessera.ico` | `src/assets/app/icons/` |
+| `crates/tessera-ui/assets/icons/app.tesseratiling.Tessera-{about,agents,application,areas,layouts,mouse,rules,shortcuts,spacing}-symbolic.svg` | `src/assets/app/icons/` |
 | `crates/tessera-ui/assets/layouts/*.svg` | `src/assets/app/layouts/` |
 | `docs/compatibility/support-manifest.yaml` | `src/data/support-manifest.yaml` |
 | `LICENSE` | `LICENSE` |

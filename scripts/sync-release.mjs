@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Syncs src/data/release.json and src/data/channels.json from the latest
- * published GitHub release of tessera-tiling/tessera-tilling.
+ * published GitHub release of tessera-tiling/tessera-tiling.
  *
  * Usage:
  *   node scripts/sync-release.mjs
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RELEASE_PATH = resolve(ROOT, 'src/data/release.json');
 const CHANNELS_PATH = resolve(ROOT, 'src/data/channels.json');
-const DEFAULT_REPO = 'tessera-tiling/tessera-tilling';
+const DEFAULT_REPO = 'tessera-tiling/tessera-tiling';
 
 /** Expand a channel artifact template into concrete candidate asset filenames. */
 export function expandArtifactCandidates(pattern, version) {
@@ -106,7 +106,7 @@ function runSelftest() {
   const sampleRelease = {
     tag_name: 'v0.1.0',
     published_at: '2026-12-01T12:34:56Z',
-    html_url: 'https://github.com/tessera-tiling/tessera-tilling/releases/tag/v0.1.0',
+    html_url: 'https://github.com/tessera-tiling/tessera-tiling/releases/tag/v0.1.0',
     draft: false,
     prerelease: false,
     assets: [
@@ -122,8 +122,8 @@ function runSelftest() {
   assert.deepEqual(first.release, {
     version: '0.1.0',
     date: '2026-12-01',
-    url: 'https://github.com/tessera-tiling/tessera-tilling/releases/download/v0.1.0',
-    notes_url: 'https://github.com/tessera-tiling/tessera-tilling/releases/tag/v0.1.0',
+    url: 'https://github.com/tessera-tiling/tessera-tiling/releases/download/v0.1.0',
+    notes_url: 'https://github.com/tessera-tiling/tessera-tiling/releases/tag/v0.1.0',
   });
 
   const byId = Object.fromEntries(first.channels.map((c) => [c.id, c]));

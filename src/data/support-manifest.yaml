@@ -100,7 +100,7 @@ perfis:
     versao_do_wm: KWin 6
     sessao: wayland
     arquitetura: x86_64
-    versao_da_integracao_ou_protocolo: script KWin opt-in; D-Bus app.tesseratilling.Tessera.KWin1
+    versao_da_integracao_ou_protocolo: script KWin opt-in; D-Bus app.tesseratiling.Tessera.KWin1
     fonte_oficial_url: "https://invent.kde.org/plasma/kwin/-/tags/v6.8.2"
     data_da_consulta: 2026-11-07
     referencia_verificada: "tag v6.8.2; commit f130ab33c8e6f3b9d728aade87836086ae9a8ed4"

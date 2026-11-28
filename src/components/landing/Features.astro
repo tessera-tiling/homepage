@@ -12,7 +12,7 @@ const m = (key: string, vars?: Record<string, string | number>) => t(locale, key
 // The app's own symbolic icons (src/assets/app/icons) are read, never edited.
 const assets = resolve(process.cwd(), 'src/assets/app');
 const icon = (name: string) => {
-  const raw = readFileSync(resolve(assets, `icons/app.tesseratilling.Tessera-${name}-symbolic.svg`), 'utf8');
+  const raw = readFileSync(resolve(assets, `icons/app.tesseratiling.Tessera-${name}-symbolic.svg`), 'utf8');
   const viewBox = raw.match(/<svg[^>]*\bviewBox="([^"]+)"/)?.[1] ?? '0 0 24 24';
   const body = raw
     .replace(/<style[\s\S]*?<\/style>/, '')

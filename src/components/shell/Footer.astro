@@ -24,7 +24,7 @@ const m = (key: string) => t(locale, key as MessageKey);
     <nav aria-label={m('footer.license')}>
       <a href={LICENSE_PATH}>{m('footer.license')}</a>
       <a href={`${REPO_URL}/blob/main/SECURITY.md`} rel="noopener">{m('footer.security')}</a>
-      <a href="mailto:contact@tesseratilling.app">{m('footer.contact')}: contact@tesseratilling.app</a>
+      <a href="mailto:contact@tesseratiling.app">{m('footer.contact')}: contact@tesseratiling.app</a>
     </nav>
     <nav aria-label={m('footer.languages')}>
       {locales.map((l) => <a href={landing(l)} lang={l} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{languageNames[l]}</a>)}

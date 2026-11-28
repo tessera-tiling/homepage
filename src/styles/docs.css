@@ -560,7 +560,7 @@ kbd {
   background: none;
 }
 
-.docs-article img[src$="app.tesseratilling.Tessera.svg"] {
+.docs-article img[src$="app.tesseratiling.Tessera.svg"] {
   width: clamp(4rem, 12vw, 6rem);
   margin: 0 0 1rem;
 }

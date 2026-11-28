@@ -33,7 +33,7 @@ const lightVars = declarations(lightCss);
 const darkVars = { ...lightVars, ...declarations(darkCss.join('')) };
 
 export default defineConfig({
-  site: 'https://tesseratilling.app',
+  site: 'https://tesseratiling.app',
   trailingSlash: 'always',
   integrations: [sitemap({
     i18n: { defaultLocale: 'en', locales: Object.fromEntries(locales.map((l) => [l, l])) },

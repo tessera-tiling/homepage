@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 const here = dirname(import.meta.filename);
 const repoRoot = resolve(here, '..');
 const ASSETS = join('src', 'assets', 'app');
-const LOGO = 'app.tesseratilling.Tessera.svg';
+const LOGO = 'app.tesseratiling.Tessera.svg';
 // Expired wording: [label, test on one line].
 const STALE = [
   ['"General page"', (l) => /General page/i.test(l)],
