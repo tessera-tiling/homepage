@@ -36,7 +36,11 @@ jobs:
             *) echo "::error::wiki must be a git submodule"; exit 1 ;;
           esac
       - name: Use the latest wiki launch
-        run: git submodule update --init --remote wiki
+        # actions/checkout clones the submodule shallow, tracking only the wiki's
+        # default branch (master); fetch launch so --remote can resolve it.
+        run: |
+          git -C wiki fetch --depth=1 origin +refs/heads/launch:refs/remotes/origin/launch
+          git submodule update --init --remote wiki
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
