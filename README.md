@@ -28,11 +28,8 @@ To move the wiki to its latest `master`: `git submodule update --remote wiki`.
 The Pages workflow checks out the submodule and moves it to the latest wiki
 `master` before it builds, so a wiki change is published by the next run.
 
-Publishing is locked. A push to `main` or a pull request only runs `build`.
-To publish, the owner must set the repository variable
-`SITE_PUBLISH_AUTHORIZED=true` and then run the workflow manually
-(`workflow_dispatch`) with the `publish` input checked. Both are required;
-otherwise `Configure Pages`, `Upload site` and `deploy` are skipped.
+Pushes to `main` and manual `workflow_dispatch` runs build and deploy to
+GitHub Pages automatically. Pull requests only run `build`.
 
 The `CNAME` file prepares `tesseratiling.app`; a working deployment also
 requires a configured GitHub Pages site, domain verification and DNS. The file
