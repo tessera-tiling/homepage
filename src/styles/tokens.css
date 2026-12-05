@@ -6,8 +6,7 @@
    - src/assets/app/icons/tessera-window.svg:3-7  the four pieces and the T
    - src/assets/app/icons/app.tesseratiling.Tessera.svg  lead #12303C, glass #EEF3F6
    - brand colour: teal glass #0E93A1 darkened (light) or lightened (dark) to reach 4.5:1
-   - state colours and type: docs/superpowers/specs/2026-11-11-identidade-visual/index.html
-     (lines 8-9 state, 12 and 18-19 type, 115 brand decision)
+   - semantic state colours and typography: the role definitions below
    Dark theme overrides the semantic layer only (prefers-color-scheme). */
 :root {
   color-scheme: light dark;
