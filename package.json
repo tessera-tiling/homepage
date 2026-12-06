@@ -9,7 +9,8 @@
     "check": "astro build && node scripts/run-checks.mjs",
     "sync-release": "node scripts/sync-release.mjs",
     "render-og": "node scripts/render-og.mjs",
-    "test:sync": "node scripts/sync-release.mjs --selftest"
+    "test:sync": "node scripts/sync-release.mjs --selftest",
+    "test:checks": "node scripts/check-tokens.mjs --self-test && node scripts/render-og.mjs --self-test && node scripts/check-head.mjs --self-test && node scripts/check-weight.mjs --self-test && node scripts/check-claims.mjs --self-test"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.9",

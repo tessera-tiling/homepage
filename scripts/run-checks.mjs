@@ -14,6 +14,10 @@ const CHECKS = [
   ['check-mobile-nav.mjs', []],
   ['check-links.mjs', ['dist']],
   ['check-wiki.mjs', ['./wiki']],
+  ['check-weight.mjs', ['--self-test']],
+  ['check-weight.mjs', []],
+  ['check-claims.mjs', ['--self-test']],
+  ['check-claims.mjs', []],
 ];
 
 const summary = [];
