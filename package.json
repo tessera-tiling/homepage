@@ -10,7 +10,7 @@
     "sync-release": "node scripts/sync-release.mjs",
     "render-og": "node scripts/render-og.mjs",
     "test:sync": "node scripts/sync-release.mjs --selftest",
-    "test:checks": "node scripts/check-tokens.mjs --self-test && node scripts/render-og.mjs --self-test && node scripts/check-head.mjs --self-test && node scripts/check-weight.mjs --self-test && node scripts/check-claims.mjs --self-test && node scripts/audit-a11y.mjs --self-test && node scripts/audit-perf.mjs --self-test",
+    "test:checks": "node scripts/check-i18n.mjs --self-test && node scripts/check-links.mjs --self-test && node scripts/check-wiki.mjs --self-test && node scripts/check-tokens.mjs --self-test && node scripts/render-og.mjs --self-test && node scripts/check-head.mjs --self-test && node scripts/check-weight.mjs --self-test && node scripts/check-claims.mjs --self-test && node scripts/audit-a11y.mjs --self-test && node scripts/audit-perf.mjs --self-test",
     "audit:a11y": "node scripts/audit-a11y.mjs",
     "audit:perf": "node scripts/audit-perf.mjs",
     "test:site-workflow": "node scripts/test-site-pages.mjs"
