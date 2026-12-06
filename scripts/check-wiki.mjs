@@ -2,9 +2,10 @@
 // SITE-07 gate for the wiki submodule: pages vs sidebarGroups, links, images, assets copies, stale phrases.
 // Usage: check-wiki.mjs [wikiDir=./wiki] [--self-test]
 // Exit: 0 ok, 1 failure, 2 PENDING (the wiki checkout is missing or empty: the input does not exist yet).
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const here = dirname(import.meta.filename);
 const repoRoot = resolve(here, '..');
@@ -74,8 +75,38 @@ export function check(wiki, root, pages) {
   const [wl, al] = [join(wiki, 'images', LOGO), join(root, ASSETS, 'icons', LOGO)];
   if (!existsSync(wl) || !existsSync(al)) errors.push(`logo ${LOGO}: missing on one side`);
   else if (!read(wl).equals(read(al))) errors.push(`logo ${LOGO} differs from src/assets/app/icons`);
+  errors.push(...screenshotErrors(join(wiki, 'images', 'screenshots')));
   return errors;
 }
+
+// Manifest entries <-> PNG files, both ways; png_sha256 must match the file bytes.
+export function screenshotErrors(dir) {
+  if (!existsSync(dir)) return [];
+  const manifest = join(dir, 'SOURCES.json');
+  if (!existsSync(manifest)) return ['wiki/images/screenshots has no SOURCES.json'];
+  const errors = [];
+  const entries = JSON.parse(readFileSync(manifest, 'utf8'));
+  const pngs = [];
+  const walk = (d, rel) => {
+    for (const n of readdirSync(d)) {
+      const p = join(d, n);
+      const r = rel ? `${rel}/${n}` : n;
+      if (statSync(p).isDirectory()) walk(p, r);
+      else if (n.endsWith('.png')) pngs.push(r);
+    }
+  };
+  walk(dir, '');
+  const listed = new Set(entries.map((e) => e.file));
+  for (const f of pngs) if (!listed.has(f)) errors.push(`screenshots/${f} is not listed in SOURCES.json`);
+  for (const e of entries) {
+    const p = join(dir, e.file);
+    if (!existsSync(p)) { errors.push(`SOURCES.json lists "${e.file}" but the file is missing`); continue; }
+    const digest = createHash('sha256').update(readFileSync(p)).digest('hex');
+    if (e.png_sha256 !== digest) errors.push(`screenshots/${e.file}: png_sha256 does not match the file`);
+  }
+  return errors;
+}
+
 
 function selfTest() {
   const tmp = mkdtempSync(join(tmpdir(), 'check-wiki-'));
@@ -90,6 +121,8 @@ function selfTest() {
     put(`wiki/images/${LOGO}`, '<svg>logo</svg>');
     put(join(ASSETS, 'layouts', 'l.svg'), '<svg/>');
     put(join(ASSETS, 'icons', LOGO), '<svg>logo</svg>');
+    put('wiki/images/screenshots/p/a.png', 'png');
+    put('wiki/images/screenshots/SOURCES.json', JSON.stringify([{ file: 'p/a.png', png_sha256: createHash('sha256').update('png').digest('hex') }]));
   };
   const run = () => check(join(tmp, 'wiki'), tmp, pages);
   try {
@@ -103,6 +136,9 @@ function selfTest() {
       'missing image': () => put('wiki/Home.md', '![x](images/none.png)'),
       'stale phrase': () => put('wiki/install.md', 'Open the General page.'),
       'diverging logo': () => put(`wiki/images/${LOGO}`, '<svg>old</svg>'),
+      'unlisted screenshot': () => put('wiki/images/screenshots/p/b.png', 'png'),
+      'dangling manifest entry': () => rmSync(join(tmp, 'wiki/images/screenshots/p/a.png')),
+      'screenshot hash mismatch': () => put('wiki/images/screenshots/p/a.png', 'changed'),
       'diverging layout': () => put('wiki/images/layouts/l.svg', '<svg old/>'),
     };
     for (const [name, apply] of Object.entries(breaks)) {
