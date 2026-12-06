@@ -4,7 +4,14 @@ import { dirname, join } from 'node:path';
 
 const here = dirname(import.meta.filename);
 const CHECKS = [
+  ['check-tokens.mjs', ['--self-test']],
+  ['check-tokens.mjs', []],
+  ['render-og.mjs', ['--self-test']],
+  ['render-og.mjs', ['--check']],
   ['check-i18n.mjs', []],
+  ['check-head.mjs', ['--self-test']],
+  ['check-head.mjs', []],
+  ['check-mobile-nav.mjs', []],
   ['check-links.mjs', ['dist']],
   ['check-wiki.mjs', ['./wiki']],
 ];

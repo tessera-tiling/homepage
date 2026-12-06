@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "check": "astro build && node scripts/run-checks.mjs",
     "sync-release": "node scripts/sync-release.mjs",
+    "render-og": "node scripts/render-og.mjs",
     "test:sync": "node scripts/sync-release.mjs --selftest"
   },
   "dependencies": {
