@@ -144,7 +144,7 @@ perfis:
     escopo_da_evidencia: macOS Accessibility API with native AppKit UI provider
     motivo_do_bloqueio: null
     host_runner:
-      ci: GitHub Actions macos-26 (no GA macOS 27 runner)
+      ci: GitHub Actions macos-26 (macOS 27 GA only as the xcode-27 toolchain image — not used)
       smoke: macOS arm64
   - profile_id: windows-11
     os: Windows
