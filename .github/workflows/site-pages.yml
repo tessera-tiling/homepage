@@ -28,7 +28,8 @@ jobs:
       - name: Check out the site and the wiki submodule
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: recursive
+          # No `submodules:` here on purpose: checkout fetches submodules with GITHUB_TOKEN,
+          # which wiki.git rejects (404). "Use the latest wiki" below fetches it anonymously.
           persist-credentials: false
       - name: Require wiki submodule
         run: |
