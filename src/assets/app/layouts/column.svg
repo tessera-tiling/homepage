@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="320" height="200">
-  <style>.canvas{fill:#f5f8f8;stroke:#d3dcdc}.window>rect{fill:#d5f0ec;stroke:#0f766e}.window>.line,.window>circle{fill:#0f766e}.accent>rect{fill:#0f766e;stroke:#0f766e}.accent>.line,.accent>circle{fill:#ffffff}@media (prefers-color-scheme:dark){.canvas{fill:#1b1f22;stroke:#3f474c}.window>rect{fill:#16403c;stroke:#5fd6c8}.window>.line,.window>circle{fill:#5fd6c8}.accent>rect{fill:#5fd6c8;stroke:#5fd6c8}.accent>.line,.accent>circle{fill:#06302c}}</style>
-  <rect class="canvas" x="0.375" y="0.375" width="159.25" height="99.25" rx="5" stroke-width="0.75"/>
+  <style>.canvas{fill:#1f1f1f;fill-opacity:0.07;stroke:none}.window>rect{fill:#cedef2;stroke:#1d6cd2}.window>.line{fill:#1d6cd2}.accent>rect{fill:#1d6cd2;stroke:#1d6cd2}.accent>.line{fill:#ffffff}@media (prefers-color-scheme:dark){.canvas{fill:#ffffff;fill-opacity:0.07;stroke:none}.window>rect{fill:#35404c;stroke:#78aeed}.window>.line{fill:#78aeed}.accent>rect{fill:#78aeed;stroke:#78aeed}.accent>.line{fill:#000000}}</style>
+  <rect class="canvas" x="0" y="0" width="160" height="100" rx="5"/>
   <g class="accent" transform="translate(4.50 4.50)">
     <animate attributeName="opacity" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1008;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="0;1;1;1;1;1;1;1;1;0"/>
     <animateTransform attributeName="transform" type="translate" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1008;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="12.05 9.05;4.50 4.50;4.50 4.50;4.50 4.50;4.50 4.50;4.50 4.50;4.50 4.50;4.50 4.50;4.50 4.50;4.50 4.50"/>
@@ -8,12 +8,9 @@
       <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1008;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="135.90;151.00;151.00;74.50;74.50;74.50;74.50;74.50;74.50;74.50"/>
       <animate attributeName="height" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1008;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="81.90;91.00;91.00;91.00;91.00;91.00;91.00;91.00;91.00;91.00"/>
     </rect>
-    <rect class="line" y="8" width="74.50" height="0.5" opacity="0.45" stroke="none">
-      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1008;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="135.90;151.00;151.00;74.50;74.50;74.50;74.50;74.50;74.50;74.50"/>
+    <rect class="line" x="0.75" y="8" width="73.00" height="0.5" opacity="0.45" stroke="none">
+      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1008;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="134.40;149.50;149.50;73.00;73.00;73.00;73.00;73.00;73.00;73.00"/>
     </rect>
-    <circle cx="4" cy="4" r="0.95"/>
-    <circle cx="7.25" cy="4" r="0.95"/>
-    <circle cx="10.5" cy="4" r="0.95"/>
   </g>
   <g class="window" transform="translate(81.00 4.50)">
     <animate attributeName="opacity" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="0;0;1;1;1;1;1;1;0"/>
@@ -22,12 +19,9 @@
       <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="67.05;67.05;74.50;74.50;36.25;36.25;23.82;23.82;23.82"/>
       <animate attributeName="height" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="81.90;81.90;91.00;91.00;91.00;91.00;91.00;91.00;91.00"/>
     </rect>
-    <rect class="line" y="8" width="23.82" height="0.5" opacity="0.45" stroke="none">
-      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="67.05;67.05;74.50;74.50;36.25;36.25;23.82;23.82;23.82"/>
+    <rect class="line" x="0.75" y="8" width="22.32" height="0.5" opacity="0.45" stroke="none">
+      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.1545;0.2553;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="65.55;65.55;73.00;73.00;34.75;34.75;22.32;22.32;22.32"/>
     </rect>
-    <circle cx="4" cy="4" r="0.95"/>
-    <circle cx="7.25" cy="4" r="0.95"/>
-    <circle cx="10.5" cy="4" r="0.95"/>
   </g>
   <g class="window" transform="translate(106.82 4.50)">
     <animate attributeName="opacity" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="0;0;1;1;1;1;0"/>
@@ -36,12 +30,9 @@
       <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="32.62;32.62;36.25;36.25;22.86;22.86;22.86"/>
       <animate attributeName="height" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="81.90;81.90;91.00;91.00;91.00;91.00;91.00"/>
     </rect>
-    <rect class="line" y="8" width="22.86" height="0.5" opacity="0.45" stroke="none">
-      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="32.62;32.62;36.25;36.25;22.86;22.86;22.86"/>
+    <rect class="line" x="0.75" y="8" width="21.36" height="0.5" opacity="0.45" stroke="none">
+      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.3089;0.4098;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="31.12;31.12;34.75;34.75;21.36;21.36;21.36"/>
     </rect>
-    <circle cx="4" cy="4" r="0.95"/>
-    <circle cx="7.25" cy="4" r="0.95"/>
-    <circle cx="10.5" cy="4" r="0.95"/>
   </g>
   <g class="window" transform="translate(131.68 4.50)">
     <animate attributeName="opacity" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="0;0;1;1;0"/>
@@ -50,11 +41,8 @@
       <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="21.44;21.44;23.82;23.82;23.82"/>
       <animate attributeName="height" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="81.90;81.90;91.00;91.00;91.00"/>
     </rect>
-    <rect class="line" y="8" width="23.82" height="0.5" opacity="0.45" stroke="none">
-      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="21.44;21.44;23.82;23.82;23.82"/>
+    <rect class="line" x="0.75" y="8" width="22.32" height="0.5" opacity="0.45" stroke="none">
+      <animate attributeName="width" dur="6.150s" calcMode="spline" keyTimes="0.0000;0.4634;0.5642;0.9220;1.0000" keySplines="0 0 1 1;0.2 0 0 1;0 0 1 1;0.2 0 0 1" repeatCount="indefinite" values="19.94;19.94;22.32;22.32;22.32"/>
     </rect>
-    <circle cx="4" cy="4" r="0.95"/>
-    <circle cx="7.25" cy="4" r="0.95"/>
-    <circle cx="10.5" cy="4" r="0.95"/>
   </g>
 </svg>
