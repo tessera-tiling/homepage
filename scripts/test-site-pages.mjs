@@ -45,6 +45,10 @@ expect(auditSteps.some((n) => /audit:perf|performance/i.test(n)), 'audit does no
 const dlStep = (jobs.audit?.steps ?? []).find((s) => String(s.uses ?? '').startsWith('actions/download-artifact'));
 expect(dlStep?.with?.name === 'site-dist', `audit downloads artifact "${dlStep?.with?.name}", expected "site-dist"`);
 expect(dlStep?.with?.path === 'dist', `audit extracts artifact to "${dlStep?.with?.path}", expected "dist"`);
+const auditRuns = (jobs.audit?.steps ?? []).map((s) => String(s.run ?? '')).join('\n');
+expect(auditRuns.includes('google-chrome --version'), 'audit does not print google-chrome --version');
+expect(auditRuns.includes('command -v google-chrome') && auditRuns.includes('chrome-for-testing-public'), 'audit lacks the pinned-Chrome install fallback for an absent runner Chrome');
+expect(jobs.audit?.env?.PLAYWRIGHT_CHROME === '/usr/bin/google-chrome', `audit does not bind PLAYWRIGHT_CHROME to /usr/bin/google-chrome (got "${jobs.audit?.env?.PLAYWRIGHT_CHROME}")`);
 
 // --- structural: deploy job ---------------------------------------------
 expect(jobs.deploy, 'missing job: deploy');
