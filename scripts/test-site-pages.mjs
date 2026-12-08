@@ -35,6 +35,9 @@ const uploadStep = (jobs.build?.steps ?? []).find((s) => String(s.uses ?? '').st
 expect(uploadStep, 'build lacks an actions/upload-artifact step');
 expect(uploadStep?.with?.name === 'site-dist', `build artifact name is "${uploadStep?.with?.name}", expected "site-dist"`);
 expect(uploadStep?.with?.path === 'dist', `build artifact path is "${uploadStep?.with?.path}", expected "dist"`);
+const buildRuns = (jobs.build?.steps ?? []).map((s) => String(s.run ?? '')).join('\n');
+expect(buildRuns.includes('command -v google-chrome') && buildRuns.includes('chrome-for-testing-public'), 'build lacks the pinned-Chrome install fallback for an absent runner Chrome');
+expect(jobs.build?.env?.PLAYWRIGHT_CHROME === '/usr/bin/google-chrome', `build does not bind PLAYWRIGHT_CHROME to /usr/bin/google-chrome (got "${jobs.build?.env?.PLAYWRIGHT_CHROME}")`);
 
 // --- structural: audit job ----------------------------------------------
 expect(jobs.audit, 'missing job: audit');
