@@ -74,7 +74,22 @@ export async function assertDimensions(buffers) {
   if (touch.width !== 180 || touch.height !== 180) throw new Error(`touch is ${touch.width}x${touch.height}, want 180x180`);
 }
 
-// Returns the committed asset paths whose bytes differ from the fresh render (or are missing).
+// Committed renders can differ from fresh ones by libvips resampling noise across
+// architectures, so compare pixels tolerantly, not byte-for-byte.
+const PIXEL_TOLERANCE = 2; // mean absolute per-channel delta
+
+async function meanChannelDelta(a, b) {
+  const [pa, pb] = await Promise.all([
+    sharp(a).ensureAlpha().raw().toBuffer(),
+    sharp(b).ensureAlpha().raw().toBuffer(),
+  ]);
+  if (pa.length !== pb.length) return Infinity;
+  let sum = 0;
+  for (let i = 0; i < pa.length; i += 1) sum += Math.abs(pa[i] - pb[i]);
+  return sum / pa.length;
+}
+
+// Returns the committed asset paths whose pixels differ from the fresh render (or are missing).
 export async function staleAssets(buffers, outputs = OUTPUTS) {
   const stale = [];
   for (const [key, { path }] of Object.entries(outputs)) {
@@ -85,7 +100,15 @@ export async function staleAssets(buffers, outputs = OUTPUTS) {
       stale.push(`${path} (missing)`);
       continue;
     }
-    if (!committed.equals(buffers[key])) stale.push(path);
+    if (committed.equals(buffers[key])) continue;
+    let delta;
+    try {
+      delta = await meanChannelDelta(committed, buffers[key]);
+    } catch {
+      stale.push(path); // undecodable committed asset counts as stale
+      continue;
+    }
+    if (delta > PIXEL_TOLERANCE) stale.push(path);
   }
   return stale;
 }
@@ -103,7 +126,14 @@ async function selfTest() {
     writeFileSync(fixtures.touch.path, fresh.touch);
     cases.push(['matching committed files pass', (await staleAssets(fresh, fixtures)).length === 0]);
 
-    writeFileSync(fixtures.og.path, Buffer.concat([fresh.og, Buffer.from('drift')]));
+    // single-pixel channel noise mimics cross-architecture resampling drift and must pass
+    const meta = await sharp(fresh.og).metadata();
+    const raw = await sharp(fresh.og).ensureAlpha().raw().toBuffer();
+    raw[0] ^= 0xff;
+    writeFileSync(fixtures.og.path, await sharp(raw, { raw: { width: meta.width, height: meta.height, channels: 4 } }).png().toBuffer());
+    cases.push(['single-pixel render noise passes', (await staleAssets(fresh, fixtures)).length === 0]);
+
+    writeFileSync(fixtures.og.path, await sharp(fresh.og).tint({ r: 255, g: 64, b: 64 }).png().toBuffer());
     const drifted = await staleAssets(fresh, fixtures);
     cases.push(['drifted og png is detected', drifted.length === 1 && drifted[0] === fixtures.og.path]);
 
