@@ -1,0 +1,173 @@
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # The wiki lives in another repository and cannot trigger this workflow, so a schedule polls it;
+  # the `changes` job skips the build when the published site already renders the wiki's master.
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+# Runs queue per event and ref, so a scheduled poll never replaces a pending push or manual run;
+# the deploy job holds the shared Pages lock.
+concurrency:
+  group: site-pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    permissions: {}
+    outputs:
+      build: ${{ steps.compare.outputs.build }}
+    steps:
+      - name: Compare the published wiki commit with the wiki master
+        id: compare
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          LATEST=$(git ls-remote https://github.com/tessera-tiling/tessera-tiling.wiki.git refs/heads/master | cut -f1) || LATEST=""
+          PUBLISHED=$(curl -fsSL --max-time 30 https://tesseratiling.app/wiki-sha.txt | tr -d '[:space:]') || PUBLISHED=""
+          echo "wiki master: ${LATEST:-unknown}; published: ${PUBLISHED:-unknown}"
+          if [ -n "$LATEST" ] && [ "$LATEST" = "$PUBLISHED" ]; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      PLAYWRIGHT_CHROME: /usr/bin/google-chrome
+    steps:
+      - name: Check out the site and the wiki submodule
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # No `submodules:` here on purpose: the wiki belongs to the public tessera-tiling
+          # repository, so "Use the latest wiki" below fetches it anonymously.
+          persist-credentials: false
+      - name: Require wiki submodule
+        run: |
+          case "$(git ls-files --stage -- wiki)" in
+            "160000 "*) ;;
+            *) echo "::error::wiki must be a git submodule"; exit 1 ;;
+          esac
+      - name: Use the latest wiki
+        run: git submodule update --init --remote wiki
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.0
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      # Chrome for Testing stable pinned 2026-12-08; bump when audits need a newer engine.
+      - name: Install pinned Chrome when absent
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y unzip libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 libcairo2 libcups2t64 libdrm2 libgbm1 libnspr4 libnss3 libpango-1.0-0 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2
+            curl -fsSL -o /tmp/chrome.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.59/linux64/chrome-linux64.zip
+            sudo unzip -q /tmp/chrome.zip -d /opt
+            sudo ln -sf /opt/chrome-linux64/chrome /usr/bin/google-chrome
+          fi
+      - name: Build and check
+        run: npm run check
+      - name: Upload site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-dist
+          path: dist
+
+  audit:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      PLAYWRIGHT_CHROME: /usr/bin/google-chrome
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.0
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Download site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-dist
+          path: dist
+      # Chrome for Testing stable pinned 2026-12-08; bump when audits need a newer engine.
+      - name: Install pinned Chrome when absent
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y unzip libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 libcairo2 libcups2t64 libdrm2 libgbm1 libnspr4 libnss3 libpango-1.0-0 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2
+            curl -fsSL -o /tmp/chrome.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.59/linux64/chrome-linux64.zip
+            sudo unzip -q /tmp/chrome.zip -d /opt
+            sudo ln -sf /opt/chrome-linux64/chrome /usr/bin/google-chrome
+          fi
+      - name: Print Chrome version
+        run: google-chrome --version
+      - name: Accessibility audit
+        run: npm run audit:a11y
+      - name: Performance audit
+        run: npm run audit:perf
+
+  deploy:
+    if: (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.SITE_PUBLISH_AUTHORIZED == 'true'
+    needs: [build, audit]
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: tessera-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Verify main has not moved
+        run: |
+          MAIN_SHA=$(gh api repos/${{ github.repository }}/commits/main --jq .sha)
+          if [ "$MAIN_SHA" != "${{ github.sha }}" ]; then
+            echo "::error::main moved ($MAIN_SHA != ${{ github.sha }})"
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Download site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-dist
+          path: dist
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

@@ -1,0 +1,22 @@
+import { REPO_URL } from './links';
+
+// One search-index row: [pageId, pageTitle, heading, anchor, text, lang], built by search.json.ts.
+export type SearchRow = [string, string, string, string, string, string];
+
+export type SidebarGroup = 'start' | 'use' | 'platforms' | 'reference';
+
+// Sidebar order is also the previous/next order. Unknown pages land in Use.
+export const sidebarGroups: { key: SidebarGroup; pages: string[] }[] = [
+  { key: 'start', pages: ['Home', 'install', 'user-guide'] },
+  {
+    key: 'use',
+    pages: ['preferences', 'layouts', 'rules', 'shortcuts', 'tray-and-hud', 'custom-layouts', 'ai-agents', 'start-at-login'],
+  },
+  {
+    key: 'platforms',
+    pages: ['profile-xfce-x11', 'profile-gnome-wayland', 'profile-kde-plasma-wayland', 'profile-macos', 'profile-windows', 'Support'],
+  },
+  { key: 'reference', pages: ['configuration', 'cli-and-diagnostics', 'upgrading', 'troubleshooting-xfce', 'faq', 'comparison'] },
+];
+
+export const wikiRepoUrl = `${REPO_URL}/wiki`;

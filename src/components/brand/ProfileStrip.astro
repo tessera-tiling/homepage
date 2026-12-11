@@ -1,0 +1,68 @@
+---
+// Imitates each system's bar with the Tessera tray icon (GNOME: the one-colour T, as in identity option A); decorative, the profile name stays in text.
+import tray16 from '../../assets/app/icons/tessera-tray.svg?url';
+import tray24 from '../../assets/app/icons/tessera-tray-24.svg?url';
+
+interface Props {
+  profile: 'xfce-x11' | 'gnome-wayland' | 'plasma-wayland' | 'macos' | 'windows-11';
+  label: string;
+}
+
+const { profile, label } = Astro.props;
+// Bar height and icon size follow index.html:68-73 of the identity page.
+const bars = {
+  'xfce-x11': { name: 'xfce', icon: 24 },
+  'gnome-wayland': { name: 'gnome', icon: 16 },
+  'plasma-wayland': { name: 'plasma', icon: 24 },
+  macos: { name: 'macos', icon: 16 },
+  'windows-11': { name: 'windows', icon: 24 },
+} as const;
+const { name, icon } = bars[profile];
+---
+<div class="profile-strip">
+  <div class={`strip ${name}`} aria-hidden="true">
+    <span class="ph dot"></span><span class="ph bar"></span>
+    {name === 'gnome'
+      ? <svg class="mono" viewBox="0 0 16 16" width={icon} height={icon}><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor" /><path d="M3 4h10v3H10v5h-4V7H3Z" fill="var(--strip-bg)" /></svg>
+      : <img src={icon === 16 ? tray16 : tray24} alt="" width={icon} height={icon} />}
+    <span class="ph nb"></span>
+    <span class="clock">09:41</span>
+  </div>
+  <span class="profile-name">{label}</span>
+</div>
+
+<style>
+  .profile-strip { display: flex; align-items: center; gap: var(--space-3); }
+  .strip {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 13rem;
+    padding: 0 var(--space-3);
+    color: var(--strip-fg);
+    font: 500 12px/1 system-ui, sans-serif;
+    border-radius: var(--radius-s);
+    background: var(--strip-bg);
+  }
+  .ph { background: currentColor; opacity: .55; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .nb { width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 3px; background: none; }
+  .bar { width: 18px; height: 9px; border-radius: 3px; }
+  .xfce { --strip-bg: var(--strip-xfce-bg); --strip-fg: var(--strip-xfce-fg); height: 2rem; }
+  .gnome { --strip-bg: var(--strip-gnome-bg); --strip-fg: var(--strip-gnome-fg); height: 1.75rem; }
+  .plasma {
+    --strip-bg: var(--strip-plasma-bg);
+    --strip-fg: var(--strip-plasma-fg);
+    height: 2.5rem;
+    border-top: 1px solid var(--strip-plasma-line);
+  }
+  .macos { --strip-bg: var(--strip-macos-bg); --strip-fg: var(--strip-macos-fg); height: 1.625rem; }
+  .windows {
+    --strip-bg: var(--strip-windows-bg);
+    --strip-fg: var(--strip-windows-fg);
+    height: 2.75rem;
+    border-top: 1px solid var(--strip-windows-line);
+  }
+  .profile-name { color: var(--color-text); font-size: var(--text-sm); }
+</style>

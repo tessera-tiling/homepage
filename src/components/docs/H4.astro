@@ -1,0 +1,4 @@
+---
+const { id } = Astro.props;
+---
+<h4 id={id}><slot />{id && <a class="anchor" href={`#${id}`} aria-labelledby={id}>#</a>}</h4>

@@ -1,0 +1,411 @@
+{
+  "researched": "2026-11-14",
+  "tools": [
+    {
+      "id": "tessera",
+      "name": "Tessera"
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "system": "macOS",
+      "repo_url": "https://github.com/ianyh/Amethyst"
+    },
+    {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "system": "macOS",
+      "repo_url": "https://github.com/rxhanson/Rectangle"
+    },
+    {
+      "id": "fancyzones",
+      "name": "FancyZones (PowerToys)",
+      "system": "Windows",
+      "repo_url": "https://github.com/microsoft/PowerToys"
+    },
+    {
+      "id": "komorebi",
+      "name": "komorebi",
+      "system": "Windows",
+      "repo_url": "https://github.com/LGUG2Z/komorebi"
+    },
+    {
+      "id": "tilingshell",
+      "name": "Tiling Shell",
+      "system": "GNOME",
+      "repo_url": "https://github.com/domferr/tilingshell"
+    },
+    {
+      "id": "polonium",
+      "name": "Polonium",
+      "system": "KDE Plasma",
+      "repo_url": "https://github.com/zeroxoneafour/polonium"
+    }
+  ],
+  "rows": [
+    {
+      "id": "systems",
+      "label": "landing.compare.row.systems",
+      "cells": {
+        "tessera": {
+          "value": "landing.compare.systems.tessera",
+          "claim": "A-16, A-17, A-18, A-19, A-20"
+        },
+        "amethyst": {
+          "value": "landing.compare.systems.amethyst",
+          "source_url": "https://github.com/ianyh/Amethyst/blob/development/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.25.0",
+          "quote": "Note: that Amethyst now is only supported on macOS 10.15+."
+        },
+        "rectangle": {
+          "value": "landing.compare.systems.rectangle",
+          "source_url": "https://github.com/rxhanson/Rectangle/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v2.0.4",
+          "quote": "Rectangle supports macOS v14+."
+        },
+        "fancyzones": {
+          "value": "landing.compare.systems.fancyzones",
+          "source_url": "https://learn.microsoft.com/en-us/windows/powertoys/",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.102.3101",
+          "quote": "Windows 10/11"
+        },
+        "komorebi": {
+          "value": "landing.compare.systems.komorebi",
+          "source_url": "https://github.com/LGUG2Z/komorebi/blob/master/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.1.41",
+          "quote": "Windows 10 and above."
+        },
+        "tilingshell": {
+          "value": "landing.compare.systems.tilingshell",
+          "source_url": "https://github.com/domferr/tilingshell/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "18.0",
+          "quote": "Can be installed on Gnome Shells from **42 to 51** on X11 and Wayland"
+        },
+        "polonium": {
+          "value": "landing.compare.systems.polonium",
+          "source_url": "https://github.com/zeroxoneafour/polonium/blob/master/readme.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v1.2.2",
+          "quote": "Works in Wayland Plasma 6.4 and up"
+        }
+      }
+    },
+    {
+      "id": "kind",
+      "label": "landing.compare.row.kind",
+      "cells": {
+        "tessera": {
+          "value": "landing.compare.kind.tessera",
+          "claim": "A-01"
+        },
+        "amethyst": {
+          "value": "landing.compare.kind.amethyst",
+          "source_url": "https://github.com/ianyh/Amethyst/blob/development/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.25.0",
+          "quote": "Tiling window manager for macOS"
+        },
+        "rectangle": {
+          "value": "landing.compare.kind.rectangle",
+          "source_url": "https://github.com/rxhanson/Rectangle/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v2.0.4",
+          "quote": "Rectangle is a window management app for macOS based on Spectacle."
+        },
+        "fancyzones": {
+          "value": "landing.compare.kind.fancyzones",
+          "source_url": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.102.3101",
+          "quote": "FancyZones is a powerful window manager utility in PowerToys that helps you arrange and snap windows into custom layouts"
+        },
+        "komorebi": {
+          "value": "landing.compare.kind.komorebi",
+          "source_url": "https://github.com/LGUG2Z/komorebi/blob/master/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.1.41",
+          "quote": "tiling window manager that works as an extension to Microsoft's"
+        },
+        "tilingshell": {
+          "value": "landing.compare.kind.tilingshell",
+          "source_url": "https://github.com/domferr/tilingshell/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "18.0",
+          "quote": "This is a Gnome Shell extension implementing modern windows tiling system"
+        },
+        "polonium": {
+          "value": "landing.compare.kind.polonium",
+          "source_url": "https://github.com/zeroxoneafour/polonium/blob/master/readme.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v1.2.2",
+          "quote": "An autotile manager for Plasma 6."
+        }
+      }
+    },
+    {
+      "id": "license",
+      "label": "landing.compare.row.license",
+      "cells": {
+        "tessera": {
+          "value": "MIT",
+          "claim": "A-32"
+        },
+        "amethyst": {
+          "value": "MIT",
+          "source_url": "https://github.com/ianyh/Amethyst/blob/development/LICENSE.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.25.0",
+          "quote": "Permission is hereby granted, free of charge"
+        },
+        "rectangle": {
+          "value": "MIT",
+          "source_url": "https://github.com/rxhanson/Rectangle/blob/main/LICENSE",
+          "accessed": "2026-11-14",
+          "tool_version": "v2.0.4",
+          "quote": "MIT License"
+        },
+        "fancyzones": {
+          "value": "MIT",
+          "source_url": "https://github.com/microsoft/PowerToys/blob/main/LICENSE",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.102.3101",
+          "quote": "The MIT License"
+        },
+        "komorebi": {
+          "value": "landing.compare.license.komorebi",
+          "source_url": "https://github.com/LGUG2Z/komorebi/blob/master/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.1.41",
+          "quote": "does not permit any kind of commercial use"
+        },
+        "tilingshell": {
+          "value": "GPL-3.0",
+          "source_url": "https://github.com/domferr/tilingshell/blob/main/LICENSE",
+          "accessed": "2026-11-14",
+          "tool_version": "18.0",
+          "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"
+        },
+        "polonium": {
+          "value": "landing.compare.license.polonium",
+          "source_url": "https://github.com/zeroxoneafour/polonium/blob/master/readme.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v1.2.2",
+          "quote": "Majority of this project is [MIT licensed]"
+        }
+      }
+    },
+    {
+      "id": "layouts",
+      "label": "landing.compare.row.layouts",
+      "cells": {
+        "tessera": {
+          "value": "18",
+          "claim": "A-02"
+        },
+        "amethyst": {
+          "value": "landing.compare.layouts.amethyst",
+          "source_url": "https://github.com/ianyh/Amethyst/blob/development/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.25.0",
+          "quote": "### Available Layouts"
+        },
+        "rectangle": {
+          "value": "unknown"
+        },
+        "fancyzones": {
+          "value": "unknown"
+        },
+        "komorebi": {
+          "value": "unknown"
+        },
+        "tilingshell": {
+          "value": "unknown"
+        },
+        "polonium": {
+          "value": "unknown"
+        }
+      }
+    },
+    {
+      "id": "custom",
+      "label": "landing.compare.row.custom",
+      "cells": {
+        "tessera": {
+          "value": "landing.compare.custom.tessera",
+          "claim": "A-03, A-04"
+        },
+        "amethyst": {
+          "value": "landing.compare.custom.amethyst",
+          "source_url": "https://github.com/ianyh/Amethyst/blob/development/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.25.0",
+          "quote": "Custom layouts can be implemented via JavaScript."
+        },
+        "rectangle": {
+          "value": "unknown"
+        },
+        "fancyzones": {
+          "value": "landing.compare.custom.fancyzones",
+          "source_url": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.102.3101",
+          "quote": "FancyZones includes an editor for layouts that can be accessed in PowerToys Settings."
+        },
+        "komorebi": {
+          "value": "unknown"
+        },
+        "tilingshell": {
+          "value": "landing.compare.custom.tilingshell",
+          "source_url": "https://github.com/domferr/tilingshell/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "18.0",
+          "quote": "Manage, edit, create and delete layouts with a **built-in editor**"
+        },
+        "polonium": {
+          "value": "unknown"
+        }
+      }
+    },
+    {
+      "id": "config",
+      "label": "landing.compare.row.config",
+      "cells": {
+        "tessera": {
+          "value": "landing.compare.config.tessera",
+          "claim": "A-07, A-30"
+        },
+        "amethyst": {
+          "value": "landing.compare.config.amethyst",
+          "source_url": "https://github.com/ianyh/Amethyst/blob/development/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.25.0",
+          "quote": "Amethyst supports configuration via YAML in the home directory."
+        },
+        "rectangle": {
+          "value": "landing.compare.config.rectangle",
+          "source_url": "https://github.com/rxhanson/Rectangle/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v2.0.4",
+          "quote": "There are buttons for importing and exporting the config as a JSON file"
+        },
+        "fancyzones": {
+          "value": "landing.compare.config.fancyzones",
+          "source_url": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.102.3101",
+          "quote": "FancyZones includes an editor for layouts that can be accessed in PowerToys Settings."
+        },
+        "komorebi": {
+          "value": "landing.compare.config.komorebi",
+          "source_url": "https://github.com/LGUG2Z/komorebi/blob/master/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.1.41",
+          "quote": "allows you to control application windows, virtual workspaces and display monitors with a CLI"
+        },
+        "tilingshell": {
+          "value": "landing.compare.config.tilingshell",
+          "source_url": "https://github.com/domferr/tilingshell/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "18.0",
+          "quote": "supports importing and exporting its layouts to a JSON file"
+        },
+        "polonium": {
+          "value": "landing.compare.config.polonium",
+          "source_url": "https://github.com/zeroxoneafour/polonium/blob/master/readme.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v1.2.2",
+          "quote": "Edit tile sizes with the integrated KWin GUI"
+        }
+      }
+    },
+    {
+      "id": "languages",
+      "label": "landing.compare.row.languages",
+      "cells": {
+        "tessera": {
+          "value": "landing.compare.languages.tessera",
+          "claim": "A-05"
+        },
+        "amethyst": {
+          "value": "unknown"
+        },
+        "rectangle": {
+          "value": "landing.compare.languages.rectangle",
+          "source_url": "https://github.com/rxhanson/Rectangle/blob/main/README.md",
+          "accessed": "2026-11-14",
+          "tool_version": "v2.0.4",
+          "quote": "If you would like to contribute to localization, all of the translations are held in the Main.strings."
+        },
+        "fancyzones": {
+          "value": "unknown"
+        },
+        "komorebi": {
+          "value": "unknown"
+        },
+        "tilingshell": {
+          "value": "unknown"
+        },
+        "polonium": {
+          "value": "unknown"
+        }
+      }
+    },
+    {
+      "id": "release",
+      "label": "landing.compare.row.release",
+      "cells": {
+        "tessera": {
+          "value": "landing.compare.release.tessera",
+          "claim": "A-36"
+        },
+        "amethyst": {
+          "value": "v0.25.0, 2026-11-06",
+          "source_url": "https://github.com/ianyh/Amethyst/releases/tag/v0.25.0",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.25.0",
+          "quote": "v0.25.0"
+        },
+        "rectangle": {
+          "value": "v2.0.4, 2026-10-20",
+          "source_url": "https://github.com/rxhanson/Rectangle/releases/tag/v2.0.4",
+          "accessed": "2026-11-14",
+          "tool_version": "v2.0.4",
+          "quote": "v2.0.4"
+        },
+        "fancyzones": {
+          "value": "v0.102.3101, 2026-11-06",
+          "source_url": "https://github.com/microsoft/PowerToys/releases/tag/v0.102.3101",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.102.3101",
+          "quote": "v0.102.3101"
+        },
+        "komorebi": {
+          "value": "v0.1.41, 2026-05-03",
+          "source_url": "https://github.com/LGUG2Z/komorebi/releases/tag/v0.1.41",
+          "accessed": "2026-11-14",
+          "tool_version": "v0.1.41",
+          "quote": "v0.1.41"
+        },
+        "tilingshell": {
+          "value": "18.0, 2026-10-17",
+          "source_url": "https://github.com/domferr/tilingshell/releases/tag/18.0",
+          "accessed": "2026-11-14",
+          "tool_version": "18.0",
+          "quote": "18.0"
+        },
+        "polonium": {
+          "value": "v1.2.2, 2026-10-23",
+          "source_url": "https://github.com/zeroxoneafour/polonium/releases/tag/v1.2.2",
+          "accessed": "2026-11-14",
+          "tool_version": "v1.2.2",
+          "quote": "v1.2.2"
+        }
+      }
+    }
+  ]
+}
