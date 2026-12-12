@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Built-output gate over dist/**/index.html, in two parts.
 // Head: one self canonical per page; `<html lang>` matches the page locale. A fallback page (untranslated docs page,
-// canonical to its English page per DocsLayout) carries no alternates. Layout routes /<locale>/ and /<locale>/download/
+// canonical to its English page per DocsLayout) carries no alternates. Layout route /<locale>/
 // carry one rel="alternate" per locale plus x-default, all targets built. Other pages with alternates (translated docs)
 // must point only at built routes. Only <head> is read.
 // Language menu: every page lists all locales, `lang` equals `hreflang`, each link targets a built route.
@@ -96,8 +96,6 @@ function selfTest() {
     'index.html': page('en', canon('/en/')),
     'en/index.html': translated('en', ''),
     'pt-BR/index.html': translated('pt-BR', ''),
-    'en/download/index.html': translated('en', 'download/'),
-    'pt-BR/download/index.html': translated('pt-BR', 'download/'),
     'pt-BR/docs/index.html': page('pt-BR', canon('/en/docs/')),
     'en/docs/index.html': page('en', canon('/en/docs/') + alt('en', 'docs/') + alt('pt-BR', 'docs/')),
   });
@@ -120,7 +118,7 @@ function selfTest() {
     'wrong html lang': (f) => { f['pt-BR/index.html'] = f['pt-BR/index.html'].replace('lang="pt-BR"', 'lang="en"'); },
     'alternates on fallback page': (f) => { f['pt-BR/docs/index.html'] = page('pt-BR', canon('/en/docs/') + alt('en', 'docs/')); },
     'missing locale alternate': (f) => { f['en/index.html'] = f['en/index.html'].replace(alt('pt-BR', ''), ''); },
-    'alternate to missing route': (f) => { f['en/download/index.html'] = f['en/download/index.html'].replace('/pt-BR/download/', '/pt-BR/nope/'); },
+    'alternate to missing route': (f) => { f['en/index.html'] = f['en/index.html'].replace(alt('pt-BR', ''), alt('pt-BR', 'nope/')); },
     'docs alternate to missing route': (f) => { f['en/docs/index.html'] = f['en/docs/index.html'].replace('/pt-BR/docs/', '/pt-BR/nope/'); },
     'missing x-default': (f) => { f['en/index.html'] = f['en/index.html'].replace(xdef(''), ''); },
     'fallback canonical to other path': (f) => { f['pt-BR/docs/index.html'] = page('pt-BR', canon('/pt-BR/other/')); },

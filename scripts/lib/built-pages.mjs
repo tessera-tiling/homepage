@@ -1,5 +1,5 @@
 // Walk over built output: one entry per dist/**/index.html with its route, locale and whether BaseLayout translates it.
-// Mirrors BaseLayout.astro: only /<locale>/ and /<locale>/download/ are translated; the root has no locale.
+// Mirrors BaseLayout.astro: only /<locale>/ is translated; the root has no locale.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, sep } from 'node:path';
 
@@ -15,7 +15,7 @@ export function loadPages(dist) {
     const locale = locales.includes(segs[0]) ? segs[0] : null;
     const rest = (locale ? segs.slice(1) : segs).map((s) => `${s}/`).join('');
     const route = `/${locale ? `${locale}/` : ''}${rest}`;
-    const translated = locale !== null && (rest === '' || rest === 'download/');
+    const translated = locale !== null && rest === '';
     return { file, route, locale, rest, translated, html: readFileSync(file, 'utf8') };
   });
   return { locales, pages };

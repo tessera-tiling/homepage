@@ -5,12 +5,10 @@
 //  - a11y: zero serious or critical axe-core violations on every route.
 //  - perf: Lighthouse performance score >= 90 on every route (mobile preset).
 //
-// Routes (5): default-locale home, non-default-locale home, download page,
-// architecture wiki guide in the default locale, and the same guide localized.
+// Routes (2): default-locale home and non-default-locale home. Downloads live on pkg.tesseratiling.app.
 export const ROUTES = [
   '/en/',
   '/pt-BR/',
-  '/en/download/',
 ];
 export const A11Y_SEVERITY = ['serious', 'critical'];
 export const PERF_MIN_SCORE = 90;
