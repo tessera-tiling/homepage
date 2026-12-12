@@ -1,0 +1,80 @@
+---
+import comparison from '../../data/comparison.json';
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { doc } from '../../lib/routes';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string, vars?: Record<string, string | number>) => t(locale, key as MessageKey, vars);
+// Short table: the catalog rows shown here; the full set lives in the wiki page `comparison`.
+const shown = ['systems', 'kind', 'license', 'config', 'release'];
+const rows = comparison.rows.filter((r) => shown.includes(r.id));
+---
+<section class="compare shell" aria-labelledby="compare-title">
+  <h2 id="compare-title">{m('landing.compare.title')}</h2>
+  <p class="compare-intro">{m('landing.compare.intro')}</p>
+  <p class="compare-date">{m('landing.compare.checked', { date: comparison.researched })}</p>
+  <div class="compare-scroll" role="region" aria-labelledby="compare-caption" tabindex="0">
+    <table role="table">
+      <caption id="compare-caption">{m('landing.compare.caption')}</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">{m('landing.compare.criterion')}</th>
+          {comparison.tools.map((tool) => <th role="columnheader" scope="col" lang="en">{tool.name}</th>)}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {rows.map((row) => (
+          <tr role="row">
+            <th role="rowheader" scope="row">{m(row.label)}</th>
+            {comparison.tools.map((tool) => {
+              const cell = (row.cells as Record<string, { value: string; source_url?: string; claim?: string }>)[tool.id];
+              const value = cell.value.startsWith('landing.compare.') ? m(cell.value) : cell.value;
+              return (
+                <td role="cell" data-claim={cell.claim} data-tool={tool.name}>
+                  {cell.value === 'unknown'
+                    ? m('landing.compare.unknown')
+                    : cell.source_url
+                      ? <a href={cell.source_url}>{value}</a>
+                      : <span>{value}</span>}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {/* The full comparison lives in the wiki, in English only (D-SITE-03). */}
+  <p class="compare-more"><a href={doc('en', 'comparison')}>{m('landing.compare.more')}</a></p>
+</section>
+
+<style>
+  .compare { padding-block: 40px 80px; }
+  .compare-intro, .compare-date { max-width: 60ch; margin: 0 0 var(--space-3); }
+  .compare-date { color: var(--color-text-muted); font-size: var(--text-sm); }
+  @media (min-width: 40rem) { .compare-date { white-space: nowrap; } }
+  .compare-scroll { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-m); }
+  table { border-collapse: collapse; width: 100%; min-width: 60rem; font-size: var(--text-sm); }
+  caption { text-align: start; padding: var(--space-3) var(--space-4); font-weight: 600; }
+  th, td { text-align: start; vertical-align: top; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); }
+  thead th { background: var(--color-surface); }
+  tbody th { font-weight: 600; white-space: nowrap; }
+  td a { color: var(--color-link); text-decoration: underline; overflow-wrap: break-word; hyphens: auto; }
+  .compare-more { margin-top: var(--space-4); }
+  .compare-more a { color: var(--color-link); text-decoration: underline; }
+  @media (max-width: 48rem) {
+    table { min-width: 0; }
+    table, caption, tbody, tr, th, td { display: block; }
+    thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { border-top: 1px solid var(--color-border); padding-block: var(--space-2); }
+    tbody th, td { white-space: normal; border-top: 0; padding-block: var(--space-1); }
+    td { display: grid; grid-template-columns: minmax(6rem, 30%) 1fr; gap: var(--space-3); }
+    td a { min-block-size: 1.5rem; }
+    td::before { content: attr(data-tool); font-weight: 600; color: var(--color-text-muted); }
+    :global(:lang(ja)) td, :global(:lang(zh)) td { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+  /* CJK cells: phrase breaks, no small kana or ー at line start (tokens.css covers p/headings only). */
+  :global(:lang(ja)) :is(th, td, td a), :global(:lang(zh)) :is(th, td, td a) { word-break: auto-phrase; line-break: strict; overflow-wrap: break-word; }
+  @supports not (word-break: auto-phrase) { :global(:lang(ja)) :is(th, td, td a) { word-break: keep-all; overflow-wrap: break-word; } }
+</style>

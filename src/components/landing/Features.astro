@@ -1,0 +1,99 @@
+---
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { docPath } from '../../lib/wiki-pages';
+import Icon from '../shell/Icon.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string, vars?: Record<string, string | number>) => t(locale, key as MessageKey, vars);
+
+// The app's own symbolic icons (src/assets/app/icons) are read, never edited.
+const assets = resolve(process.cwd(), 'src/assets/app');
+const icon = (name: string) => {
+  const raw = readFileSync(resolve(assets, `icons/app.tesseratiling.Tessera-${name}-symbolic.svg`), 'utf8');
+  const viewBox = raw.match(/<svg[^>]*\bviewBox="([^"]+)"/)?.[1] ?? '0 0 24 24';
+  const body = raw
+    .replace(/<style[\s\S]*?<\/style>/, '')
+    .replace(/ class="[^"]*"/g, '')
+    .replace(/<svg[^>]*>/, '')
+    .replace('</svg>', '');
+  return { viewBox, body };
+};
+const layoutCount = readdirSync(resolve(assets, 'layouts')).filter((f) => f.endsWith('.svg')).length;
+
+// n: card number in the catalog; claim: line of the claims register (diagnostico-site-wiki.md); page: wiki guide.
+// A guide a locale has not translated links to the English one.
+const cards = await Promise.all(([
+  { n: 1, claim: 'A-02', page: 'layouts', icon: 'layouts', vars: { n: layoutCount } },
+  { n: 2, claim: 'A-11', page: 'shortcuts', icon: 'shortcuts', vars: {} },
+  { n: 3, claim: 'A-03', page: 'custom-layouts', icon: 'layouts', vars: {} },
+  { n: 4, claim: 'A-01', page: 'user-guide', icon: 'areas', vars: {} },
+  { n: 5, claim: 'A-07, A-08', page: 'preferences', icon: 'application', vars: {} },
+  { n: 6, claim: 'A-05', page: 'configuration', icon: 'application', vars: {} },
+  { n: 7, claim: 'A-12', page: 'rules', icon: 'rules', vars: {} },
+  { n: 8, claim: 'A-05', page: 'configuration', icon: 'spacing', vars: {} },
+  { n: 9, claim: 'A-14', page: 'ai-agents', icon: 'agents', vars: {} },
+  { n: 10, claim: 'A-07', page: 'preferences', icon: 'mouse', vars: {} },
+  { n: 11, claim: 'A-09', page: 'tray-and-hud', icon: 'about', vars: {} },
+  { n: 12, claim: 'A-30', page: 'cli-and-diagnostics', icon: 'about', vars: {} },
+] as { n: number; claim: string; page: string; icon: string; vars: Record<string, string | number> }[]).map(async (c) => ({ ...c, href: await docPath(locale, c.page) })));
+---
+<section class="features shell" aria-labelledby="features-title">
+  <h2 id="features-title">{m('landing.featuresTitle')}</h2>
+  <ul class="feature-grid">
+    {cards.map((c) => {
+      const svg = icon(c.icon);
+      return (
+        <li class="feature" data-claim={c.claim}>
+          <svg viewBox={svg.viewBox} width="32" height="32" aria-hidden="true" focusable="false" set:html={svg.body} />
+          <h3><a href={c.href}>{m(`landing.feature${c.n}.title`, c.vars)}<Icon class="arrow" name="arrow" size={16} /></a></h3>
+          <p>{m(`landing.feature${c.n}.body`, c.vars)}</p>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .feature {
+    position: relative;
+    transition: transform .2s var(--ease), box-shadow .2s, border-color .2s;
+  }
+  .feature:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-1);
+    border-color: var(--color-border-control);
+  }
+  .feature > svg { color: var(--color-text); }
+  .feature h3 { margin: var(--space-3) 0; }
+  .feature a { color: inherit; }
+  .feature h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    text-decoration: none;
+  }
+  .feature h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .feature h3 a:hover,
+  .feature:hover h3 a { color: var(--color-link); }
+  .feature h3 a .arrow {
+    flex: none;
+    color: var(--color-link);
+    transition: transform .2s var(--ease);
+  }
+  .feature:hover h3 a .arrow { transform: translateX(3px); }
+  .feature p { margin: 0; color: var(--color-text-muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .feature,
+    .feature h3 a .arrow { transition: none; }
+    .feature:hover,
+    .feature:hover h3 a .arrow { transform: none; }
+  }
+</style>

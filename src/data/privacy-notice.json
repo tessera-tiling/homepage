@@ -1,0 +1,592 @@
+{
+  "en": {
+    "title": "Privacy notice: Tessera supporter service",
+    "draft": "Written by the controller, Fábio Luciano Nogueira de Góis. It has not been reviewed by a lawyer.",
+    "sections": [
+      {
+        "h": "Controller",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, Brazil. Contact: contact@tesseratiling.app. The Tessera application itself sends no data to any server and has no telemetry; this notice covers only the supporter-key service at keys.tesseratiling.app and the site."
+        ]
+      },
+      {
+        "h": "Data we process",
+        "p": [
+          "From a sponsor event (GitHub Sponsors or Buy Me a Coffee): the provider's account id, the display name or GitHub login, the e-mail address if the provider gives it, the kind of support and the amount tier.",
+          "When you recover a key with GitHub: your GitHub id, login and primary verified e-mail address, read once through the GitHub sign-in (scope user:email). The service does not keep the GitHub access token.",
+          "The supporter key itself is a signed token that contains your account id, name, e-mail address and expiry date; it is e-mailed to you or shown to you once and is not stored by the service."
+        ]
+      },
+      {
+        "h": "Purposes",
+        "p": [
+          "To create a supporter key, deliver it by e-mail, renew it while the support continues, let you recover it, and limit abuse (daily counters). Nothing is used for advertising or sold."
+        ]
+      },
+      {
+        "h": "Retention",
+        "p": [
+          "Name and e-mail wait in a delivery queue only until the key e-mail is sent, after 5 failed attempts, or after 24 hours, whichever comes first; then the row is deleted.",
+          "Replay-protection records of provider events (provider, event id, a random token, time) are deleted after 30 days. Daily rate-limit counters are deleted after 2 days.",
+          "One entitlement record per supporter is kept: provider, provider account id, kind of support, amount tier, start, end and expiry dates, and a random identifier (a UUID that contains no personal data). It holds no name or e-mail. The service has no automatic deletion for it; you can ask for its deletion (see Rights).",
+          "The service log records only the provider, the outcome, the status and the event id; never names, e-mail addresses, keys or IP addresses."
+        ]
+      },
+      {
+        "h": "Processors and sources",
+        "p": [
+          "Cloudflare (hosts the service and its database), Resend (sends the key e-mail), GitHub and Buy Me a Coffee (the platforms through which you support Tessera and which send us the events)."
+        ]
+      },
+      {
+        "h": "International transfer",
+        "p": [
+          "These providers process data outside Brazil, including in the United States. The transfer is needed to run the service you asked for."
+        ]
+      },
+      {
+        "h": "Your rights",
+        "p": [
+          "Under LGPD art. 18 you may ask us to confirm that we process your data, to give you access, to correct it, to delete it, to port it, and to say with whom it is shared, and you may withdraw consent where consent applies. Write to contact@tesseratiling.app from the e-mail address of the support. Deleting the entitlement ends key renewal and recovery for that account; a key you already hold keeps working offline until it expires. You may also complain to the Brazilian data protection authority (ANPD)."
+        ]
+      },
+      {
+        "h": "Legal basis",
+        "p": [
+          "Carrying out the support arrangement you asked for (the key and its e-mail), and the controller's legitimate interest in limiting abuse (LGPD art. 7, V and IX)."
+        ]
+      }
+    ]
+  },
+  "pt-BR": {
+    "title": "Aviso de privacidade: serviço de chaves de apoiador do Tessera",
+    "draft": "Escrito pelo controlador, Fábio Luciano Nogueira de Góis. Não foi revisado por um advogado.",
+    "sections": [
+      {
+        "h": "Controlador",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, Brasil. Contato: contact@tesseratiling.app. O aplicativo Tessera em si não envia dados a nenhum servidor e não tem telemetria; este aviso cobre apenas o serviço de chaves de apoiador em keys.tesseratiling.app e o site."
+        ]
+      },
+      {
+        "h": "Dados tratados",
+        "p": [
+          "De um evento de apoio (GitHub Sponsors ou Buy Me a Coffee): o id da conta no provedor, o nome de exibição ou login do GitHub, o e-mail se o provedor o informar, o tipo de apoio e a faixa de valor.",
+          "Ao recuperar uma chave com o GitHub: seu id, login e e-mail principal verificado do GitHub, lidos uma vez pelo login do GitHub (escopo user:email). O serviço não guarda o token de acesso do GitHub.",
+          "A chave de apoiador é um token assinado que contém seu id de conta, nome, e-mail e data de validade; ela é enviada por e-mail ou mostrada uma vez e não é armazenada pelo serviço."
+        ]
+      },
+      {
+        "h": "Finalidades",
+        "p": [
+          "Criar a chave de apoiador, entregá-la por e-mail, renová-la enquanto o apoio continuar, permitir sua recuperação e limitar abuso (contadores diários). Nada é usado para publicidade nem vendido."
+        ]
+      },
+      {
+        "h": "Retenção",
+        "p": [
+          "Nome e e-mail ficam numa fila de envio só até o e-mail da chave ser enviado, após 5 tentativas falhas ou após 24 horas, o que ocorrer primeiro; então a linha é apagada.",
+          "Registros de proteção contra repetição dos eventos do provedor (provedor, id do evento, token aleatório, hora) são apagados após 30 dias. Contadores diários de limite são apagados após 2 dias.",
+          "Um registro de direito por apoiador é mantido: provedor, id da conta no provedor, tipo de apoio, faixa de valor, datas de início, fim e validade, e um identificador aleatório (UUID sem dado pessoal). Não contém nome nem e-mail. O serviço não o apaga automaticamente; você pode pedir a exclusão (veja Direitos).",
+          "O log do serviço registra só provedor, resultado, status e id do evento; nunca nomes, e-mails, chaves ou endereços IP."
+        ]
+      },
+      {
+        "h": "Operadores e fontes",
+        "p": [
+          "Cloudflare (hospeda o serviço e o banco de dados), Resend (envia o e-mail da chave), GitHub e Buy Me a Coffee (as plataformas pelas quais você apoia o Tessera e que nos enviam os eventos)."
+        ]
+      },
+      {
+        "h": "Transferência internacional",
+        "p": [
+          "Esses provedores tratam dados fora do Brasil, inclusive nos Estados Unidos. A transferência é necessária para executar o serviço que você pediu."
+        ]
+      },
+      {
+        "h": "Seus direitos",
+        "p": [
+          "Pela LGPD, art. 18, você pode pedir confirmação do tratamento, acesso, correção, eliminação, portabilidade e informação sobre com quem os dados são compartilhados, e revogar o consentimento quando ele se aplicar. Escreva para contact@tesseratiling.app a partir do e-mail do apoio. A eliminação do registro encerra a renovação e a recuperação da chave dessa conta; uma chave que você já tem continua funcionando offline até expirar. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD)."
+        ]
+      },
+      {
+        "h": "Base legal",
+        "p": [
+          "Execução do apoio que você pediu (a chave e o e-mail) e legítimo interesse do controlador em limitar abusos (LGPD, art. 7º, V e IX)."
+        ]
+      }
+    ]
+  },
+  "de": {
+    "title": "Datenschutzhinweis: Tessera-Unterstützerdienst",
+    "draft": "Verfasst vom Verantwortlichen, Fábio Luciano Nogueira de Góis. Es wurde nicht von einem Rechtsanwalt geprüft.",
+    "sections": [
+      {
+        "h": "Verantwortlicher",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, Brasilien. Kontakt: contact@tesseratiling.app. Die Tessera-Anwendung selbst sendet keine Daten an einen Server und hat keine Telemetrie; dieser Hinweis betrifft nur den Unterstützerschlüssel-Dienst unter keys.tesseratiling.app und die Website."
+        ]
+      },
+      {
+        "h": "Verarbeitete Daten",
+        "p": [
+          "Aus einem Sponsoring-Ereignis (GitHub Sponsors oder Buy Me a Coffee): die Konto-ID beim Anbieter, der Anzeigename oder GitHub-Login, die E-Mail-Adresse, falls der Anbieter sie liefert, die Art der Unterstützung und die Betragsstufe.",
+          "Bei der Wiederherstellung eines Schlüssels mit GitHub: Ihre GitHub-ID, Ihr Login und Ihre primäre bestätigte E-Mail-Adresse, einmal über die GitHub-Anmeldung gelesen (Scope user:email). Der GitHub-Zugriffstoken wird nicht gespeichert.",
+          "Der Unterstützerschlüssel ist ein signierter Token mit Ihrer Konto-ID, Ihrem Namen, Ihrer E-Mail-Adresse und dem Ablaufdatum; er wird Ihnen per E-Mail gesendet oder einmal angezeigt und vom Dienst nicht gespeichert."
+        ]
+      },
+      {
+        "h": "Zwecke",
+        "p": [
+          "Erstellung des Unterstützerschlüssels, Zustellung per E-Mail, Erneuerung solange die Unterstützung andauert, Wiederherstellung und Missbrauchsbegrenzung (Tageszähler). Nichts wird für Werbung genutzt oder verkauft."
+        ]
+      },
+      {
+        "h": "Speicherdauer",
+        "p": [
+          "Name und E-Mail liegen nur bis zum Versand der Schlüssel-E-Mail, nach 5 fehlgeschlagenen Versuchen oder nach 24 Stunden in einer Warteschlange, je nachdem was zuerst eintritt; dann wird die Zeile gelöscht.",
+          "Wiederholungsschutz-Einträge der Anbieterereignisse (Anbieter, Ereignis-ID, zufälliger Token, Zeit) werden nach 30 Tagen gelöscht. Tägliche Ratenzähler werden nach 2 Tagen gelöscht.",
+          "Pro Unterstützer bleibt ein Berechtigungseintrag: Anbieter, Konto-ID, Art der Unterstützung, Betragsstufe, Start-, Ende- und Ablaufdatum und eine zufällige Kennung (eine UUID ohne personenbezogene Daten). Er enthält weder Namen noch E-Mail. Der Dienst löscht ihn nicht automatisch; Sie können die Löschung verlangen (siehe Rechte).",
+          "Das Dienstprotokoll enthält nur Anbieter, Ergebnis, Status und Ereignis-ID; nie Namen, E-Mail-Adressen, Schlüssel oder IP-Adressen."
+        ]
+      },
+      {
+        "h": "Auftragsverarbeiter und Quellen",
+        "p": [
+          "Cloudflare (Hosting des Dienstes und der Datenbank), Resend (Versand der Schlüssel-E-Mail), GitHub und Buy Me a Coffee (die Plattformen, über die Sie Tessera unterstützen und die uns die Ereignisse senden)."
+        ]
+      },
+      {
+        "h": "Internationale Übermittlung",
+        "p": [
+          "Diese Anbieter verarbeiten Daten außerhalb Brasiliens, auch in den USA. Die Übermittlung ist nötig, um den von Ihnen gewünschten Dienst zu erbringen."
+        ]
+      },
+      {
+        "h": "Ihre Rechte",
+        "p": [
+          "Nach LGPD Art. 18 können Sie Bestätigung der Verarbeitung, Auskunft, Berichtigung, Löschung, Übertragbarkeit und Auskunft über Empfänger verlangen und eine Einwilligung widerrufen, soweit sie gilt. Schreiben Sie an contact@tesseratiling.app von der E-Mail-Adresse der Unterstützung. Mit der Löschung enden Erneuerung und Wiederherstellung für dieses Konto; ein bereits vorhandener Schlüssel funktioniert offline bis zum Ablauf weiter. Sie können sich auch bei der brasilianischen Datenschutzbehörde (ANPD) beschweren."
+        ]
+      },
+      {
+        "h": "Rechtsgrundlage",
+        "p": [
+          "Durchführung der von Ihnen gewünschten Unterstützung (Schlüssel und E-Mail) und berechtigtes Interesse des Verantwortlichen an der Missbrauchsbegrenzung (LGPD Art. 7 V und IX)."
+        ]
+      }
+    ]
+  },
+  "es": {
+    "title": "Aviso de privacidad: servicio de claves de colaborador de Tessera",
+    "draft": "Escrito por el responsable, Fábio Luciano Nogueira de Góis. No ha sido revisado por un abogado.",
+    "sections": [
+      {
+        "h": "Responsable",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, Brasil. Contacto: contact@tesseratiling.app. La aplicación Tessera no envía datos a ningún servidor y no tiene telemetría; este aviso cubre solo el servicio de claves en keys.tesseratiling.app y el sitio."
+        ]
+      },
+      {
+        "h": "Datos tratados",
+        "p": [
+          "De un evento de apoyo (GitHub Sponsors o Buy Me a Coffee): el id de la cuenta en el proveedor, el nombre visible o el login de GitHub, el correo si el proveedor lo entrega, el tipo de apoyo y el nivel de importe.",
+          "Al recuperar una clave con GitHub: su id, login y correo principal verificado de GitHub, leídos una vez mediante el inicio de sesión de GitHub (scope user:email). El servicio no guarda el token de acceso de GitHub.",
+          "La clave es un token firmado que contiene su id de cuenta, nombre, correo y fecha de vencimiento; se envía por correo o se muestra una vez y el servicio no la almacena."
+        ]
+      },
+      {
+        "h": "Finalidades",
+        "p": [
+          "Crear la clave, entregarla por correo, renovarla mientras continúe el apoyo, permitir su recuperación y limitar abusos (contadores diarios). Nada se usa para publicidad ni se vende."
+        ]
+      },
+      {
+        "h": "Conservación",
+        "p": [
+          "Nombre y correo esperan en una cola de envío solo hasta que se envía el correo de la clave, tras 5 intentos fallidos o tras 24 horas, lo que ocurra primero; después la fila se borra.",
+          "Los registros contra repetición de eventos (proveedor, id de evento, token aleatorio, hora) se borran tras 30 días. Los contadores diarios se borran tras 2 días.",
+          "Se conserva un registro de derecho por colaborador: proveedor, id de cuenta, tipo de apoyo, nivel de importe, fechas de inicio, fin y vencimiento, y un identificador aleatorio (un UUID sin datos personales). No contiene nombre ni correo. El servicio no lo borra automáticamente; puede pedir su eliminación (véase Derechos).",
+          "El registro del servicio guarda solo proveedor, resultado, estado e id de evento; nunca nombres, correos, claves ni direcciones IP."
+        ]
+      },
+      {
+        "h": "Encargados y fuentes",
+        "p": [
+          "Cloudflare (aloja el servicio y su base de datos), Resend (envía el correo de la clave), GitHub y Buy Me a Coffee (las plataformas por las que apoya a Tessera y que nos envían los eventos)."
+        ]
+      },
+      {
+        "h": "Transferencia internacional",
+        "p": [
+          "Estos proveedores tratan datos fuera de Brasil, incluido Estados Unidos. La transferencia es necesaria para prestar el servicio que usted pidió."
+        ]
+      },
+      {
+        "h": "Sus derechos",
+        "p": [
+          "Según el art. 18 de la LGPD puede pedir confirmación del tratamiento, acceso, corrección, eliminación, portabilidad e información sobre con quién se comparten los datos, y retirar el consentimiento cuando se aplique. Escriba a contact@tesseratiling.app desde el correo del apoyo. Eliminar el registro termina la renovación y la recuperación de esa cuenta; una clave que ya tiene sigue funcionando sin conexión hasta que venza. También puede reclamar ante la autoridad brasileña de protección de datos (ANPD)."
+        ]
+      },
+      {
+        "h": "Base jurídica",
+        "p": [
+          "Ejecución del apoyo que usted pidió (la clave y el correo) e interés legítimo del responsable en limitar abusos (LGPD art. 7, V y IX)."
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Avis de confidentialité : service de clés de soutien Tessera",
+    "draft": "Rédigé par le responsable du traitement, Fábio Luciano Nogueira de Góis. Il n'a pas été relu par un avocat.",
+    "sections": [
+      {
+        "h": "Responsable du traitement",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, Brésil. Contact : contact@tesseratiling.app. L'application Tessera n'envoie aucune donnée à un serveur et n'a pas de télémétrie ; cet avis ne couvre que le service de clés sur keys.tesseratiling.app et le site."
+        ]
+      },
+      {
+        "h": "Données traitées",
+        "p": [
+          "À partir d'un événement de soutien (GitHub Sponsors ou Buy Me a Coffee) : l'identifiant du compte chez le fournisseur, le nom affiché ou l'identifiant GitHub, l'adresse e-mail si le fournisseur la donne, le type de soutien et la tranche de montant.",
+          "Lors de la récupération d'une clé avec GitHub : votre identifiant, votre login et votre adresse e-mail principale vérifiée GitHub, lus une fois via la connexion GitHub (scope user:email). Le service ne conserve pas le jeton d'accès GitHub.",
+          "La clé est un jeton signé qui contient votre identifiant de compte, votre nom, votre adresse e-mail et sa date d'expiration ; elle vous est envoyée par e-mail ou affichée une fois, et le service ne la stocke pas."
+        ]
+      },
+      {
+        "h": "Finalités",
+        "p": [
+          "Créer la clé, la remettre par e-mail, la renouveler tant que le soutien continue, permettre sa récupération et limiter les abus (compteurs quotidiens). Rien n'est utilisé pour la publicité ni vendu."
+        ]
+      },
+      {
+        "h": "Conservation",
+        "p": [
+          "Le nom et l'adresse e-mail restent dans une file d'envoi seulement jusqu'à l'envoi de l'e-mail de la clé, après 5 échecs ou après 24 heures, au premier de ces termes ; la ligne est ensuite supprimée.",
+          "Les enregistrements anti-rejeu des événements (fournisseur, identifiant d'événement, jeton aléatoire, heure) sont supprimés après 30 jours. Les compteurs quotidiens sont supprimés après 2 jours.",
+          "Un enregistrement de droit par soutien est conservé : fournisseur, identifiant de compte, type de soutien, tranche de montant, dates de début, de fin et d'expiration, et un identifiant aléatoire (un UUID sans donnée personnelle). Il ne contient ni nom ni e-mail. Le service ne le supprime pas automatiquement ; vous pouvez demander sa suppression (voir Droits).",
+          "Le journal du service ne note que le fournisseur, le résultat, le statut et l'identifiant d'événement ; jamais de noms, d'adresses e-mail, de clés ni d'adresses IP."
+        ]
+      },
+      {
+        "h": "Sous-traitants et sources",
+        "p": [
+          "Cloudflare (héberge le service et sa base de données), Resend (envoie l'e-mail de la clé), GitHub et Buy Me a Coffee (les plateformes par lesquelles vous soutenez Tessera et qui nous envoient les événements)."
+        ]
+      },
+      {
+        "h": "Transfert international",
+        "p": [
+          "Ces fournisseurs traitent des données hors du Brésil, notamment aux États-Unis. Le transfert est nécessaire pour fournir le service que vous avez demandé."
+        ]
+      },
+      {
+        "h": "Vos droits",
+        "p": [
+          "Selon l'art. 18 de la LGPD, vous pouvez demander la confirmation du traitement, l'accès, la rectification, la suppression, la portabilité et l'information sur les destinataires, et retirer votre consentement lorsqu'il s'applique. Écrivez à contact@tesseratiling.app depuis l'adresse e-mail du soutien. La suppression met fin au renouvellement et à la récupération pour ce compte ; une clé que vous avez déjà continue de fonctionner hors ligne jusqu'à expiration. Vous pouvez aussi saisir l'autorité brésilienne de protection des données (ANPD)."
+        ]
+      },
+      {
+        "h": "Base juridique",
+        "p": [
+          "Exécution du soutien que vous avez demandé (la clé et l'e-mail) et intérêt légitime du responsable à limiter les abus (LGPD art. 7, V et IX)."
+        ]
+      }
+    ]
+  },
+  "it": {
+    "title": "Informativa sulla privacy: servizio chiavi sostenitore di Tessera",
+    "draft": "Scritta dal titolare del trattamento, Fábio Luciano Nogueira de Góis. Non è stata rivista da un avvocato.",
+    "sections": [
+      {
+        "h": "Titolare del trattamento",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, Brasile. Contatto: contact@tesseratiling.app. L'applicazione Tessera non invia dati a nessun server e non ha telemetria; questa informativa riguarda solo il servizio chiavi su keys.tesseratiling.app e il sito."
+        ]
+      },
+      {
+        "h": "Dati trattati",
+        "p": [
+          "Da un evento di sostegno (GitHub Sponsors o Buy Me a Coffee): l'id dell'account presso il fornitore, il nome visualizzato o il login GitHub, l'indirizzo e-mail se il fornitore lo fornisce, il tipo di sostegno e la fascia di importo.",
+          "Nel recupero di una chiave con GitHub: il tuo id, login e indirizzo e-mail principale verificato di GitHub, letti una volta tramite l'accesso GitHub (scope user:email). Il servizio non conserva il token di accesso GitHub.",
+          "La chiave è un token firmato che contiene il tuo id account, nome, indirizzo e-mail e data di scadenza; ti viene inviata per e-mail o mostrata una volta e il servizio non la memorizza."
+        ]
+      },
+      {
+        "h": "Finalità",
+        "p": [
+          "Creare la chiave, consegnarla per e-mail, rinnovarla finché il sostegno continua, consentirne il recupero e limitare gli abusi (contatori giornalieri). Nulla è usato per pubblicità né venduto."
+        ]
+      },
+      {
+        "h": "Conservazione",
+        "p": [
+          "Nome ed e-mail restano in una coda di invio solo fino all'invio dell'e-mail con la chiave, dopo 5 tentativi falliti o dopo 24 ore, a seconda di quale avviene prima; poi la riga è cancellata.",
+          "I registri anti-replay degli eventi (fornitore, id evento, token casuale, ora) sono cancellati dopo 30 giorni. I contatori giornalieri sono cancellati dopo 2 giorni.",
+          "Per ogni sostenitore resta un record di diritto: fornitore, id account, tipo di sostegno, fascia di importo, date di inizio, fine e scadenza, e un identificatore casuale (un UUID senza dati personali). Non contiene nome né e-mail. Il servizio non lo cancella automaticamente; puoi chiederne la cancellazione (vedi Diritti).",
+          "Il log del servizio registra solo fornitore, esito, stato e id evento; mai nomi, e-mail, chiavi o indirizzi IP."
+        ]
+      },
+      {
+        "h": "Responsabili e fonti",
+        "p": [
+          "Cloudflare (ospita il servizio e il database), Resend (invia l'e-mail con la chiave), GitHub e Buy Me a Coffee (le piattaforme con cui sostieni Tessera e che ci inviano gli eventi)."
+        ]
+      },
+      {
+        "h": "Trasferimento internazionale",
+        "p": [
+          "Questi fornitori trattano dati fuori dal Brasile, anche negli Stati Uniti. Il trasferimento è necessario per erogare il servizio richiesto."
+        ]
+      },
+      {
+        "h": "I tuoi diritti",
+        "p": [
+          "Ai sensi dell'art. 18 della LGPD puoi chiedere conferma del trattamento, accesso, rettifica, cancellazione, portabilità e informazioni sui destinatari, e revocare il consenso dove si applica. Scrivi a contact@tesseratiling.app dall'indirizzo e-mail del sostegno. La cancellazione pone fine a rinnovo e recupero per quell'account; una chiave che hai già continua a funzionare offline fino alla scadenza. Puoi anche presentare reclamo all'autorità brasiliana per la protezione dei dati (ANPD)."
+        ]
+      },
+      {
+        "h": "Base giuridica",
+        "p": [
+          "Esecuzione del sostegno richiesto (la chiave e l'e-mail) e legittimo interesse del titolare a limitare gli abusi (LGPD art. 7, V e IX)."
+        ]
+      }
+    ]
+  },
+  "ja": {
+    "title": "プライバシーに関するお知らせ: Tessera サポーターキーサービス",
+    "draft": "管理者の Fábio Luciano Nogueira de Góis が作成しました。弁護士による確認は受けていません。",
+    "sections": [
+      {
+        "h": "管理者",
+        "p": [
+          "Fábio Luciano Nogueira de Góis (ブラジル)。連絡先: contact@tesseratiling.app。Tessera アプリ自体はどのサーバーにもデータを送らず、テレメトリもありません。本お知らせは keys.tesseratiling.app のサポーターキーサービスとサイトのみを対象とします。"
+        ]
+      },
+      {
+        "h": "処理するデータ",
+        "p": [
+          "支援イベント (GitHub Sponsors または Buy Me a Coffee) から: プロバイダーのアカウント ID、表示名または GitHub ログイン、提供される場合はメールアドレス、支援の種類と金額帯。",
+          "GitHub でキーを再取得する場合: GitHub の ID、ログイン、確認済みのプライマリメールアドレスを GitHub サインイン (スコープ user:email) で一度だけ読み取ります。GitHub のアクセストークンは保存しません。",
+          "サポーターキーは、アカウント ID、名前、メールアドレス、有効期限を含む署名付きトークンです。メールで送信されるか一度だけ表示され、サービスには保存されません。"
+        ]
+      },
+      {
+        "h": "目的",
+        "p": [
+          "サポーターキーの作成、メールでの配信、支援が続く間の更新、再取得、悪用の制限 (日次カウンター)。広告には使用せず、販売もしません。"
+        ]
+      },
+      {
+        "h": "保存期間",
+        "p": [
+          "名前とメールアドレスは、キーのメールが送信されるまで、5 回失敗した後、または 24 時間後のいずれか早い時点まで送信キューにあり、その後行は削除されます。",
+          "プロバイダーのイベントの再送防止記録 (プロバイダー、イベント ID、ランダムトークン、時刻) は 30 日後に、日次のレート制限カウンターは 2 日後に削除されます。",
+          "サポーターごとに 1 件の権利レコードを保持します: プロバイダー、アカウント ID、支援の種類、金額帯、開始・終了・有効期限の日付、ランダムな識別子 (個人データを含まない UUID)。名前やメールアドレスは含みません。サービスは自動では削除しません。削除を請求できます (権利を参照)。",
+          "サービスのログにはプロバイダー、結果、ステータス、イベント ID のみを記録し、名前、メールアドレス、キー、IP アドレスは記録しません。"
+        ]
+      },
+      {
+        "h": "処理委託先と情報源",
+        "p": [
+          "Cloudflare (サービスとデータベースのホスティング)、Resend (キーのメール送信)、GitHub と Buy Me a Coffee (Tessera を支援するプラットフォームで、イベントを送信します)。"
+        ]
+      },
+      {
+        "h": "国際移転",
+        "p": [
+          "これらのプロバイダーは米国を含むブラジル国外でデータを処理します。移転は、ご依頼のサービスを提供するために必要です。"
+        ]
+      },
+      {
+        "h": "あなたの権利",
+        "p": [
+          "LGPD 第 18 条に基づき、処理の確認、アクセス、訂正、削除、ポータビリティ、共有先の情報を請求でき、同意が適用される場合は撤回できます。支援時のメールアドレスから contact@tesseratiling.app にご連絡ください。レコードを削除すると、そのアカウントの更新と再取得は終了します。すでにお持ちのキーは有効期限までオフラインで使えます。ブラジルのデータ保護当局 (ANPD) に申し立てることもできます。"
+        ]
+      },
+      {
+        "h": "法的根拠",
+        "p": [
+          "ご依頼の支援の履行 (キーとそのメール) と、悪用を制限する管理者の正当な利益 (LGPD 第 7 条 V および IX)。"
+        ]
+      }
+    ]
+  },
+  "ko": {
+    "title": "개인정보 처리 안내: Tessera 후원자 키 서비스",
+    "draft": "관리자 Fábio Luciano Nogueira de Góis가 작성했습니다. 변호사의 검토를 받지 않았습니다.",
+    "sections": [
+      {
+        "h": "관리자",
+        "p": [
+          "Fábio Luciano Nogueira de Góis (브라질). 연락처: contact@tesseratiling.app. Tessera 앱 자체는 어떤 서버에도 데이터를 보내지 않으며 원격 측정도 없습니다. 이 안내는 keys.tesseratiling.app의 후원자 키 서비스와 사이트에만 적용됩니다."
+        ]
+      },
+      {
+        "h": "처리하는 데이터",
+        "p": [
+          "후원 이벤트(GitHub Sponsors 또는 Buy Me a Coffee)에서: 제공자의 계정 ID, 표시 이름 또는 GitHub 로그인, 제공자가 주는 경우 이메일 주소, 후원 종류와 금액 구간.",
+          "GitHub로 키를 복구할 때: GitHub ID, 로그인, 인증된 기본 이메일 주소를 GitHub 로그인(scope user:email)으로 한 번 읽습니다. GitHub 액세스 토큰은 저장하지 않습니다.",
+          "후원자 키는 계정 ID, 이름, 이메일 주소, 만료일을 담은 서명된 토큰입니다. 이메일로 전송되거나 한 번 표시되며 서비스에 저장되지 않습니다."
+        ]
+      },
+      {
+        "h": "목적",
+        "p": [
+          "후원자 키 생성, 이메일 전달, 후원이 계속되는 동안 갱신, 복구, 남용 제한(일일 카운터). 광고에 사용하거나 판매하지 않습니다."
+        ]
+      },
+      {
+        "h": "보관 기간",
+        "p": [
+          "이름과 이메일은 키 이메일이 전송될 때까지, 5회 실패 후, 또는 24시간 후 중 먼저 오는 시점까지 전송 대기열에 있다가 삭제됩니다.",
+          "제공자 이벤트의 재전송 방지 기록(제공자, 이벤트 ID, 임의 토큰, 시간)은 30일 후, 일일 속도 제한 카운터는 2일 후 삭제됩니다.",
+          "후원자마다 권한 기록 1건을 보관합니다: 제공자, 계정 ID, 후원 종류, 금액 구간, 시작·종료·만료 날짜, 임의 식별자(개인정보가 없는 UUID). 이름이나 이메일은 없습니다. 서비스는 이를 자동으로 삭제하지 않으며, 삭제를 요청할 수 있습니다(권리 참조).",
+          "서비스 로그에는 제공자, 결과, 상태, 이벤트 ID만 기록하며 이름, 이메일, 키, IP 주소는 기록하지 않습니다."
+        ]
+      },
+      {
+        "h": "수탁자 및 출처",
+        "p": [
+          "Cloudflare(서비스와 데이터베이스 호스팅), Resend(키 이메일 전송), GitHub와 Buy Me a Coffee(Tessera를 후원하는 플랫폼이며 이벤트를 보냅니다)."
+        ]
+      },
+      {
+        "h": "국제 이전",
+        "p": [
+          "이 제공자들은 미국을 포함해 브라질 밖에서 데이터를 처리합니다. 이전은 요청하신 서비스를 제공하는 데 필요합니다."
+        ]
+      },
+      {
+        "h": "귀하의 권리",
+        "p": [
+          "LGPD 제18조에 따라 처리 확인, 열람, 정정, 삭제, 이동, 공유 대상에 대한 정보를 요청할 수 있고, 동의가 적용되는 경우 철회할 수 있습니다. 후원에 사용한 이메일 주소로 contact@tesseratiling.app에 문의하세요. 기록을 삭제하면 해당 계정의 갱신과 복구가 종료되며, 이미 가진 키는 만료까지 오프라인으로 작동합니다. 브라질 개인정보 보호 당국(ANPD)에 민원을 제기할 수도 있습니다."
+        ]
+      },
+      {
+        "h": "법적 근거",
+        "p": [
+          "요청하신 후원의 이행(키와 이메일)과 남용을 제한하려는 관리자의 정당한 이익(LGPD 제7조 V 및 IX)."
+        ]
+      }
+    ]
+  },
+  "ru": {
+    "title": "Уведомление о конфиденциальности: сервис ключей поддержки Tessera",
+    "draft": "Составлено оператором, Fábio Luciano Nogueira de Góis. Юрист его не проверял.",
+    "sections": [
+      {
+        "h": "Оператор",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, Бразилия. Контакт: contact@tesseratiling.app. Само приложение Tessera не отправляет данные ни на один сервер и не имеет телеметрии; это уведомление касается только сервиса ключей на keys.tesseratiling.app и сайта."
+        ]
+      },
+      {
+        "h": "Обрабатываемые данные",
+        "p": [
+          "Из события поддержки (GitHub Sponsors или Buy Me a Coffee): идентификатор аккаунта у провайдера, отображаемое имя или логин GitHub, адрес e-mail, если провайдер его передаёт, вид поддержки и диапазон суммы.",
+          "При восстановлении ключа через GitHub: ваш идентификатор, логин и основной подтверждённый адрес e-mail GitHub, прочитанные один раз при входе через GitHub (scope user:email). Токен доступа GitHub не сохраняется.",
+          "Ключ поддержки — подписанный токен с вашим идентификатором аккаунта, именем, адресом e-mail и датой окончания; он отправляется вам по e-mail или показывается один раз и сервисом не хранится."
+        ]
+      },
+      {
+        "h": "Цели",
+        "p": [
+          "Создание ключа, доставка по e-mail, продление, пока поддержка продолжается, восстановление и ограничение злоупотреблений (дневные счётчики). Ничто не используется для рекламы и не продаётся."
+        ]
+      },
+      {
+        "h": "Сроки хранения",
+        "p": [
+          "Имя и e-mail находятся в очереди отправки только до отправки письма с ключом, после 5 неудачных попыток или через 24 часа — что наступит раньше; затем строка удаляется.",
+          "Записи защиты от повторов событий провайдера (провайдер, идентификатор события, случайный токен, время) удаляются через 30 дней. Дневные счётчики ограничений удаляются через 2 дня.",
+          "Для каждого сторонника хранится одна запись права: провайдер, идентификатор аккаунта, вид поддержки, диапазон суммы, даты начала, окончания и истечения и случайный идентификатор (UUID без персональных данных). В ней нет имени и e-mail. Сервис не удаляет её автоматически; вы можете потребовать удаления (см. Права).",
+          "Журнал сервиса содержит только провайдера, результат, статус и идентификатор события; никогда имена, e-mail, ключи или IP-адреса."
+        ]
+      },
+      {
+        "h": "Обработчики и источники",
+        "p": [
+          "Cloudflare (хостинг сервиса и базы данных), Resend (отправка письма с ключом), GitHub и Buy Me a Coffee (платформы, через которые вы поддерживаете Tessera и которые присылают нам события)."
+        ]
+      },
+      {
+        "h": "Международная передача",
+        "p": [
+          "Эти провайдеры обрабатывают данные за пределами Бразилии, в том числе в США. Передача необходима для предоставления запрошенного вами сервиса."
+        ]
+      },
+      {
+        "h": "Ваши права",
+        "p": [
+          "По ст. 18 LGPD вы можете запросить подтверждение обработки, доступ, исправление, удаление, переносимость и сведения о получателях, а также отозвать согласие, где оно применяется. Напишите на contact@tesseratiling.app с адреса e-mail, использованного при поддержке. Удаление записи прекращает продление и восстановление для этого аккаунта; уже имеющийся ключ работает офлайн до истечения срока. Вы также можете пожаловаться в бразильский орган по защите данных (ANPD)."
+        ]
+      },
+      {
+        "h": "Правовое основание",
+        "p": [
+          "Исполнение запрошенной вами поддержки (ключ и письмо) и законный интерес оператора в ограничении злоупотреблений (LGPD ст. 7, V и IX)."
+        ]
+      }
+    ]
+  },
+  "zh-CN": {
+    "title": "隐私声明: Tessera 支持者密钥服务",
+    "draft": "由控制者 Fábio Luciano Nogueira de Góis 撰写, 未经律师审阅。",
+    "sections": [
+      {
+        "h": "控制者",
+        "p": [
+          "Fábio Luciano Nogueira de Góis, 巴西。联系方式: contact@tesseratiling.app。Tessera 应用本身不向任何服务器发送数据, 也没有遥测; 本声明仅涵盖 keys.tesseratiling.app 上的支持者密钥服务和网站。"
+        ]
+      },
+      {
+        "h": "处理的数据",
+        "p": [
+          "来自支持事件 (GitHub Sponsors 或 Buy Me a Coffee): 提供方的账户 ID、显示名称或 GitHub 登录名、提供方给出的电子邮件地址、支持类型和金额档位。",
+          "用 GitHub 找回密钥时: 您的 GitHub ID、登录名和已验证的主电子邮件地址, 通过 GitHub 登录 (scope user:email) 读取一次。服务不保存 GitHub 访问令牌。",
+          "支持者密钥是已签名的令牌, 包含您的账户 ID、姓名、电子邮件地址和到期日期; 它通过电子邮件发送给您或仅显示一次, 服务不保存它。"
+        ]
+      },
+      {
+        "h": "目的",
+        "p": [
+          "生成支持者密钥、通过电子邮件发送、在支持持续期间续期、允许找回并限制滥用 (每日计数器)。不用于广告, 也不出售。"
+        ]
+      },
+      {
+        "h": "保存期限",
+        "p": [
+          "姓名和电子邮件仅在密钥邮件发送之前、5 次失败后或 24 小时后 (以先到者为准) 留在发送队列中, 随后该行被删除。",
+          "提供方事件的防重放记录 (提供方、事件 ID、随机令牌、时间) 在 30 天后删除。每日限流计数器在 2 天后删除。",
+          "每位支持者保留一条权益记录: 提供方、账户 ID、支持类型、金额档位、开始、结束和到期日期, 以及一个随机标识符 (不含个人数据的 UUID)。其中没有姓名或电子邮件。服务不会自动删除它; 您可以要求删除 (见权利)。",
+          "服务日志只记录提供方、结果、状态和事件 ID; 从不记录姓名、电子邮件地址、密钥或 IP 地址。"
+        ]
+      },
+      {
+        "h": "处理方与来源",
+        "p": [
+          "Cloudflare (托管服务及其数据库)、Resend (发送密钥邮件)、GitHub 和 Buy Me a Coffee (您支持 Tessera 所用的平台, 它们向我们发送事件)。"
+        ]
+      },
+      {
+        "h": "跨境传输",
+        "p": [
+          "这些提供方在巴西境外处理数据, 包括美国。传输是提供您所要求的服务所必需的。"
+        ]
+      },
+      {
+        "h": "您的权利",
+        "p": [
+          "根据 LGPD 第 18 条, 您可以要求确认处理、访问、更正、删除、可携带以及了解数据共享对象, 并在适用同意时撤回同意。请用支持时使用的电子邮件地址写信至 contact@tesseratiling.app。删除记录将终止该账户的续期和找回; 您已持有的密钥在到期前仍可离线使用。您也可以向巴西数据保护机构 (ANPD) 投诉。"
+        ]
+      },
+      {
+        "h": "法律依据",
+        "p": [
+          "履行您要求的支持 (密钥及其邮件), 以及控制者限制滥用的正当利益 (LGPD 第 7 条 V 和 IX)。"
+        ]
+      }
+    ]
+  }
+}

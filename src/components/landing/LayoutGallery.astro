@@ -1,0 +1,104 @@
+---
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { canonicalName } from './layout-frames';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string, vars?: Record<string, string | number>) => t(locale, key as MessageKey, vars);
+// The app's own animated SVGs; the count comes from the files, not from a number typed here (A-02).
+const files = import.meta.glob('../../assets/app/layouts/*.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+const layouts = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, svg]) => ({
+    name: canonicalName(path.split('/').pop()!.replace(/\.svg$/, '')),
+    label: m(`gallery.layout.${path.split('/').pop()!.replace(/\.svg$/, '')}`),
+    svg: svg.replace(/<svg[^>]*>/, (tag) => tag.replace(/ (?:width|height)="\d+"/g, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ')),
+  }));
+---
+<section class="gallery shell" aria-labelledby="gallery-title" data-claim="A-02">
+  <h2 id="gallery-title">{m('gallery.title')}</h2>
+  <p class="gallery-count">{m('gallery.count', { n: layouts.length })}</p>
+  <button
+    class="gallery-toggle"
+    type="button"
+    hidden
+    aria-pressed="false"
+    data-play={m('docs.play')}
+    data-pause={m('docs.pause')}
+  >{m('gallery.toggle')}</button>
+  <ul class="gallery-grid" role="list">
+    {layouts.map((l) => (
+      <li class="gallery-item" data-layout={l.name}>
+        <figure>
+          <div class="gallery-art" set:html={l.svg} />
+          <figcaption>{l.label}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .gallery { padding-block: 40px 80px; }
+  .gallery-count { color: var(--color-text-muted); }
+  .gallery-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-block-size: 44px;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-s);
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .gallery-toggle:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-brand);
+  }
+  .gallery-toggle[aria-pressed="true"] {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-4);
+    margin-block-start: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .gallery-item figure { margin: 0; }
+  .gallery-art :global(svg) { display: block; inline-size: 100%; block-size: auto; }
+  .gallery-item figcaption { margin-block-start: var(--space-2); font-size: 0.875rem; color: var(--color-text-muted); }
+</style>
+
+<script>
+  // Still frame by default: seek each SVG to its settled keyframe (0.92 of the 6.15s loop) and pause.
+  const STILL = 6.15 * 0.92;
+  const svgs = [...document.querySelectorAll<SVGSVGElement>('.gallery-art svg')];
+  const toggle = document.querySelector<HTMLButtonElement>('.gallery-toggle');
+  if (toggle && svgs.length > 0) {
+    let playing = false;
+    const apply = () => {
+      for (const s of svgs) {
+        if (playing) s.unpauseAnimations();
+        else { s.pauseAnimations(); s.setCurrentTime(STILL); }
+      }
+      toggle.setAttribute('aria-pressed', String(playing));
+      toggle.textContent = playing ? (toggle.dataset.pause ?? 'Pause animations') : (toggle.dataset.play ?? 'Play animations');
+    };
+    toggle.addEventListener('click', () => { playing = !playing; apply(); });
+    toggle.hidden = false;
+    apply();
+  }
+</script>
