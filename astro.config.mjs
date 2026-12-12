@@ -35,6 +35,8 @@ const darkVars = { ...lightVars, ...declarations(darkCss.join('')) };
 export default defineConfig({
   site: 'https://tesseratiling.app',
   trailingSlash: 'always',
+  // Downloads and every package channel live on one page, pkg.tesseratiling.app; the old per-locale page forwards there.
+  redirects: Object.fromEntries(locales.map((l) => [`/${l}/download`, 'https://pkg.tesseratiling.app/'])),
   integrations: [sitemap({
     i18n: { defaultLocale: 'en', locales: Object.fromEntries(locales.map((l) => [l, l])) },
     // The root only redirects to /en/ (its canonical); a doc page without a translation (wiki/<locale>--<page>.md) is a
@@ -42,7 +44,7 @@ export default defineConfig({
     filter: (page) => {
       const { pathname } = new URL(page);
       const doc = pathname.match(/^\/([^/]+)\/docs\/([^/]+)\/$/);
-      return pathname !== '/' && !(doc && doc[1] !== 'en' && !existsSync(new URL(`./wiki/${doc[1]}--${decodeURIComponent(doc[2])}.md`, import.meta.url)));
+      return pathname !== '/' && !/^\/[^/]+\/download\/$/.test(pathname) && !(doc && doc[1] !== 'en' && !existsSync(new URL(`./wiki/${doc[1]}--${decodeURIComponent(doc[2])}.md`, import.meta.url)));
     },
   })],
   markdown: {
