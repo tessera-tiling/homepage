@@ -1,0 +1,214 @@
+---
+import '../styles/tokens.css';
+import '../styles/docs.css';
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/shell/Header.astro';
+import Footer from '../components/shell/Footer.astro';
+import Icon from '../components/shell/Icon.astro';
+import { t, type Locale, type MessageKey } from '../i18n';
+import { ISSUES_URL, REPO_URL } from '../lib/links';
+import { doc, type NavLink } from '../lib/routes';
+import { sidebarGroups, wikiRepoUrl } from '../lib/docs-ui';
+import type { PageInfo } from '../lib/wiki-pages';
+
+interface Heading { depth: number; slug: string; text: string }
+interface Props { locale: Locale; info: PageInfo; pages: PageInfo[]; available: Locale[]; headings: Heading[]; minutes: number }
+
+const { locale, info, pages, available, headings, minutes } = Astro.props;
+const m = (key: MessageKey, vars?: Record<string, string | number>) => t(locale, key, vars);
+const opt = (key: string) => {
+  try { return m(key as MessageKey); } catch { return undefined; }
+};
+const callout = (key: string) => JSON.stringify(t(info.lang, `docs.${key}` as MessageKey));
+
+// Every locale has every page; an untranslated one shows English text under a notice and points its canonical at /en/.
+const fallback = info.lang !== locale;
+const href = (id: string) => doc(locale, id);
+const switchTo = (lang: Locale) => doc(lang, info.id);
+const groupTitle = (key: string) => m(`docs.${key}` as MessageKey);
+const index = pages.findIndex((item) => item.id === info.id);
+const previous = pages[index - 1];
+const next = pages[index + 1];
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const sidebar = sidebarGroups
+  .map((group) => ({ key: group.key, items: pages.filter((item) => item.group === group.key) }))
+  .filter((group) => group.items.length > 0);
+const home = pages.find((item) => item.id === 'Home');
+const quickLinks = [
+  { id: 'install', color: 'tile-1', desc: m('docs.descInstall') },
+  { id: 'layouts', color: 'tile-4', desc: m('docs.descLayouts') },
+  { id: 'configuration', color: 'tile-2', desc: m('docs.descConfig') },
+].flatMap((link) => { const page = pages.find((item) => item.id === link.id); return page ? [{ ...link, page }] : []; });
+const calloutLabels = `--label-note:${callout('note')};--label-tip:${callout('tip')};--label-important:${callout('important')};--label-warning:${callout('warning')};--label-caution:${callout('caution')}`;
+// Page description = first plain paragraph of the guide.
+const body = await Astro.slots.render('default');
+const isNav = (html: string) => (html.match(/<a[\s>]/g) ?? []).length >= 2 && !/[\p{L}\p{N}]/u.test(html.replace(/<a[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, ''));
+const paragraphs = [...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].filter((hit) => !isNav(hit[1])).map((hit) => hit[1].replace(/<[^>]+>/g, '').replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot);/gi, (e, c) => ({ amp: '&', lt: '<', gt: '>', quot: '"' } as Record<string, string>)[c.toLowerCase()] ?? String.fromCodePoint(c[1].toLowerCase() === 'x' ? parseInt(c.slice(2), 16) : +c.slice(1))).replace(/\s+/g, ' ').trim());
+// Wiki pages open with a short nav line ("Home · User guide"); the first real sentence is the description.
+const lead = paragraphs.find((text) => text.length >= 40);
+const description = lead && lead.length > 160 ? `${lead.slice(0, 157).replace(/\s+\S*$/, '')}…` : lead;
+const canonical = new URL(fallback ? doc('en', info.id) : href(info.id), Astro.site);
+// A fallback page is not a translation: no hreflang of its own, its canonical is the English page.
+const alternates = fallback ? [] : available.map((l) => ({ hreflang: l, href: new URL(doc(l, info.id), Astro.site).href }));
+const navLinks: NavLink[] = [
+  { href: href('Home'), label: m('nav.docs'), current: info.id === 'Home' },
+  ...['install', 'configuration'].flatMap((id) => {
+    const page = pages.find((item) => item.id === id);
+    return page ? [{ href: href(id), label: page.title, current: info.id === id }] : [];
+  }),
+  { href: ISSUES_URL, label: m('docs.supportLabel'), external: true },
+];
+---
+<BaseLayout
+  locale={locale}
+  title={`${info.title} · Tessera`}
+  description={description}
+  canonical={canonical}
+  skip={m('nav.skip')}
+  body={{
+    'data-locale': locale,
+    'data-search-url': `/${locale}/docs/search.json`,
+    'data-copy': m('docs.copy'),
+    'data-copied': m('docs.copied'),
+    'data-pause': m('docs.pause'),
+    'data-play': m('docs.play'),
+    'data-no-results': m('docs.noResults'),
+    'data-loading': opt('docs.loading'),
+    'data-search-error': opt('docs.searchError'),
+    'data-results-count': opt('docs.resultsCount'),
+  }}
+>
+  {alternates.length > 1 && (
+    <Fragment slot="head">
+      {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+      {available.includes('en') && <link rel="alternate" hreflang="x-default" href={new URL(doc('en', info.id), Astro.site).href} />}
+    </Fragment>
+  )}
+  <Header locale={locale} links={navLinks} nav={m('nav.docs')} languageLabel={m('nav.language')} hrefFor={switchTo}>
+    <button slot="leading" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar" data-menu-button>
+      <Icon name="sidebar" size={20} />
+      <span class="sr-only">{m('docs.menu')}</span>
+    </button>
+    <Fragment slot="actions">
+      <button class="search-btn" type="button" data-search-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <span class="search-label">{m('docs.search')}</span>
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <a class="icon-btn gh-link" href={REPO_URL} rel="noopener">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.74.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
+        <span class="sr-only">{m('docs.github')}</span>
+      </a>
+    </Fragment>
+  </Header>
+
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" data-sidebar>
+      <div class="sidebar-head">
+        <button class="icon-btn sidebar-close" type="button" aria-label={m('docs.close')} data-sidebar-close>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <nav aria-label={m('nav.docsNavigation')}>
+        {sidebar.map((group) => (
+          <section class="nav-group">
+            <h2 id={`nav-${group.key}`}>{groupTitle(group.key)}</h2>
+            <ul aria-labelledby={`nav-${group.key}`}>
+              {group.items.map((item) => (
+                <li><a href={href(item.id)} lang={item.lang} aria-current={item.id === info.id ? 'page' : undefined}>{item.title}</a></li>
+              ))}
+              {group.key === 'reference' && (
+                <li><a class="external" href={ISSUES_URL} target="_blank" rel="noopener">{m('docs.supportLabel')}<Icon name="external" /><span class="sr-only"> ({m('docs.newTab')})</span></a></li>
+              )}
+            </ul>
+          </section>
+        ))}
+      </nav>
+    </aside>
+    <div class="backdrop" data-backdrop></div>
+
+    <main id="content" tabindex="-1" class="docs-main" data-main>
+      {info.id !== 'Home' && (
+        <nav class="breadcrumb" aria-label={m('docs.breadcrumb')}>
+          <ol>
+            <li><a href={href('Home')}>{m('nav.docs')}</a></li>
+            <li>{groupTitle(info.group)}</li>
+            <li><span aria-current="page">{info.title}</span></li>
+          </ol>
+        </nav>
+      )}
+      <div class="page-meta">
+        <span class="reading-time">{m('docs.minRead', { n: minutes })}</span>
+        <a class="edit-link" href={`${wikiRepoUrl}/${encodeURIComponent(info.source)}`} rel="noopener">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+          {m('docs.edit')}
+        </a>
+      </div>
+      <article class="docs-article" lang={info.lang} style={calloutLabels} data-article>
+        {fallback && <p class="docs-note" role="note" lang={locale}>{m('docs.untranslated')}</p>}
+        <Fragment set:html={body} />
+      </article>
+      {info.id === 'Home' && quickLinks.length > 0 && (
+        <section class="quick-links" aria-labelledby="quick-links-title">
+          <h2 id="quick-links-title">{m('docs.quickLinks')}</h2>
+          <ul>
+            {quickLinks.map((link) => (
+              <li style={`--accent: var(--color-${link.color})`}>
+                <a href={href(link.id)}>
+                  <strong lang={link.page.lang}>{link.page.title}</strong>
+                  <span>{link.desc}</span>
+                  <Icon class="arrow" name="arrow" size={18} />
+                </a>
+              </li>
+            ))}
+            <li style="--accent: var(--color-tile-3)">
+              <a href={ISSUES_URL} target="_blank" rel="noopener">
+                <strong>{m('docs.supportLabel')}<Icon name="external" /><span class="sr-only"> ({m('docs.newTab')})</span></strong>
+                <span>{m('docs.descSupport')}</span>
+                <Icon class="arrow" name="arrow" size={18} />
+              </a>
+            </li>
+          </ul>
+        </section>
+      )}
+      {(previous || next) && (
+        <nav class="pagination" aria-label={m('docs.pageNav')}>
+          {previous ? <a class="prev" href={href(previous.id)} rel="prev"><small><Icon name="back" />{m('nav.previous')}</small><span lang={previous.lang}>{previous.title}</span></a> : <span></span>}
+          {next && <a class="next" href={href(next.id)} rel="next"><small>{m('nav.next')}<Icon name="arrow" /></small><span lang={next.lang}>{next.title}</span></a>}
+        </nav>
+      )}
+    </main>
+
+    <aside class="docs-toc" data-toc>
+      {toc.length > 1 && (
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">{m('docs.onThisPage')}</h2>
+          <ul>
+            {toc.map((heading) => <li class={`depth-${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+    </aside>
+  </div>
+
+  <Footer locale={locale} links={navLinks} nav={m('nav.docs')} />
+
+  <dialog class="search-dialog" aria-label={m('docs.search')} data-search-dialog>
+    <form method="dialog" class="search-box" role="search">
+      <div class="search-input">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <input type="search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder={m('docs.searchPlaceholder')} aria-label={m('docs.search')} data-search-input />
+        <button class="icon-btn search-close" value="cancel" aria-label={m('docs.close')}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <kbd aria-hidden="true">Esc</kbd>
+        </button>
+      </div>
+      <ul id="search-results" role="listbox" aria-label={m('docs.search')} data-search-results></ul>
+      <p class="search-status" role="status" data-search-status></p>
+    </form>
+  </dialog>
+
+  <script>
+    import '../components/docs/docs.client';
+  </script>
+</BaseLayout>

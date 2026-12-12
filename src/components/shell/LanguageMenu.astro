@@ -1,0 +1,64 @@
+---
+import { languageNames, locales, type Locale } from '../../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  label: string;
+  /** Address of the same page in another language. */
+  hrefFor: (lang: Locale) => string;
+}
+const { locale, label, hrefFor } = Astro.props;
+---
+<details class="language-menu" data-language-menu>
+  <summary aria-label={`${languageNames[locale]}, ${label}`}>
+    <Icon name="globe" size={18} />
+    <span class="current">{languageNames[locale]}</span>
+    <Icon name="chevron" size={14} />
+  </summary>
+  <ul>
+    {locales.map((lang) => (
+      <li><a href={hrefFor(lang)} lang={lang} hreflang={lang} aria-current={lang === locale ? 'true' : undefined}>{languageNames[lang]}</a></li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .language-menu { position: relative; font-size: .88rem; font-weight: 600; }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 .6rem;
+    border-radius: var(--radius-m);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, .language-menu[open] summary { background: var(--color-surface-2); color: var(--color-text); }
+  ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + .4rem);
+    z-index: 50;
+    min-width: 12.5rem;
+    max-height: min(22rem, 70dvh);
+    overflow-y: auto;
+    margin: 0;
+    padding: .4rem;
+    list-style: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-1);
+  }
+  li a { display: block; padding: .4rem .7rem; border-radius: var(--radius-s); color: var(--color-text); text-decoration: none; }
+  li a:hover { background: var(--color-surface-2); }
+  li a[aria-current] { background: var(--color-surface-2); color: var(--color-link); }
+  @media (max-width: 640px) { .current { display: none; } }
+</style>

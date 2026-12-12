@@ -1,0 +1,97 @@
+---
+import { getImage } from 'astro:assets';
+import ProfileStrip from '../brand/ProfileStrip.astro';
+import { profileShots, type Profile, type Theme } from '../../lib/screenshots';
+import { t, type Locale, type MessageKey } from '../../i18n';
+
+interface Props { locale: Locale; title: string; caption: string }
+const { locale, title, caption } = Astro.props;
+const m = (key: MessageKey) => t(locale, key);
+const names = Object.fromEntries(profileShots(locale).map(({ profile }) => [profile, m(`platform.profile.${profile}.name` as MessageKey)])) as Record<Profile, string>;
+const themeNames: Record<Theme, string> = { light: m('landing.themeLight'), dark: m('landing.themeDark') };
+const sized = async (src: import('astro').ImageMetadata) => {
+  const [avif, webp] = await Promise.all(['avif', 'webp'].map((format) => getImage({ src, format: format as 'avif', width: Math.min(src.width, 1200) })));
+  return { avif: avif.src, webp: webp.src, img: webp.src, width: webp.attributes.width, height: webp.attributes.height };
+};
+const profiles = await Promise.all(profileShots(locale).map(async ({ profile, shots }) => ({
+  profile,
+  shots: await Promise.all(shots.map(async (s) => ({
+    name: s.name,
+    light: s.light && (await sized(s.light)),
+    dark: s.dark && (await sized(s.dark)),
+  }))),
+})));
+---
+{profiles.length > 0 && (
+<section id="demo" class="demo shell" aria-labelledby="demo-title">
+  <h2 id="demo-title">{title}</h2>
+  <div class="tabs" data-demo>
+    <div role="tablist" class="tablist" aria-label={title}>
+      {profiles.map((p, i) => <button type="button" role="tab" id={`tab-${p.profile}`} aria-controls={`panel-${p.profile}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{names[p.profile]}</button>)}
+    </div>
+    {profiles.map((p, i) => (
+      <div role="tabpanel" id={`panel-${p.profile}`} aria-labelledby={`tab-${p.profile}`} class="panel">
+        <ProfileStrip profile={p.profile} label={names[p.profile]} />
+        {p.shots.map((s) => {
+          const main = s.light ?? s.dark!;
+          const dark = s.light && s.dark;
+          const shotLabel = m(`landing.shot.${s.name}` as MessageKey);
+          return (
+            <figure>
+              <picture>
+                {dark && <source media="(prefers-color-scheme: dark)" type="image/avif" srcset={s.dark!.avif} />}
+                {dark && <source media="(prefers-color-scheme: dark)" type="image/webp" srcset={s.dark!.webp} />}
+                <source type="image/avif" srcset={main.avif} />
+                <source type="image/webp" srcset={main.webp} />
+                <img src={main.img} width={main.width} height={main.height} loading="lazy" decoding="async" alt={`${names[p.profile]} · ${shotLabel} · ${dark ? m('landing.followsTheme') : themeNames[s.light ? 'light' : 'dark']}`} />
+              </picture>
+              <figcaption>{names[p.profile]} · {shotLabel} · {dark ? m('landing.followsTheme') : themeNames[s.light ? 'light' : 'dark']} · {caption}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</section>
+)}
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const tabs = [...root.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const select = (tab: HTMLElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        root.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`)!.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    root.classList.add('is-tabs');
+    select(tabs[0]);
+    root.addEventListener('click', (e) => {
+      const tab = (e.target as Element).closest<HTMLElement>('[role="tab"]');
+      if (tab) select(tab);
+    });
+    root.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLElement);
+      if (i < 0) return;
+      const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      select(tabs[to], true);
+    });
+  }
+</script>
+<style>
+  .demo { padding-block: 40px 70px; }
+  .tablist { display: none; flex-wrap: wrap; gap: .5rem; margin-bottom: var(--space-5, 1.25rem); }
+  .is-tabs .tablist { display: flex; }
+  [role='tab'] { padding: .6rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-s); background: transparent; color: var(--color-text-muted); font: inherit; font-weight: 700; cursor: pointer; }
+  [role='tab'][aria-selected='true'] { border-color: var(--color-text); background: var(--color-surface-2); color: var(--color-text); }
+  [role='tab']:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .panel { display: grid; gap: var(--space-5, 1.25rem); margin-bottom: var(--space-8, 2rem); }
+  .panel[hidden] { display: none; }
+  figure { margin: 0; }
+  picture, img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-s); }
+  figcaption { margin-top: .5rem; color: var(--color-text-muted); font-size: .85rem; }
+</style>

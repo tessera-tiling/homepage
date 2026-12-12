@@ -1,0 +1,254 @@
+/* Tessera design tokens, identity "Vitral em ordem" (SITE-02). The only file that may hold
+   literal colours, fonts and easing; scripts/check-tokens.mjs enforces that and the
+   contrast pairs. Three layers: global (raw values) -> semantic (--color-*, --text-*, ...)
+   -> component (inside the component file, pointing at a semantic token).
+   Sources of truth:
+   - src/assets/app/icons/tessera-window.svg:3-7  the four pieces and the T
+   - src/assets/app/icons/app.tesseratiling.Tessera.svg  lead #12303C, glass #EEF3F6
+   - brand colour: teal glass #0E93A1 darkened (light) or lightened (dark) to reach 4.5:1
+   - semantic state colours and typography: the role definitions below
+   Dark theme overrides the semantic layer only (prefers-color-scheme). */
+:root {
+  color-scheme: light dark;
+
+  /* ---- Global: vitral (the four pieces, lead and glass) ---- */
+  --vitral-teal: #0e93a1;
+  --vitral-orange: #e8590c;
+  --vitral-pink: #e0457b;
+  --vitral-green: #1f9d55;
+  --vitral-lead: #12303c;
+  --vitral-glass: #eef3f6;
+
+  /* ---- Global: brand teal ---- */
+  --teal-800: #095e67;
+  --teal-700: #0b747f;
+  --teal-300: #79cfd8;
+  --teal-200: #b0e3e8;
+
+  /* ---- Global: neutrals (light, then dark) ---- */
+  --gray-0: #fff;
+  --gray-50: #f6f8fb;
+  --gray-100: #eaeff5;
+  --gray-200: #d3dce6;
+  --gray-500: #6b7c8c;
+  --gray-600: #4a5b6b;
+  --gray-900: #17222d;
+  --gray-dk-950: #0e151c;
+  --gray-dk-900: #17212b;
+  --gray-dk-800: #1f2c38;
+  --gray-dk-700: #2e3e4d;
+  --gray-dk-500: #6f8498;
+  --gray-dk-300: #aebccb;
+  --gray-dk-50: #e8eef4;
+
+  /* ---- Global: stage (the dark animated frame on the landing) ---- */
+  --stage-950: #101a22;
+  --stage-900: #1b2a36;
+  --stage-600: #3b5365;
+  --stage-200: #b9cbd9;
+
+  /* ---- Global: state ---- */
+  --ok-700: #17603a;
+  --ok-100: #ddf1e5;
+  --ok-300: #9be3b9;
+  --ok-900: #173d29;
+  --mid-700: #6b4a00;
+  --mid-100: #fbebc2;
+  --mid-300: #f4d27a;
+  --mid-900: #43340a;
+  --bad-700: #8e1b2d;
+  --bad-100: #fadadf;
+  --bad-300: #ffb3be;
+  --bad-900: #521b25;
+
+  /* ---- Global: overlays and shadows ---- */
+  --scrim: rgb(5 12 20 / 55%);
+  --white-12: rgb(255 255 255 / 12%);
+  --white-25: rgb(255 255 255 / 25%);
+  --white-70: rgb(255 255 255 / 70%);
+  --white-85: rgb(255 255 255 / 85%);
+  --shadow-ink-light: rgb(23 34 45 / 12%);
+  --shadow-ink-light-2: rgb(23 34 45 / 22%);
+  --shadow-ink-dark: rgb(0 0 0 / 40%);
+  --shadow-ink-dark-2: rgb(0 0 0 / 55%);
+
+  /* ---- Semantic: colour (light) ---- */
+  --color-bg: var(--gray-50);
+  --color-surface: var(--gray-0);
+  --color-surface-2: var(--gray-100);
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-600);
+  --color-border: var(--gray-200);
+  --color-border-control: var(--gray-500);
+  --color-brand: var(--teal-700);
+  --color-on-brand: var(--gray-0);
+  --color-brand-hover: var(--teal-800);
+  --color-link: var(--color-brand);
+  --color-focus: var(--color-brand);
+  /* pieces paint drawing only, never text */
+  --color-tile-1: var(--vitral-teal);
+  --color-tile-2: var(--vitral-orange);
+  --color-tile-3: var(--vitral-pink);
+  --color-tile-4: var(--vitral-green);
+  --color-state-ok: var(--ok-700);
+  --color-state-ok-bg: var(--ok-100);
+  --color-state-mid: var(--mid-700);
+  --color-state-mid-bg: var(--mid-100);
+  --color-state-bad: var(--bad-700);
+  --color-state-bad-bg: var(--bad-100);
+  --color-stage-bg: var(--stage-900);
+  --color-stage-chrome: var(--stage-600);
+  --color-stage-caption: var(--stage-200);
+  --color-scrim: var(--scrim);
+  --color-glass-1: var(--white-12);
+  --color-glass-2: var(--white-25);
+  --color-glass-3: var(--white-70);
+  --color-glass-4: var(--white-85);
+
+  /* ---- Semantic: type ---- */
+  --font-sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Cantarell, Roboto, "Noto Sans", "Noto Sans CJK SC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 1.07rem + .25vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.12rem + .55vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --text-3xl: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+  --tracking-tight: -.015em;
+  --weight-title: 700;
+
+  /* ---- Semantic: space and shape (base 4 px) ---- */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
+  --space-11: 5rem;
+  --space-12: 6.5rem;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-tile: 18.75%;
+  /* 3/16 of the side, as in the icon */
+  --shadow-1: 0 12px 28px var(--shadow-ink-light);
+  --shadow-2: 0 30px 70px var(--shadow-ink-light-2);
+  --shadow-drop: 0 12px 18px rgb(0 0 0 / 28%);
+  --shell: 1200px;
+  --measure: 72ch;
+
+  /* ---- Semantic: icon (inline SVG with currentColor) ---- */
+  --icon-s: 1rem;
+  --icon-m: 1.25rem;
+  --icon-l: 1.5rem;
+  --icon-stroke: 2px;
+
+  /* ---- Semantic: motion ---- */
+  --dur-fast: .15s;
+  --dur-base: .2s;
+  --dur-layout: .9s;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+
+  /* ---- Global: system bars drawn by ProfileStrip (macOS follows the site theme; other host bars stay fixed) ---- */
+  --strip-xfce-bg: #3b3e3f;
+  --strip-xfce-fg: #fff;
+  --strip-gnome-bg: #131313;
+  --strip-gnome-fg: #fff;
+  --strip-plasma-bg: #eff0f1;
+  --strip-plasma-fg: #232629;
+  --strip-plasma-line: #c9cccf;
+  --strip-macos-bg: #f2f2f2;
+  --strip-macos-fg: #1b1b1b;
+  --strip-windows-bg: #eef1f6;
+  --strip-windows-fg: #1b1b1b;
+  --strip-windows-line: #d5dae2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--gray-dk-950);
+    --color-surface: var(--gray-dk-900);
+    --color-surface-2: var(--gray-dk-800);
+    --color-text: var(--gray-dk-50);
+    --color-text-muted: var(--gray-dk-300);
+    --color-border: var(--gray-dk-700);
+    --color-border-control: var(--gray-dk-500);
+    --color-brand: var(--teal-300);
+    --color-on-brand: var(--gray-dk-950);
+    --color-brand-hover: var(--teal-200);
+    --color-state-ok: var(--ok-300);
+    --color-state-ok-bg: var(--ok-900);
+    --color-state-mid: var(--mid-300);
+    --color-state-mid-bg: var(--mid-900);
+    --color-state-bad: var(--bad-300);
+    --color-state-bad-bg: var(--bad-900);
+    --color-stage-bg: var(--stage-950);
+    --strip-macos-bg: #2b2b2b;
+    --strip-macos-fg: #fff;
+    --shadow-1: 0 12px 28px var(--shadow-ink-dark);
+    --shadow-2: 0 30px 70px var(--shadow-ink-dark-2);
+  }
+}
+
+/* CJK text, shared by every shell. Japanese and Chinese break at phrase boundaries (auto-phrase; ignored where unsupported), never inside a word such as 余白. */
+:lang(ja) :is(h1, h2, h3),
+:lang(zh) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+  line-break: strict;
+  text-wrap: balance
+}
+
+:lang(ja) :is(p, .platform dd),
+:lang(zh) :is(p, .platform dd) {
+  word-break: auto-phrase;
+  line-break: strict;
+  text-wrap: balance
+}
+
+/* Where auto-phrase is unsupported, never split a Japanese word; HowItWorks inserts ZWSP at word boundaries. */
+@supports not (word-break: auto-phrase) {
+
+  :lang(ja) :is(h2, h3),
+  :lang(ja) .layout-name {
+    word-break: keep-all;
+    overflow-wrap: anywhere
+  }
+}
+
+:lang(ja) .layout-name {
+  word-break: keep-all
+}
+
+/* Korean breaks between words only; overflow-wrap still splits a word wider than the line. */
+:lang(ko) :is(h1, h2, h3) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance
+}
+
+:lang(ko) :is(p, .platform dd) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance
+}
+
+/* The fixed 1.08 of Latin headings is too tight for wrapped CJK. */
+:lang(ja) :is(h1, h2),
+:lang(zh) :is(h1, h2),
+:lang(ko) :is(h1, h2) {
+  line-height: 1.25
+}
+
+:lang(ja) :is(p, .platform dd),
+:lang(zh) :is(p, .platform dd),
+:lang(ko) :is(p, .platform dd) {
+  line-height: 1.7
+}
