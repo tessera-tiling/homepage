@@ -16,9 +16,9 @@ interface Props {
 }
 const { locale, title, description, canonical, skip, body } = Astro.props;
 const site = Astro.site!;
-// Pages that exist in every locale (/<locale>/ and /<locale>/download/) get hreflang; others only a self canonical.
+// Pages that exist in every locale (/<locale>/) get hreflang; others only a self canonical.
 const rest = Astro.url.pathname.replace(/^\/[^/]+\//, '');
-const translated = locales.some((l) => Astro.url.pathname === `/${l}/${rest}`) && ['', 'download/'].includes(rest);
+const translated = locales.some((l) => Astro.url.pathname === `/${l}/${rest}`) && rest === '';
 const alternates = translated ? locales.map((l) => ({ hreflang: l, href: new URL(`/${l}/${rest}`, site).href })) : [];
 // The site root renders the English page: its canonical is /en/ (S-12).
 const url = (canonical ?? (Astro.url.pathname === '/' ? new URL('/en/', site) : Astro.url)).toString();

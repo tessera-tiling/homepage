@@ -5,12 +5,11 @@
 //  - a11y: zero serious or critical axe-core violations on every route.
 //  - perf: Lighthouse performance score >= 90 on every route (mobile preset).
 //
-// Routes (5): default-locale home, non-default-locale home, download page,
+// Routes (4): default-locale home, non-default-locale home,
 // user guide in the default locale, and the same guide localized.
 export const ROUTES = [
   '/en/',
   '/pt-BR/',
-  '/en/download/',
   '/en/docs/user-guide/',
   '/pt-BR/docs/user-guide/',
 ];
