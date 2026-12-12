@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import H2 from '../../../components/docs/H2.astro';
+import H3 from '../../../components/docs/H3.astro';
+import H4 from '../../../components/docs/H4.astro';
+import { locales, type Locale } from '../../../i18n';
+import { localesOf, readingMinutes, resolvePages } from '../../../lib/wiki-pages';
+
+export async function getStaticPaths() {
+  // Every locale publishes every page; an untranslated page shows the English text with a notice (SITE-06).
+  return (await Promise.all(locales.map(async (locale) => {
+    const resolved = await resolvePages(locale);
+    const pages = resolved.map((item) => item.info);
+    return Promise.all(resolved.map(async (item) => ({
+      params: { locale, page: item.info.id },
+      props: { locale, entry: item.entry, info: item.info, pages, available: await localesOf(item.info.id) },
+    })));
+  }))).flat();
+}
+
+const { locale, entry, info, pages, available } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<DocsLayout
+  locale={locale as Locale}
+  info={info}
+  pages={pages}
+  available={available}
+  headings={headings}
+  minutes={readingMinutes(entry.body ?? '')}
+>
+  <Content components={{ h2: H2, h3: H3, h4: H4 }} />
+</DocsLayout>

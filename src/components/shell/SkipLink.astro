@@ -1,0 +1,20 @@
+---
+interface Props { label: string; href?: string }
+const { label, href = '#content' } = Astro.props;
+---
+<a class="skip-link" href={href}>{label}</a>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 100;
+    padding: .7rem 1rem;
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-1);
+  }
+  .skip-link:focus { top: 1rem; }
+</style>

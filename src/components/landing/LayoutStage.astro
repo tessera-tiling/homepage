@@ -1,0 +1,86 @@
+---
+import Logo from '../brand/Logo.astro';
+import { layoutFrames } from './layout-frames';
+import { t, type Locale, type MessageKey } from '../../i18n';
+
+interface Props { locale: Locale; pause: string; resume: string }
+const { locale, pause, resume } = Astro.props;
+const names = Object.fromEntries(layoutFrames.map((l) => [l.name, t(locale, `gallery.layout.${l.name.replace('3column', 'three-column').replace('4column', 'four-column')}` as MessageKey)]));
+// The four piece colours of the app icon.
+const tiles = ['tile-1', 'tile-2', 'tile-3', 'tile-4'];
+const first = layoutFrames[0];
+const paneStyle = (f: { x: number; y: number; w: number; h: number }, color: string) =>
+  `left:${(f.x * 100).toFixed(2)}%;top:${(f.y * 100).toFixed(2)}%;width:${(f.w * 100).toFixed(2)}%;height:${(f.h * 100).toFixed(2)}%;--pane:var(--color-${color})`;
+---
+<div class="hero-visual">
+  <div class="hero-art">
+    <div class="art-top" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="stage" aria-hidden="true" data-layouts={JSON.stringify(layoutFrames)} data-names={JSON.stringify(names)}>
+      {first.frames.map((f, i) => <div class:list={['pane', { 'is-accent': f.accent }]} style={paneStyle(f, tiles[i % tiles.length])}></div>)}
+    </div>
+    <div class="art-foot">
+      <div class="art-caption" aria-hidden="true">TESSERA / <span class="layout-name">{names[first.name]}</span></div>
+      <button class="motion-toggle" type="button" hidden data-pause={pause} data-resume={resume} aria-pressed="false">{pause}</button>
+      <Logo class="hero-logo" size="lg" wordmark={false} />
+    </div>
+  </div>
+</div>
+<script>
+  type Frame = { x: number; y: number; w: number; h: number; accent: boolean };
+  const tiles = ['tile-1', 'tile-2', 'tile-3', 'tile-4'];
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const layouts: { name: string; frames: Frame[] }[] = JSON.parse(stage.dataset.layouts!);
+  const names: Record<string, string> = JSON.parse(stage.dataset.names!);
+  const panes = [...stage.querySelectorAll<HTMLElement>('.pane')];
+  const label = document.querySelector<HTMLElement>('.layout-name')!;
+  const toggle = document.querySelector<HTMLButtonElement>('.motion-toggle')!;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let userPaused = false;
+  let timer: number | undefined;
+
+  function show(index: number) {
+    current = index;
+    label.textContent = names[layouts[index].name];
+    panes.forEach((pane, i) => {
+      const f = layouts[index].frames[i];
+      pane.style.left = `${f.x * 100}%`;
+      pane.style.top = `${f.y * 100}%`;
+      pane.style.width = `${f.w * 100}%`;
+      pane.style.height = `${f.h * 100}%`;
+      pane.style.setProperty('--pane', `var(--color-${tiles[(index + i) % tiles.length]})`);
+      pane.classList.toggle('is-accent', f.accent);
+    });
+  }
+
+  function sync() {
+    const run = !userPaused && !document.hidden && !reduced.matches && layouts.length > 1;
+    if (run && timer === undefined) {
+      timer = window.setInterval(() => {
+        let next = current;
+        while (next === current) next = Math.floor(Math.random() * layouts.length);
+        show(next);
+      }, 3000);
+    } else if (!run && timer !== undefined) {
+      window.clearInterval(timer);
+      timer = undefined;
+    }
+  }
+
+  function setMotion() {
+    const animated = !reduced.matches && layouts.length > 1;
+    stage.classList.toggle('is-animated', animated);
+    toggle.hidden = !animated;
+    sync();
+  }
+
+  toggle.addEventListener('click', () => {
+    userPaused = !userPaused;
+    toggle.textContent = userPaused ? toggle.dataset.resume! : toggle.dataset.pause!;
+    toggle.setAttribute('aria-pressed', String(userPaused));
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', setMotion);
+  setMotion();
+</script>

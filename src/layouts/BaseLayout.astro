@@ -1,0 +1,61 @@
+---
+import favicon from '../assets/app/icons/tessera-window.svg?url';
+import faviconIco from '../assets/app/icons/tessera.ico?url';
+import { locales, type Locale } from '../i18n';
+import SkipLink from '../components/shell/SkipLink.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  canonical?: URL | string;
+  /** Label of the skip link, the first stop of the Tab order. */
+  skip: string;
+  /** Attributes for <body> (data-*). */
+  body?: Record<string, string | undefined>;
+}
+const { locale, title, description, canonical, skip, body } = Astro.props;
+const site = Astro.site!;
+// Pages that exist in every locale (/<locale>/, /<locale>/download/ and /<locale>/support/) get hreflang; others only a self canonical.
+const rest = Astro.url.pathname.replace(/^\/[^/]+\//, '');
+const translated = locales.some((l) => Astro.url.pathname === `/${l}/${rest}`) && ['', 'download/', 'support/'].includes(rest);
+const alternates = translated ? locales.map((l) => ({ hreflang: l, href: new URL(`/${l}/${rest}`, site).href })) : [];
+// The site root renders the English page: its canonical is /en/ (S-12).
+const url = (canonical ?? (Astro.url.pathname === '/' ? new URL('/en/', site) : Astro.url)).toString();
+// The 404 page has no address of its own: no canonical, and search engines skip it.
+const notFound = /^\/404\/?$/.test(Astro.url.pathname);
+const ogImage = new URL('/og/tessera.png', site).href;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {translated && <link rel="alternate" hreflang="x-default" href={new URL(`/en/${rest}`, site).href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tessera" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {!notFound && <meta property="og:url" content={url} />}
+    <meta property="og:locale" content={locale.replace('-', '_')} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tessera, a tiling window manager layer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="icon" href={faviconIco} sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <slot name="head" />
+  </head>
+  <body {...body}>
+    <SkipLink label={skip} />
+    <slot />
+  </body>
+</html>

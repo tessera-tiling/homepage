@@ -1,0 +1,120 @@
+---
+import '../../styles/landing.css';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { parse } from 'yaml';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/shell/Header.astro';
+import Footer from '../../components/shell/Footer.astro';
+import { locales, t, type Locale, type MessageKey } from '../../i18n';
+import { ISSUES_URL } from '../../lib/links';
+import { support } from '../../lib/routes';
+import { docPath } from '../../lib/wiki-pages';
+import data from '../../data/support.json';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = (Astro.params.locale ?? 'en') as Locale;
+const m = (key: string) => t(locale, key as MessageKey);
+const navLinks = [
+  { href: await docPath(locale, 'Home'), label: m('nav.docs') },
+  { href: await docPath(locale, 'install'), label: m('nav.install') },
+  { href: await docPath(locale, 'configuration'), label: m('nav.config') },
+  { href: ISSUES_URL, label: m('nav.support'), external: true },
+];
+interface Supporter { name: string; since: string; url?: string; logo?: string }
+const supporters = ((parse(readFileSync(resolve('src/data/supporters.yaml'), 'utf8')) ?? []) as Supporter[])
+  .sort((a, b) => String(a.since).localeCompare(String(b.since)));
+const { links } = data;
+---
+<BaseLayout locale={locale} title={m('support.title')} description={m('support.description')} skip={m('landing.skip')}>
+  <Header locale={locale} links={navLinks} nav={m('nav.main')} languageLabel={m('nav.language')} hrefFor={support} />
+  <main id="content" tabindex="-1">
+    <section class="features shell hero" aria-labelledby="support-title">
+      <h1 id="support-title"><span class="heart" aria-hidden="true">♥</span> {m('support.hero.title')}</h1>
+      <p class="lead">{m('support.hero.text')}</p>
+    </section>
+
+    <section class="features shell" aria-labelledby="funds-title">
+      <h2 id="funds-title">{m('support.funds.title')}</h2>
+      <ul>
+        <li>{m('support.funds.test')}</li>
+        <li>{m('support.funds.fix')}</li>
+        <li>{m('support.funds.next')}</li>
+      </ul>
+    </section>
+
+    <section class="features shell" aria-labelledby="tiers-title">
+      <h2 id="tiers-title">{m('support.tiers.title')}</h2>
+      <ul class="tiers">
+        {data.tiers.map((tier, i) => (
+          <li class="tier" style={`--thread: var(--color-tile-${i + 1})`} data-highlight={tier.highlight ? 'true' : undefined}>
+            <h3>{m(`support.tier.${tier.id}`)}</h3>
+            {tier.highlight && <p class="badge">{m('support.badge')}</p>}
+            <p class="price">{data.currency}{tier.amount}</p>
+            <ul>{tier.perks.map((perk) => <li>{m(`support.perk.${perk}`)}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="features shell" aria-labelledby="actions-title">
+      <h2 id="actions-title">{m('support.actions.title')}</h2>
+      <p class="actions">
+        <a class="button button-primary" href={links.sponsors} rel="noopener">{m('support.action.sponsors')}</a>
+        <a class="button button-quiet" href={links.bmc} rel="noopener">{m('support.action.bmc')}</a>
+        <a class="button button-quiet" href={links.star} rel="noopener">{m('support.action.star')}</a>
+      </p>
+      <p>{m('support.actions.note')}</p>
+    </section>
+
+    <section class="features shell" aria-labelledby="key-title">
+      <h2 id="key-title">{m('support.key.title')}</h2>
+      <p>{m('support.key.text')}</p>
+      <h3>{m('support.lost.title')}</h3>
+      <p>{m('support.lost.text')} <a href={links.recover} rel="noopener">{m('support.lost.link')}</a></p>
+    </section>
+
+    <section class="features shell" aria-labelledby="credits-title">
+      <h2 id="credits-title">{m('support.credits.title')}</h2>
+      <p>{m('support.credits.intro')}</p>
+      {supporters.length ? (
+        <ul class="credits">
+          {supporters.map((s) => (
+            <li>
+              {s.logo && <img src={s.logo} alt={s.name} loading="lazy" height="40" />}
+              {s.url ? <a href={s.url} rel="noopener">{s.name}</a> : s.name}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>{m('support.credits.empty')}</p>
+      )}
+    </section>
+
+    <section class="features shell" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">{m('support.privacy.title')}</h2>
+      <p>{m('support.privacy.text')}</p>
+    </section>
+  </main>
+  <Footer locale={locale} links={navLinks} tagline={m('landing.footer')} />
+  <style>
+    .features { padding-block: 1.5rem 2.5rem; }
+    .hero { display: block; padding: 3rem clamp(1rem, 3vw, 2rem) 2.5rem; background: linear-gradient(135deg, var(--color-surface-2), transparent 70%); border-radius: var(--radius-m); margin-block: 1rem 1.5rem; }
+    .hero h1 { margin-top: 0; }
+    .heart { color: var(--color-tile-3); }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; list-style: none; padding: 0; align-items: stretch; }
+    .tier { background: var(--color-surface-2); border: 1px solid var(--color-border); border-top: 6px solid var(--thread); border-radius: var(--radius-m); padding: 1.5rem; }
+    .tier[data-highlight='true'] { border: 2px solid var(--color-brand); border-top: 6px solid var(--thread); box-shadow: 0 10px 30px color-mix(in srgb, var(--color-brand) 25%, transparent); }
+    .tier h3 { margin: 0 0 .4rem; font-size: 1.3rem; }
+    .tier ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; color: var(--color-text); }
+    .tier ul li::before { content: '✓'; color: var(--color-brand); font-weight: 700; margin-inline-end: .5rem; }
+    .badge { display: inline-block; margin: 0 0 .4rem; padding: .15rem .7rem; border-radius: 999px; background: var(--color-brand); color: var(--color-on-brand); font-size: .8rem; font-weight: 700; }
+    .price { margin: 0 0 1rem; font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; }
+    .actions { margin-top: 1rem; }
+    .credits { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; list-style: none; padding: 0; align-items: center; }
+    .credits li { display: inline-flex; align-items: center; gap: .6rem; }
+  </style>
+</BaseLayout>

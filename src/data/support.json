@@ -1,0 +1,38 @@
+{
+  "currency": "US$",
+  "tiers": [
+    {
+      "id": "cafe",
+      "amount": 10,
+      "perks": [
+        "key"
+      ],
+      "highlight": false
+    },
+    {
+      "id": "supporter",
+      "amount": 15,
+      "perks": [
+        "key",
+        "credits"
+      ],
+      "highlight": true
+    },
+    {
+      "id": "sponsor",
+      "amount": 25,
+      "perks": [
+        "key",
+        "credits",
+        "logo"
+      ],
+      "highlight": false
+    }
+  ],
+  "links": {
+    "sponsors": "https://github.com/sponsors/tessera-tiling",
+    "bmc": "https://buymeacoffee.com/fabioluciano",
+    "star": "https://github.com/tessera-tiling/tessera-tiling",
+    "recover": "https://keys.tesseratiling.app/recover"
+  }
+}

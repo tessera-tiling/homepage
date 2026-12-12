@@ -1,0 +1,25 @@
+---
+// sm (24) uses the whole-pixel window drawing; md (32) and lg (132) use the application icon.
+import app from '../../assets/app/icons/app.tesseratiling.Tessera.svg?url';
+import small from '../../assets/app/icons/tessera-window.svg?url';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  wordmark?: boolean;
+  class?: string;
+}
+
+const { size = 'md', wordmark = true, class: className } = Astro.props;
+const px = { sm: 24, md: 32, lg: 132 }[size];
+const src = size === 'sm' ? small : app;
+---
+{/* The icon is decorative beside the name; alone it carries the name. */}
+<img class={className} src={src} alt={wordmark ? '' : 'Tessera'} width={px} height={px} />
+{wordmark && <span class="wordmark">Tessera</span>}
+
+<style>
+  .wordmark {
+    font-weight: var(--weight-title);
+    letter-spacing: -.02em;
+  }
+</style>

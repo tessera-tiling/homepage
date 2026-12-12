@@ -1,0 +1,15 @@
+# Exact tool versions for the site; `mise install` then `mise run check`.
+[tools]
+node = "26.13.0"
+
+[tasks.install]
+run = "npm ci"
+
+[tasks.dev]
+run = "npm run dev"
+
+[tasks.build]
+run = "npm run build"
+
+[tasks.check]
+run = "npm run check"

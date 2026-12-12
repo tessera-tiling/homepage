@@ -1,0 +1,38 @@
+---
+import '../../styles/landing.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/shell/Header.astro';
+import Footer from '../../components/shell/Footer.astro';
+import { locales, t, type Locale } from '../../i18n';
+import { ISSUES_URL } from '../../lib/links';
+import { landing } from '../../lib/routes';
+import { docPath } from '../../lib/wiki-pages';
+import notices from '../../data/privacy-notice.json';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = (Astro.params.locale ?? 'en') as Locale;
+const notice = (notices as Record<string, { title: string; draft: string; sections: { h: string; p: string[] }[] }>)[locale];
+const navLinks = [
+  { href: await docPath(locale, 'Home'), label: t(locale, 'nav.docs') },
+  { href: await docPath(locale, 'install'), label: t(locale, 'nav.install') },
+  { href: await docPath(locale, 'configuration'), label: t(locale, 'nav.config') },
+  { href: ISSUES_URL, label: t(locale, 'nav.support'), external: true },
+];
+---
+<BaseLayout locale={locale} title={notice.title} description={notice.title} skip={t(locale, 'landing.skip')}>
+  <Header locale={locale} links={navLinks} nav={t(locale, 'nav.main')} languageLabel={t(locale, 'nav.language')} hrefFor={landing} />
+  <main id="content" tabindex="-1" class="shell">
+    <h1>{notice.title}</h1>
+    <p><strong>{notice.draft}</strong></p>
+    {notice.sections.map((s) => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.p.map((text) => <p>{text}</p>)}
+      </section>
+    ))}
+  </main>
+  <Footer locale={locale} links={navLinks} />
+</BaseLayout>
