@@ -11,6 +11,8 @@ const here = dirname(import.meta.filename);
 const repoRoot = resolve(here, '..');
 const ASSETS = join('src', 'assets', 'app');
 const LOGO = 'app.tesseratiling.Tessera.svg';
+// Layout drawings that must exist on both sides (the dir compare alone passes when both lack one).
+const REQUIRED_LAYOUTS = ['centered.svg', 'adaptive-columns.svg'];
 // Expired wording: [label, test on one line].
 const STALE = [
   ['"General page"', (l) => /General page/i.test(l)],
@@ -72,6 +74,11 @@ export function check(wiki, root, pages) {
     if (order.join() !== pages.join()) errors.push('_Sidebar.md and sidebarGroups do not list the same pages in the same order');
   }
   sameFiles(join(wiki, 'images', 'layouts'), join(root, ASSETS, 'layouts'), 'wiki/images/layouts', errors);
+  for (const n of REQUIRED_LAYOUTS) {
+    for (const [side, dir] of [['wiki/images/layouts', join(wiki, 'images', 'layouts')], ['src/assets/app/layouts', join(root, ASSETS, 'layouts')]]) {
+      if (!existsSync(join(dir, n))) errors.push(`${side}/${n} is missing`);
+    }
+  }
   const [wl, al] = [join(wiki, 'images', LOGO), join(root, ASSETS, 'icons', LOGO)];
   if (!existsSync(wl) || !existsSync(al)) errors.push(`logo ${LOGO}: missing on one side`);
   else if (!read(wl).equals(read(al))) errors.push(`logo ${LOGO} differs from src/assets/app/icons`);
@@ -118,6 +125,7 @@ function selfTest() {
     put('wiki/install.md', 'Back to [Home](Home).\n');
     put('wiki/images/layouts/l.svg', '<svg/>');
     put('wiki/images/a.svg', '<svg/>');
+    for (const n of REQUIRED_LAYOUTS) { put(`wiki/images/layouts/${n}`, '<svg/>'); put(join(ASSETS, 'layouts', n), '<svg/>'); }
     put(`wiki/images/${LOGO}`, '<svg>logo</svg>');
     put(join(ASSETS, 'layouts', 'l.svg'), '<svg/>');
     put(join(ASSETS, 'icons', LOGO), '<svg>logo</svg>');
@@ -139,6 +147,8 @@ function selfTest() {
       'unlisted screenshot': () => put('wiki/images/screenshots/p/b.png', 'png'),
       'dangling manifest entry': () => rmSync(join(tmp, 'wiki/images/screenshots/p/a.png')),
       'screenshot hash mismatch': () => put('wiki/images/screenshots/p/a.png', 'changed'),
+      'missing centered layout': () => { rmSync(join(tmp, 'wiki/images/layouts/centered.svg')); rmSync(join(tmp, ASSETS, 'layouts/centered.svg')); },
+      'missing adaptive-columns layout': () => { rmSync(join(tmp, 'wiki/images/layouts/adaptive-columns.svg')); rmSync(join(tmp, ASSETS, 'layouts/adaptive-columns.svg')); },
       'diverging layout': () => put('wiki/images/layouts/l.svg', '<svg old/>'),
     };
     for (const [name, apply] of Object.entries(breaks)) {
