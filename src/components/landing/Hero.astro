@@ -3,8 +3,8 @@ import Icon from '../shell/Icon.astro';
 import { PKG_URL } from '../../lib/links';
 import type { Locale } from '../../i18n';
 
-interface Props { locale: Locale; eyebrow: string; title: string; intro: string; primary: string; secondary?: string }
-const { eyebrow, title, intro, primary, secondary } = Astro.props;
+interface Props { locale: Locale; eyebrow: string; title: string; intro: string; primary: string; pro: { href: string; label: string }; secondary?: string }
+const { eyebrow, title, intro, primary, pro, secondary } = Astro.props;
 ---
 <section class="hero shell" aria-labelledby="hero-title">
   <div class="hero-copy">
@@ -13,6 +13,7 @@ const { eyebrow, title, intro, primary, secondary } = Astro.props;
     <p class="lead">{intro}</p>
     <div class="actions">
       <a class="button button-primary" href={PKG_URL}>{primary} <Icon name="arrow" /></a>
+      <a class="button button-quiet" href={pro.href}>{pro.label}</a>
       {secondary && <a class="button button-quiet" href="#demo">{secondary}</a>}
     </div>
   </div>

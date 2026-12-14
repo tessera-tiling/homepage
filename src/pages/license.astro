@@ -5,12 +5,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/shell/Header.astro';
 import Footer from '../components/shell/Footer.astro';
 import { ISSUES_URL } from '../lib/links';
-import { doc, landing, type NavLink } from '../lib/routes';
+import { doc, landing, pro, type NavLink } from '../lib/routes';
 
 // Locale-neutral on purpose: the app's "View license" button opens /license/ with no locale prefix.
 const links: NavLink[] = [
   { href: doc('en', 'Home'), label: 'Documentation' }, { href: doc('en', 'install'), label: 'Installation' },
   { href: doc('en', 'configuration'), label: 'Configuration' }, { href: doc('en', 'layouts'), label: 'Layouts' },
+  { href: pro('en'), label: 'Tessera Pro' },
   { href: ISSUES_URL, label: 'Support', external: true },
 ];
 ---

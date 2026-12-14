@@ -16,7 +16,7 @@ import Header from '../../components/shell/Header.astro';
 import Footer from '../../components/shell/Footer.astro';
 import { locales, t, type Locale, type MessageKey } from '../../i18n';
 import { ISSUES_URL } from '../../lib/links';
-import { landing, type NavLink } from '../../lib/routes';
+import { landing, pro, type NavLink } from '../../lib/routes';
 import { profileShots } from '../../lib/screenshots';
 import { docPath } from '../../lib/wiki-pages';
 
@@ -30,9 +30,9 @@ export function getStaticPaths() {
 const locale = (Astro.params.locale ?? 'en') as Locale;
 const m = (key: MessageKey) => t(locale, key);
 const text = {
-  nav: m('nav.main'), docs: m('nav.docs'), install: m('nav.install'), config: m('nav.config'), layouts: m('nav.layouts'), support: m('nav.support'),
+  nav: m('nav.main'), docs: m('nav.docs'), install: m('nav.install'), config: m('nav.config'), layouts: m('nav.layouts'), support: m('nav.support'), pro: m('nav.pro'),
   language: m('nav.language'), skip: m('landing.skip'), eyebrow: m('landing.eyebrow'), title: m('landing.title'), intro: m('landing.intro'),
-  download: m('landing.download'), demo: m('landing.demo'), demoTitle: m('landing.demoTitle'), captured: m('landing.captured'),
+  download: m('landing.download'), getPro: m('landing.pro'), demo: m('landing.demo'), demoTitle: m('landing.demoTitle'), captured: m('landing.captured'),
   pause: m('landing.pause'), resume: m('landing.resume'),
   footer: m('landing.footer'),
 };
@@ -43,13 +43,14 @@ const docs = Object.fromEntries(await Promise.all(['Home', 'install', 'configura
 const doc = (page: string) => docs[page];
 const navLinks: NavLink[] = [
   { href: doc('Home'), label: text.docs }, { href: doc('install'), label: text.install }, { href: doc('configuration'), label: text.config }, { href: doc('layouts'), label: text.layouts },
+  { href: pro(locale), label: text.pro },
   { href: ISSUES_URL, label: text.support, external: true },
 ];
 ---
 <BaseLayout locale={locale} title={`Tessera — ${text.title.replaceAll('\u2060', '')}`} description={text.intro} skip={text.skip}>
     <Header locale={locale} links={navLinks} nav={text.nav} languageLabel={text.language} hrefFor={landing} />
     <main id="content" tabindex="-1">
-      <Hero locale={locale} eyebrow={text.eyebrow} title={text.title} intro={text.intro} primary={text.download} secondary={hasDemo ? text.demo : undefined}>
+      <Hero locale={locale} eyebrow={text.eyebrow} title={text.title} intro={text.intro} primary={text.download} pro={{ href: pro(locale), label: text.getPro }} secondary={hasDemo ? text.demo : undefined}>
         <LayoutStage locale={locale} pause={text.pause} resume={text.resume} />
       </Hero>
       <HowItWorks locale={locale} />

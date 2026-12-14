@@ -5,7 +5,7 @@ import Header from '../components/shell/Header.astro';
 import Footer from '../components/shell/Footer.astro';
 import { locales, t, type Locale, type MessageKey } from '../i18n';
 import { ISSUES_URL } from '../lib/links';
-import { landing, type NavLink } from '../lib/routes';
+import { landing, pro, type NavLink } from '../lib/routes';
 import { docPath } from '../lib/wiki-pages';
 
 // GitHub Pages serves one 404.html for every path, so the page cannot be built per locale. English is the static
@@ -16,6 +16,7 @@ const shells = await Promise.all(locales.map(async (locale) => {
     { href: await docPath(locale, 'Home'), label: m(locale, 'nav.docs') },
     { href: await docPath(locale, 'install'), label: m(locale, 'nav.install') },
     { href: await docPath(locale, 'configuration'), label: m(locale, 'nav.config') },
+    { href: pro(locale), label: m(locale, 'nav.pro') },
     { href: ISSUES_URL, label: m(locale, 'nav.support'), external: true },
   ];
   return { locale, links, home: links[0].href };

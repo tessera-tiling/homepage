@@ -7,7 +7,7 @@ import Footer from '../components/shell/Footer.astro';
 import Icon from '../components/shell/Icon.astro';
 import { t, type Locale, type MessageKey } from '../i18n';
 import { ISSUES_URL, REPO_URL } from '../lib/links';
-import { doc, type NavLink } from '../lib/routes';
+import { doc, pro, type NavLink } from '../lib/routes';
 import { sidebarGroups, wikiRepoUrl } from '../lib/docs-ui';
 import type { PageInfo } from '../lib/wiki-pages';
 
@@ -56,6 +56,7 @@ const navLinks: NavLink[] = [
     const page = pages.find((item) => item.id === id);
     return page ? [{ href: href(id), label: page.title, current: info.id === id }] : [];
   }),
+  { href: pro(locale), label: m('nav.pro') },
   { href: ISSUES_URL, label: m('docs.supportLabel'), external: true },
 ];
 ---
