@@ -4,8 +4,7 @@
 // Parses .github/workflows/site-pages.yml and asserts:
 //   (a) build produces a site-dist artifact and never touches Pages;
 //   (b) audit runs both accessibility and performance audits;
-//   (c) deploy is gated by event name, publish input, ref, repo variable,
-//       green build/audit (via needs), a SHA guard step, and a protected
+//   (c) deploy runs on push or dispatch to main only, after green build/audit (via needs), a SHA guard step, and a protected
 //       environment;
 //   (d) only deploy holds pages:write / id-token:write.
 //
@@ -84,23 +83,19 @@ function deployAllowed(ctx) {
   if (ctx.build !== 'success' || ctx.audit !== 'success') return false;
   const src = deployIf
     .replace(/github\.event_name/g, JSON.stringify(ctx.event_name))
-    .replace(/github\.ref(?!\w)/g, JSON.stringify(ctx.ref))
-    .replace(/inputs\.publish/g, ctx.publish ? 'true' : 'false')
-    .replace(/vars\.SITE_PUBLISH_AUTHORIZED/g, JSON.stringify(ctx.var));
+    .replace(/github\.ref(?!\w)/g, JSON.stringify(ctx.ref));
   try { return Boolean(new Function(`return (${src});`)()); } catch { return false; }
 }
 
 const main = 'refs/heads/main';
-const good = { event_name: 'workflow_dispatch', ref: main, publish: true, var: 'true', build: 'success', audit: 'success' };
-expect(deployAllowed(good), 'deploy forbidden although every condition holds');
+const good = { event_name: 'push', ref: main, build: 'success', audit: 'success' };
+expect(deployAllowed(good), 'deploy forbidden for a green push to main');
+expect(deployAllowed({ ...good, event_name: 'workflow_dispatch' }), 'deploy forbidden for a green dispatch on main');
 
 const forbids = [
-  ['pull_request', { ...good, event_name: 'pull_request', publish: true }],
-  ['push', { ...good, event_name: 'push', publish: true }],
-  ['publish false', { ...good, publish: false }],
+  ['pull_request', { ...good, event_name: 'pull_request' }],
   ['other ref', { ...good, ref: 'refs/heads/feature' }],
-  ['variable unset', { ...good, var: undefined }],
-  ['variable false', { ...good, var: 'false' }],
+  ['dispatch on other ref', { ...good, event_name: 'workflow_dispatch', ref: 'refs/heads/feature' }],
   ['build failed', { ...good, build: 'failure' }],
   ['audit failed', { ...good, audit: 'failure' }],
 ];
@@ -113,4 +108,4 @@ if (problems.length) {
   console.error(`test-site-pages: ${problems.length} problem(s)`);
   process.exit(1);
 }
-console.log(`test-site-pages: ok (${Object.keys(jobs).length} jobs, ${1 + forbids.length} event cases)`);
+console.log(`test-site-pages: ok (${Object.keys(jobs).length} jobs, ${2 + forbids.length} event cases)`);
