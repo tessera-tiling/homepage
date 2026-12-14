@@ -269,7 +269,7 @@
   "pro.mcp": "AI アシスタント向け MCP サーバー",
   "pro.presets": "プリセット",
   "pro.free": "基本のタイリングはすべてのプラットフォームで無料のままです。",
-  "pro.platforms": "Pro は Linux と macOS でのみ利用できます。",
+  "pro.platforms": "Pro は Linux、macOS、Windows で利用できます。",
   "pro.price": "{price} 米ドル、一度の支払い。",
   "pro.buy": "Pro を購入",
   "pro.keyTitle": "あなたのキー",
