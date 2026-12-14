@@ -269,7 +269,7 @@
   "pro.mcp": "AI 도우미용 MCP 서버",
   "pro.presets": "프리셋",
   "pro.free": "기본 타일링은 모든 플랫폼에서 계속 무료입니다.",
-  "pro.platforms": "Pro는 Linux와 macOS에서만 사용할 수 있습니다.",
+  "pro.platforms": "Pro는 Linux, macOS, Windows에서 사용할 수 있습니다.",
   "pro.price": "{price} 미국 달러, 한 번 결제.",
   "pro.buy": "Pro 구매",
   "pro.keyTitle": "내 키",
