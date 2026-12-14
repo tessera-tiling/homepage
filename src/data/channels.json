@@ -9,7 +9,7 @@
     "command": "sudo apt install ./tessera_{version}-1_amd64.deb ./tessera-ui-gtk_{version}-1_amd64.deb",
     "claim": "Debian and Ubuntu package",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "deb-arm64",
@@ -21,7 +21,7 @@
     "command": "sudo apt install ./tessera_{version}-1_arm64.deb ./tessera-ui-gtk_{version}-1_arm64.deb",
     "claim": "Debian and Ubuntu package",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "rpm-x86_64",
@@ -33,7 +33,7 @@
     "command": "sudo dnf install ./tessera-{version}-1.fc43.x86_64.rpm ./tessera-ui-gtk-{version}-1.fc43.x86_64.rpm",
     "claim": "Fedora package",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "rpm-aarch64",
@@ -45,7 +45,7 @@
     "command": "sudo dnf install ./tessera-{version}-1.fc43.aarch64.rpm ./tessera-ui-gtk-{version}-1.fc43.aarch64.rpm",
     "claim": "Fedora package",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "pkgbuild",
@@ -69,7 +69,7 @@
     "command": "flatpak install --user ./tessera-{version}-linux-x86_64.flatpak",
     "claim": "Flatpak bundle",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "flatpak-aarch64",
@@ -81,7 +81,7 @@
     "command": "flatpak install --user ./tessera-{version}-linux-aarch64.flatpak",
     "claim": "Flatpak bundle",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "appimage-x86_64",
@@ -93,7 +93,7 @@
     "command": "chmod +x tessera-{version}-linux-x86_64.AppImage && ./tessera-{version}-linux-x86_64.AppImage",
     "claim": "AppImage",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "appimage-aarch64",
@@ -105,7 +105,7 @@
     "command": "chmod +x tessera-{version}-linux-aarch64.AppImage && ./tessera-{version}-linux-aarch64.AppImage",
     "claim": "AppImage",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "tarball-x86_64",
@@ -117,7 +117,7 @@
     "command": "tar xzf tessera-{version}-linux-x86_64.tar.gz",
     "claim": "Portable tarball",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "tarball-aarch64",
@@ -129,7 +129,7 @@
     "command": "tar xzf tessera-{version}-linux-aarch64.tar.gz",
     "claim": "Portable tarball",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1"
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1"
   },
   {
     "id": "dmg",
@@ -141,7 +141,7 @@
     "command": "",
     "claim": "macOS disk image, universal",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1",
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1",
     "warning": "macos-gatekeeper"
   },
   {
@@ -154,7 +154,7 @@
     "command": "",
     "claim": "Windows installer",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1",
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1",
     "warning": "windows-smartscreen"
   },
   {
@@ -167,7 +167,7 @@
     "command": "",
     "claim": "Windows installer",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1",
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1",
     "warning": "windows-smartscreen"
   },
   {
@@ -180,7 +180,7 @@
     "command": "",
     "claim": "Windows portable archive",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1",
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1",
     "warning": "windows-smartscreen"
   },
   {
@@ -193,7 +193,7 @@
     "command": "",
     "claim": "Windows portable archive",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1",
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/1.0.0-alpha.1",
     "warning": "windows-smartscreen"
   },
   {
