@@ -152,7 +152,7 @@
       "label": "landing.compare.row.license",
       "cells": {
         "tessera": {
-          "value": "MIT",
+          "value": "landing.compare.license.tessera",
           "claim": "A-32"
         },
         "amethyst": {
