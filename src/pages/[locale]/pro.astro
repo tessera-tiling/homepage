@@ -5,7 +5,7 @@ import Header from '../../components/shell/Header.astro';
 import Footer from '../../components/shell/Footer.astro';
 import product from '../../data/product.json';
 import { locales, t, type Locale, type MessageKey } from '../../i18n';
-import { COFFEE_URL, ISSUES_URL, RECOVER_URL, SPONSORS_URL } from '../../lib/links';
+import { COFFEE_URL, ISSUES_URL, SPONSORS_URL } from '../../lib/links';
 import { type NavLink } from '../../lib/routes';
 import { docPath } from '../../lib/wiki-pages';
 
@@ -40,8 +40,12 @@ const links: NavLink[] = [
     <h2>{m('pro.keyTitle')}</h2>
     <p>{m('pro.perpetual')}</p>
     <p>{m('pro.refund')}</p>
-    <h2>{m('pro.lostTitle')}</h2>
-    <p>{m('pro.lost')} <a href={RECOVER_URL}>{m('pro.recover')}</a></p>
+    {product.recover_url && (
+      <>
+        <h2>{m('pro.lostTitle')}</h2>
+        <p>{m('pro.lost')} <a href={product.recover_url}>{m('pro.recover')}</a></p>
+      </>
+    )}
     <h2>{m('pro.donateTitle')}</h2>
     <p>{m('pro.donate')}</p>
     <ul>
