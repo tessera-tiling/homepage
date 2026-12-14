@@ -52,6 +52,21 @@ jobs:
             echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           fi
 
+      # The release carries the JSON schema of tessera.yml; the site serves it at the stable
+      # URL the schema's $id names (/schema/latest/config.json) and at /schema/<version>/.
+      - name: Publish the config schema
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.diff.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p "public/schema/${VERSION}" public/schema/latest
+          gh release download "v${VERSION}" -R tessera-tiling/tessera-tiling \
+            --pattern "tessera-${VERSION}-config.schema.json" -O "public/schema/${VERSION}/config.json"
+          cp "public/schema/${VERSION}/config.json" public/schema/latest/config.json
+          jq -e '."$id" == "https://tesseratiling.app/schema/latest/config.json"' public/schema/latest/config.json
+
       - name: Verify site build and checks
         if: steps.diff.outputs.changed == 'true'
         run: npm run check
@@ -66,7 +81,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add src/data/release.json src/data/channels.json
+          git add src/data/release.json src/data/channels.json public/schema
           git commit -m "chore(release): sync Tessera v${VERSION}"
           git push --force-with-lease origin "$BRANCH"
 
