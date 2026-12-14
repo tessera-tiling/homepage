@@ -37,7 +37,7 @@ const links: NavLink[] = [
     <p>{m('pro.free')}</p>
     <p><strong>{m('pro.platforms')}</strong></p>
     <p>{m('pro.price', { price: product.price_usd })}</p>
-    <p><a class="buy" href="/buy/">{m('pro.buy')}</a></p>
+    <p><a class="buy" href={product.payment_link ?? '/buy/'}>{m('pro.buy')}</a></p>
     <h2>{m('pro.keyTitle')}</h2>
     <p>{m('pro.perpetual')}</p>
     <p>{m('pro.refund')}</p>

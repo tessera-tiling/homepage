@@ -1,5 +1,17 @@
 ---
 import product from '../data/product.json';
 
-return Astro.redirect(product.payment_link ?? '/en/pro/');
+// Astro.redirect builds a page that waits 2 s before leaving; this one leaves at once. Kept for shared /buy/ links.
+const to = product.payment_link ?? '/en/pro/';
 ---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tessera Pro</title>
+<meta http-equiv="refresh" content={`0;url=${to}`}>
+<meta name="robots" content="noindex">
+<link rel="canonical" href={to}>
+</head>
+<body><a href={to}>Continue to the Tessera Pro checkout</a></body>
+</html>
