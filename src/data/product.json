@@ -1,5 +1,5 @@
 {
   "price_usd": "19.99",
   "payment_link": "https://buy.stripe.com/cNi00i1zZdjv2LI7pb6g801",
-  "recover_url": null
+  "recover_url": "https://keys.tesseratiling.app/recover"
 }
