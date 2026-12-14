@@ -52,6 +52,14 @@ export function matchesChannelArtifact(channel, version, assetNames) {
 
 /** Compute updated release.json and channels.json payloads from a GitHub release object. */
 export function computeReleaseSync(release, currentRelease, currentChannels, repo = DEFAULT_REPO) {
+  // The repository exists but publishes no release (all deleted): clear the data so no link points at a gone asset.
+  if (release?.none) {
+    const empty = { version: '', date: '', url: '', notes_url: '' };
+    const channels = currentChannels.map((c) => (c.kind === 'artifact' ? { ...c, released: false, evidence: '' } : c));
+    const changed =
+      JSON.stringify(empty) !== JSON.stringify(currentRelease) || JSON.stringify(channels) !== JSON.stringify(currentChannels);
+    return { changed, release: empty, channels };
+  }
   if (!release || release.draft || !release.tag_name) {
     return { changed: false, release: currentRelease, channels: currentChannels };
   }
@@ -94,7 +102,7 @@ async function fetchLatestRelease(repo) {
   }
   // /releases/latest skips pre-releases, and every release is one while the project is in alpha.
   const releases = await res.json();
-  return releases.find((r) => !r.draft) ?? null;
+  return releases.find((r) => !r.draft) ?? { none: true };
 }
 
 function runSelftest() {
@@ -107,6 +115,18 @@ function runSelftest() {
     computeReleaseSync({ tag_name: 'v0.1.0', draft: true, assets: [] }, baseRelease, baseChannels).changed,
     false,
   );
+
+  // 1b. A repository with no published release clears release.json and every artifact channel
+  const stale = computeReleaseSync(
+    { tag_name: '0.1.0-alpha.1', draft: false, assets: [{ name: 'tessera-0.1.0-alpha.1-macos-universal.dmg' }] },
+    baseRelease,
+    baseChannels,
+  );
+  const cleared = computeReleaseSync({ none: true }, stale.release, stale.channels);
+  assert.equal(cleared.changed, true);
+  assert.deepEqual(cleared.release, baseRelease);
+  assert.ok(cleared.channels.every((c) => c.kind !== 'artifact' || (!c.released && c.evidence === '')));
+  assert.equal(computeReleaseSync({ none: true }, cleared.release, cleared.channels).changed, false);
 
   // 2. Partial release marks only matching artifact channels as released (including Fedora distro bumps)
   const sampleRelease = {
@@ -215,7 +235,7 @@ async function main() {
 
   writeFileSync(RELEASE_PATH, `${JSON.stringify(result.release, null, 2)}\n`);
   writeFileSync(CHANNELS_PATH, `${JSON.stringify(result.channels, null, 2)}\n`);
-  console.log(`sync-release: updated to v${result.release.version} (${result.release.date})`);
+  console.log(result.release.version ? `sync-release: updated to v${result.release.version} (${result.release.date})` : 'sync-release: no published release; release data cleared');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
