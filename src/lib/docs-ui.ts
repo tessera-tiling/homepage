@@ -10,7 +10,7 @@ export const sidebarGroups: { key: SidebarGroup; pages: string[] }[] = [
   { key: 'start', pages: ['Home', 'install', 'user-guide'] },
   {
     key: 'use',
-    pages: ['preferences', 'layouts', 'rules', 'shortcuts', 'tray-and-hud', 'custom-layouts', 'ai-agents', 'start-at-login'],
+    pages: ['preferences', 'layouts', 'layout-suggestions', 'rules', 'shortcuts', 'tray-and-hud', 'custom-layouts', 'ai-agents', 'start-at-login', 'sync', 'window-sessions', 'context-profiles', 'tessera-pro'],
   },
   {
     key: 'platforms',
