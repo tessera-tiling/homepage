@@ -1,0 +1,6 @@
+---
+import product from '../data/product.json';
+
+// shortcut: until the owner sets payment_link (the Stripe Payment Link), /buy/ goes back to the Pro page.
+return Astro.redirect(product.payment_link ?? '/en/pro/');
+---
