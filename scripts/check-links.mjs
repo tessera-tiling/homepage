@@ -66,14 +66,17 @@ export function check(dist) {
   return { errors: kept, external, count: files.length, pendingDocs };
 }
 
-async function head(url) {
+export async function head(url, get = fetch) {
   try {
-    const r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000) });
+    const opts = (method) => ({ method, redirect: 'follow', signal: AbortSignal.timeout(15000) });
+    let r = await get(url, opts('HEAD'));
+    // Many servers mishandle HEAD (404/405 while GET works): judge by GET then.
+    if (r.status === 404 || r.status === 405) r = await get(url, opts('GET'));
     return r.ok ? null : `HTTP ${r.status}`;
   } catch (e) { return String(e.cause?.code ?? e.message); }
 }
 
-function selfTest() {
+async function selfTest() {
   const tmp = mkdtempSync(join(tmpdir(), 'check-links-'));
   const put = (name, body) => { mkdirSync(dirname(join(tmp, name)), { recursive: true }); writeFileSync(join(tmp, name), body); };
   try {
@@ -85,14 +88,17 @@ function selfTest() {
     put('en/index.html', '<a href="/en/a/#nope">a</a><a href="/en/missing/">b</a><img srcset="/gone.png 1x">');
     const bad = check(tmp);
     if (bad.errors.length !== 3) { console.error('self-test FAILED: bad case gave', bad.errors); return 1; }
-    console.log('self-test ok: good case passes, 3 broken links rejected');
+    const fake = (codes) => async (_u, o) => ({ status: codes[o.method], ok: codes[o.method] < 400 });
+    if (await head('x', fake({ HEAD: 404, GET: 200 })) !== null) { console.error('self-test FAILED: HEAD 404 + GET 200 rejected'); return 1; }
+    if (await head('x', fake({ HEAD: 405, GET: 404 })) !== 'HTTP 404') { console.error('self-test FAILED: HEAD 405 + GET 404 accepted'); return 1; }
+    console.log('self-test ok: good case passes, 3 broken links rejected, HEAD 404/405 falls back to GET');
     return 0;
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
   const argv = process.argv.slice(2);
-  if (argv.includes('--self-test')) process.exit(selfTest());
+  if (argv.includes('--self-test')) process.exit(await selfTest());
   const dist = resolve(argv.find((a) => !a.startsWith('--')) ?? 'dist');
   let statOk = false;
   try { statOk = statSync(dist).isDirectory(); } catch {}
