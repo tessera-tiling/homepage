@@ -12,6 +12,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { packageVersion } from './sync-release.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = resolve(here, '..');
@@ -86,7 +87,8 @@ export async function checkOnline(root) {
       problems.push(`channels ${c.id}: released but release.url/version empty`);
       continue;
     }
-    const artifact = c.artifact.replaceAll('{version}', release.version);
+    const version = /\.(deb|rpm)$/.test(c.artifact) ? packageVersion(release.version) : release.version;
+    const artifact = c.artifact.replaceAll('{version}', version);
     const url = `${release.url.replace(/\/$/, '')}/${artifact}`;
     try {
       const r = await fetch(url, { method: 'HEAD', redirect: 'follow' });
