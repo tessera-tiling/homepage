@@ -3,7 +3,7 @@ import { REPO_URL } from './links';
 // One search-index row: [pageId, pageTitle, heading, anchor, text, lang], built by search.json.ts.
 export type SearchRow = [string, string, string, string, string, string];
 
-export type SidebarGroup = 'start' | 'use' | 'platforms' | 'reference';
+export type SidebarGroup = 'start' | 'use' | 'platforms' | 'reference' | 'contribute';
 
 // Sidebar order is also the previous/next order. Unknown pages land in Use.
 export const sidebarGroups: { key: SidebarGroup; pages: string[] }[] = [
@@ -17,6 +17,7 @@ export const sidebarGroups: { key: SidebarGroup; pages: string[] }[] = [
     pages: ['profile-xfce-x11', 'profile-gnome-wayland', 'profile-kde-plasma-wayland', 'profile-macos', 'profile-windows', 'Support'],
   },
   { key: 'reference', pages: ['configuration', 'cli-and-diagnostics', 'upgrading', 'troubleshooting-xfce', 'faq', 'comparison'] },
+  { key: 'contribute', pages: ['architecture', 'ui-architecture', 'development', 'adding-a-backend'] },
 ];
 
 export const wikiRepoUrl = `${REPO_URL}/wiki`;
