@@ -217,7 +217,7 @@
     "system": "linux",
     "arch": "any",
     "artifact": "",
-    "command": "yay -S tessera-tiling",
+    "command": "yay -S tessera-tiling-bin",
     "claim": "Arch User Repository",
     "released": false,
     "evidence": "",

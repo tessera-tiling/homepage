@@ -5,7 +5,8 @@
 //  - comparison.researched is at most 90 days old;
 //  - authored text (landing.compare.* in every locale) carries no value-judgment word.
 //    Verbatim `quote` fields are upstream text and are exempt.
-//  --online: each released artifact URL (release.url + artifact) must answer 200.
+//  --online: each released channel must carry evidence, and each released artifact URL
+//    (release.url + artifact) and package page (package_url) must answer 200.
 //  --self-test: fixtures must pass and each seeded defect must fail.
 // Exit: 0 ok, 1 failure.
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -77,27 +78,45 @@ export function check(root, now = Date.now()) {
   return problems;
 }
 
-// --online: every released artifact must be reachable. Needs release.url and release.version.
-export async function checkOnline(root) {
+// --online: every released channel must carry evidence, and both its package page
+// (package_url) and its release asset (release.url + artifact) must be reachable.
+// Needs release.url and release.version. fetchFn is injectable so the self-test can
+// drive reachability without a network.
+export function onlineUrls(c, release) {
+  const urls = [];
+  if (c.package_url) urls.push(c.package_url);
+  if (release.url && release.version && c.artifact) {
+    const version = /\.(deb|rpm)$/.test(c.artifact) ? packageVersion(release.version) : release.version;
+    const artifact = c.artifact.replaceAll('{version}', version);
+    urls.push(`${release.url.replace(/\/$/, '')}/${artifact}`);
+  }
+  return urls;
+}
+
+export async function onlineProblems(channels, release, fetchFn = globalThis.fetch) {
   const problems = [];
-  const release = readJson(join(root, 'src', 'data', 'release.json'));
-  const channels = readJson(join(root, 'src', 'data', 'channels.json'));
   for (const c of channels.filter((ch) => ch.released === true)) {
+    if (!c.evidence) problems.push(`channels ${c.id}: released without evidence`);
     if (!release.url || !release.version) {
       problems.push(`channels ${c.id}: released but release.url/version empty`);
       continue;
     }
-    const version = /\.(deb|rpm)$/.test(c.artifact) ? packageVersion(release.version) : release.version;
-    const artifact = c.artifact.replaceAll('{version}', version);
-    const url = `${release.url.replace(/\/$/, '')}/${artifact}`;
-    try {
-      const r = await fetch(url, { method: 'HEAD', redirect: 'follow' });
-      if (r.status !== 200) problems.push(`channels ${c.id}: ${url} answered ${r.status}`);
-    } catch (e) {
-      problems.push(`channels ${c.id}: ${url} unreachable (${e.message})`);
+    for (const url of onlineUrls(c, release)) {
+      try {
+        const r = await fetchFn(url, { method: 'HEAD', redirect: 'follow' });
+        if (r.status !== 200) problems.push(`channels ${c.id}: ${url} answered ${r.status}`);
+      } catch (e) {
+        problems.push(`channels ${c.id}: ${url} unreachable (${e.message})`);
+      }
     }
   }
   return problems;
+}
+
+export async function checkOnline(root) {
+  const release = readJson(join(root, 'src', 'data', 'release.json'));
+  const channels = readJson(join(root, 'src', 'data', 'channels.json'));
+  return onlineProblems(channels, release);
 }
 
 function write(root, rel, body) {
@@ -113,7 +132,7 @@ function fixture(root, { channels, cmp, en }) {
   write(root, 'src/i18n/de.json', { 'landing.compare.x': 'neutral text' });
 }
 
-function selfTest() {
+async function selfTest() {
   const now = Date.parse('2026-12-06T00:00:00Z');
   const good = {
     channels: [{ id: 'deb', artifact: 'a.deb', evidence: 'run/1', released: true }, { id: 'rpm', artifact: '', evidence: '', released: false }],
@@ -153,7 +172,44 @@ function selfTest() {
       fixture(d, data);
       if (check(d, now).length === 0) return fail(`seeded defect accepted: ${name}`, []);
     }
-    console.log(`self-test ok: valid fixture passes, ${Object.keys(defects).length} seeded defects rejected`);
+
+    // --online logic driven by a stub fetch, so reachability is tested without a network.
+    const release = { version: '1.2.3', url: 'https://example.org/r' };
+    const stubFetch = (reachable) => async (url) => {
+      if (!reachable.has(url)) throw new Error('ENOTFOUND');
+      return { status: 200 };
+    };
+    const reachable = new Set([
+      'https://example.org/deb', 'https://example.org/rpm',
+      'https://example.org/r/a-1.2.3.deb', 'https://example.org/r/a-1.2.3.rpm', 'https://example.org/r/a.deb',
+    ]);
+    const onlineGood = [
+      { id: 'deb', artifact: 'a-{version}.deb', evidence: 'run/1', package_url: 'https://example.org/deb', released: true },
+      { id: 'rpm', artifact: 'a-{version}.rpm', evidence: 'run/2', package_url: 'https://example.org/rpm', released: true },
+      { id: 'dev', artifact: '', evidence: '', released: false },
+    ];
+    const onlineDefects = {
+      'online released without evidence': { channels: [{ id: 'deb', artifact: 'a.deb', evidence: '', released: true }], release },
+      'unreachable package_url': { channels: [{ id: 'deb', artifact: 'a.deb', evidence: 'run/1', package_url: 'https://gone.example.org/p', released: true }], release },
+      'unreachable release asset': { channels: [{ id: 'deb', artifact: 'missing-{version}.deb', evidence: 'run/1', released: true }], release },
+      'online released but release empty': { channels: [{ id: 'deb', artifact: 'a.deb', evidence: 'run/1', released: true }], release: { version: '', url: '' } },
+    };
+    const goodOnline = await onlineProblems(onlineGood, release, stubFetch(reachable));
+    if (goodOnline.length) return fail('valid online fixture rejected', goodOnline);
+    for (const [name, d] of Object.entries(onlineDefects)) {
+      const probs = await onlineProblems(d.channels, d.release, stubFetch(reachable));
+      if (probs.length === 0) return fail(`seeded online defect accepted: ${name}`, []);
+    }
+    const pre = { version: '1.0.0-alpha.1', url: 'https://example.org/r' };
+    const debUrl = onlineUrls({ artifact: 'tessera_{version}-1_amd64.deb' }, pre);
+    const dmgUrl = onlineUrls({ artifact: 'tessera-{version}-macos-universal.dmg' }, pre);
+    if (debUrl[0] !== 'https://example.org/r/tessera_1.0.0.alpha.1-1_amd64.deb') {
+      return fail('deb pre-release asset kept a hyphen', debUrl);
+    }
+    if (dmgUrl[0] !== 'https://example.org/r/tessera-1.0.0-alpha.1-macos-universal.dmg') {
+      return fail('non-package pre-release asset was rewritten', dmgUrl);
+    }
+    console.log(`self-test ok: valid fixture passes, ${Object.keys(defects).length} seeded defects + ${Object.keys(onlineDefects).length} online defects rejected`);
     return 0;
   } finally {
     console.error = silent;
