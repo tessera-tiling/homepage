@@ -216,12 +216,12 @@
     "kind": "thirdparty",
     "system": "linux",
     "arch": "any",
-    "artifact": "",
+    "artifact": "tessera-{version}-linux-x86_64.tar.gz",
     "command": "yay -S tessera-tiling-bin",
     "claim": "Arch User Repository",
-    "released": false,
-    "evidence": "",
-    "package_url": ""
+    "released": true,
+    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1",
+    "package_url": "https://aur.archlinux.org/packages/tessera-tiling-bin"
   },
   {
     "id": "flathub",
