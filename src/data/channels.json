@@ -243,7 +243,7 @@
     "system": "windows",
     "arch": "any",
     "artifact": "",
-    "command": "winget install --id fabioluciano.Tessera",
+    "command": "winget install --id TesseraTiling.Tessera",
     "claim": "Windows Package Manager",
     "released": false,
     "evidence": "",
