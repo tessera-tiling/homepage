@@ -17,7 +17,7 @@ export const BASELINE = {
   'index.html': 22614,
   'en/index.html': 22700,
   'pt-BR/index.html': 23185,
-  'license/index.html': 6700,
+  'license/index.html': 7601, // Approved activation and privacy terms.
   'en/docs/user-guide/index.html': 11889,
   'pt-BR/docs/user-guide/index.html': 12095,
 };
