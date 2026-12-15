@@ -266,7 +266,7 @@
   "docs.loading": "Wird geladen…",
   "docs.searchError": "Die Suche ist derzeit nicht verfügbar.",
   "docs.resultsCount": "{n} Ergebnisse",
-  "pro.description": "Tessera Pro: eine Zahlung, ein unbefristeter Schlüssel, offline geprüft.",
+  "pro.description": "Tessera Pro: eine Zahlung, ein Schlüssel ohne Ablaufdatum, bis zu drei Geräte.",
   "pro.intro": "Das grundlegende Tiling bleibt kostenlos. Pro ergänzt die folgenden Extras gegen eine einmalige Zahlung.",
   "pro.includesTitle": "Was Pro enthält",
   "pro.layouts": "Eigene Layouts",
@@ -277,13 +277,13 @@
   "pro.price": "{price} US$, eine einmalige Zahlung.",
   "pro.buy": "Pro kaufen",
   "pro.keyTitle": "Ihr Schlüssel",
-  "pro.perpetual": "Der Schlüssel ist unbefristet: Er läuft nicht ab, und die App prüft ihn offline. Er wird an die E-Mail-Adresse gesendet, die Sie beim Bezahlen angeben.",
-  "pro.refund": "Innerhalb von 14 Tagen nach dem Kauf können Sie eine Erstattung verlangen. Ein erstatteter Schlüssel funktioniert offline weiter, aber die Lizenz endet.",
+  "pro.perpetual": "Der Schlüssel läuft nicht ab. Er wird an die E-Mail-Adresse gesendet, die Sie beim Bezahlen angeben. Aktivieren Sie ihn online auf bis zu drei Geräten gleichzeitig. Die App erneuert jede Aktivierung alle 7 Tage und hält Pro bis zu 30 Tage offline aktiv. Sie können ein Gerät in der App deaktivieren.",
+  "pro.refund": "Innerhalb von 14 Tagen nach dem Kauf können Sie eine Erstattung verlangen. Nach einer Erstattung endet die Lizenz und die App erneuert sie nicht mehr, sodass Pro innerhalb von 30 Tagen endet.",
   "pro.lostTitle": "Schlüssel verloren?",
-  "pro.lost": "Fordern Sie einen Wiederherstellungslink an. Er geht an die E-Mail-Adresse des Kaufs und funktioniert einmal.",
+  "pro.lost": "Fordern Sie einen Wiederherstellungslink an. Er geht an die E-Mail-Adresse des Kaufs, funktioniert einmal und kann auch alle Ihre Geräte deaktivieren.",
   "pro.recover": "Schlüssel wiederherstellen",
   "pro.donateTitle": "Spenden",
   "pro.donate": "Lieber geben, ohne zu kaufen? Diese einfachen Links schalten nichts frei.",
   "pro.privacyTitle": "Datenschutz",
-  "pro.privacy": "Die App sendet keine Telemetrie. Der Schlüssel wird offline geprüft und enthält Ihren Namen und das Ausstellungsdatum. Die Zahlung erfolgt auf der Seite von Stripe. E-Mails laufen über Cloudflare und Resend. Ihr Name und Ihre E-Mail-Adresse werden für die Wiederherstellung verschlüsselt gespeichert und auf Anfrage gelöscht; danach ist keine Wiederherstellung mehr möglich."
+  "pro.privacy": "Die App sendet keine Telemetrie. Zum Aktivieren und Erneuern sendet sie dem Lizenzdienst Ihren Schlüssel, eine zufällige Installations-ID und deren Erneuerungsdaten, nie einen Hardware-Fingerabdruck oder die App-Version. Der Dienst sieht auch Ihre IP-Adresse; sie wird nur als Hash und höchstens 3 Tage gespeichert. Die Zahlung erfolgt auf der Seite von Stripe. E-Mails laufen über Cloudflare und Resend. Ihr Name und Ihre E-Mail-Adresse werden für die Wiederherstellung verschlüsselt gespeichert und auf Anfrage gelöscht; danach ist keine Wiederherstellung mehr möglich."
 }

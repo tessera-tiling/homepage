@@ -266,7 +266,7 @@
   "docs.loading": "Chargement…",
   "docs.searchError": "La recherche est indisponible pour le moment.",
   "docs.resultsCount": "{n} résultats",
-  "pro.description": "Tessera Pro : un paiement, une clé perpétuelle, vérifiée hors ligne.",
+  "pro.description": "Tessera Pro : un paiement, une clé qui n'expire pas, jusqu'à trois appareils.",
   "pro.intro": "Le tiling de base reste gratuit. Pro ajoute les extras ci-dessous pour un paiement unique.",
   "pro.includesTitle": "Ce que Pro comprend",
   "pro.layouts": "Dispositions personnalisées",
@@ -277,13 +277,13 @@
   "pro.price": "{price} US$, un paiement unique.",
   "pro.buy": "Acheter Pro",
   "pro.keyTitle": "Votre clé",
-  "pro.perpetual": "La clé est perpétuelle : elle n'expire pas et l'application la vérifie hors ligne. Elle est envoyée à l'adresse e-mail donnée lors du paiement.",
-  "pro.refund": "Vous pouvez demander un remboursement dans les 14 jours suivant l'achat. Une clé remboursée continue de fonctionner hors ligne, mais la licence prend fin.",
+  "pro.perpetual": "La clé n'expire pas. Elle est envoyée à l'adresse e-mail donnée lors du paiement. Activez-la en ligne sur trois appareils au maximum en même temps. L'application renouvelle chaque activation tous les 7 jours et garde Pro actif hors ligne jusqu'à 30 jours. Vous pouvez désactiver un appareil dans l'application.",
+  "pro.refund": "Vous pouvez demander un remboursement dans les 14 jours suivant l'achat. Après un remboursement, la licence prend fin et l'application cesse de la renouveler : Pro s'arrête dans les 30 jours.",
   "pro.lostTitle": "Clé perdue ?",
-  "pro.lost": "Demandez un lien de récupération. Il est envoyé à l'adresse e-mail de l'achat et ne fonctionne qu'une fois.",
+  "pro.lost": "Demandez un lien de récupération. Il est envoyé à l'adresse e-mail de l'achat, ne fonctionne qu'une fois et permet aussi de désactiver tous vos appareils.",
   "pro.recover": "Récupérer une clé",
   "pro.donateTitle": "Dons",
   "pro.donate": "Vous préférez donner sans acheter ? Ces liens simples ne débloquent rien.",
   "pro.privacyTitle": "Confidentialité",
-  "pro.privacy": "L'application n'envoie aucune télémétrie. La clé est vérifiée hors ligne et contient votre nom et la date d'émission. Le paiement se fait sur la page de Stripe. Les e-mails passent par Cloudflare et Resend. Votre nom et votre adresse e-mail sont conservés chiffrés pour la récupération de la clé et supprimés sur demande ; ensuite, la récupération n'est plus possible."
+  "pro.privacy": "L'application n'envoie aucune télémétrie. Pour activer et renouveler, elle envoie au service de licences votre clé, un identifiant d'installation aléatoire et ses identifiants de renouvellement, jamais une empreinte matérielle ni la version de l'application. Le service voit aussi votre adresse IP, conservée seulement sous forme hachée pendant 3 jours au plus. Le paiement se fait sur la page de Stripe. Les e-mails passent par Cloudflare et Resend. Votre nom et votre adresse e-mail sont conservés chiffrés pour la récupération de la clé et supprimés sur demande ; ensuite, la récupération n'est plus possible."
 }

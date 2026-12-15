@@ -266,7 +266,7 @@
   "docs.loading": "Loading…",
   "docs.searchError": "Search is unavailable right now.",
   "docs.resultsCount": "{n} results",
-  "pro.description": "Tessera Pro: one payment, a perpetual key, checked offline.",
+  "pro.description": "Tessera Pro: one payment, a key that never expires, up to three devices.",
   "pro.intro": "Core tiling stays free. Pro adds the extras below for a single payment.",
   "pro.includesTitle": "What Pro includes",
   "pro.layouts": "Custom layouts",
@@ -277,13 +277,13 @@
   "pro.price": "US$ {price}, one payment.",
   "pro.buy": "Buy Pro",
   "pro.keyTitle": "Your key",
-  "pro.perpetual": "The key is perpetual: it does not expire and the app checks it offline. It is sent to the e-mail address you give at checkout.",
-  "pro.refund": "You can ask for a refund within 14 days of purchase. A refunded key keeps working offline, but the licence ends.",
+  "pro.perpetual": "The key does not expire. It is sent to the e-mail address you give at checkout. Activate it online on up to three devices at a time. The app renews each activation every 7 days and keeps Pro working offline for up to 30 days. You can deactivate a device in the app.",
+  "pro.refund": "You can ask for a refund within 14 days of purchase. After a refund the licence ends and the app stops renewing it, so Pro stops within 30 days.",
   "pro.lostTitle": "Lost your key?",
-  "pro.lost": "Ask for a recovery link. It is sent to the e-mail address of the purchase and works once.",
+  "pro.lost": "Ask for a recovery link. It is sent to the e-mail address of the purchase, works once and can also deactivate all your devices.",
   "pro.recover": "Recover a key",
   "pro.donateTitle": "Donations",
   "pro.donate": "Prefer to give without buying? These plain links unlock nothing.",
   "pro.privacyTitle": "Privacy",
-  "pro.privacy": "The app sends no telemetry. The key is checked offline and contains your name and the issue date. Payment happens on Stripe's page. Mail passes through Cloudflare and Resend. Your name and e-mail address are kept encrypted for key recovery and deleted on request; after that, recovery stops."
+  "pro.privacy": "The app sends no telemetry. To activate and renew, it sends the licence service your key, a random installation id and its renewal credentials, never a hardware fingerprint or the app version. The service also sees your IP address, kept only as a hash for up to 3 days. Payment happens on Stripe's page. Mail passes through Cloudflare and Resend. Your name and e-mail address are kept encrypted for key recovery and deleted on request; after that, recovery stops."
 }
