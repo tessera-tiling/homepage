@@ -1,6 +1,7 @@
 ---
-// sm (24) uses the whole-pixel window drawing; md (32) and lg (132) use the application icon.
+// sm (24) uses the whole-pixel window drawing; md (32) the application icon; lg (132) its animated form.
 import app from '../../assets/app/icons/app.tesseratiling.Tessera.svg?url';
+import animated from '../../assets/app/icons/tessera-animated.svg?url';
 import small from '../../assets/app/icons/tessera-window.svg?url';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 
 const { size = 'md', wordmark = true, class: className } = Astro.props;
 const px = { sm: 24, md: 32, lg: 132 }[size];
-const src = size === 'sm' ? small : app;
+const src = { sm: small, md: app, lg: animated }[size];
 ---
 {/* The icon is decorative beside the name; alone it carries the name. */}
 <img class={className} src={src} alt={wordmark ? '' : 'Tessera'} width={px} height={px} />
