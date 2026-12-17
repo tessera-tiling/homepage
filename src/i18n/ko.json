@@ -131,7 +131,7 @@
   "install.title": "설치",
   "install.available": "지금 사용 가능: {channels}.",
   "install.source": "소스에서 빌드",
-  "install.soon": "알파 빌드를 지금 바로 내려받을 수 있습니다. 패키지 관리자 채널(Homebrew, AUR, Flathub, winget)은 나중에 제공됩니다.",
+  "install.soon": "알파 빌드를 지금 바로 내려받을 수 있습니다. 패키지 관리자 채널은 나중에 제공됩니다.",
   "install.cta": "다운로드 및 설치",
   "docs.start": "시작하기",
   "docs.use": "사용",

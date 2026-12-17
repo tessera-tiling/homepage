@@ -131,7 +131,7 @@
   "install.title": "Instalar",
   "install.available": "Disponível agora: {channels}.",
   "install.source": "compilar a partir do código-fonte",
-  "install.soon": "As builds alfa já estão disponíveis para download. Os canais de gerenciadores de pacotes (Homebrew, AUR, Flathub, winget) chegam depois.",
+  "install.soon": "As builds alfa já estão disponíveis para download. Os canais de gerenciadores de pacotes chegam depois.",
   "install.cta": "Baixar e instalar",
   "docs.start": "Primeiros passos",
   "docs.use": "Uso",

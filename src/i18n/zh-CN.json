@@ -131,7 +131,7 @@
   "install.title": "安装",
   "install.available": "现已提供：{channels}。",
   "install.source": "从源码构建",
-  "install.soon": "Alpha 版本现已可下载。包管理器渠道(Homebrew、AUR、Flathub、winget)将在稍后提供。",
+  "install.soon": "Alpha 版本现已可下载。包管理器渠道将在稍后提供。",
   "install.cta": "下载并安装",
   "docs.start": "开始使用",
   "docs.use": "使用",

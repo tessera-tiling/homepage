@@ -131,7 +131,7 @@
   "install.title": "インストール",
   "install.available": "現在利用可能：{channels}。",
   "install.source": "ソースからビルド",
-  "install.soon": "アルファ版は今すぐダウンロードできます。パッケージマネージャー経由の配布(Homebrew、AUR、Flathub、winget)は後日対応します。",
+  "install.soon": "アルファ版は今すぐダウンロードできます。パッケージマネージャー経由の配布は後日対応します。",
   "install.cta": "ダウンロードしてインストール",
   "docs.start": "はじめに",
   "docs.use": "使い方",
