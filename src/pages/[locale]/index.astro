@@ -3,6 +3,7 @@ import '../../styles/landing.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/landing/Hero.astro';
 import LayoutStage from '../../components/landing/LayoutStage.astro';
+import Problem from '../../components/landing/Problem.astro';
 import HowItWorks from '../../components/landing/HowItWorks.astro';
 import SystemDemo from '../../components/landing/SystemDemo.astro';
 import LayoutGallery from '../../components/landing/LayoutGallery.astro';
@@ -53,6 +54,7 @@ const navLinks: NavLink[] = [
       <Hero locale={locale} eyebrow={text.eyebrow} title={text.title} intro={text.intro} primary={text.download} pro={{ href: pro(locale), label: text.getPro }} secondary={hasDemo ? text.demo : undefined}>
         <LayoutStage locale={locale} pause={text.pause} resume={text.resume} />
       </Hero>
+      <Problem locale={locale} />
       <HowItWorks locale={locale} />
       <SystemDemo locale={locale} title={text.demoTitle} caption={text.captured} />
       <LayoutGallery locale={locale} />

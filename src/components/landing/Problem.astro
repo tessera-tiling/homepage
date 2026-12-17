@@ -1,0 +1,47 @@
+---
+import { t, type Locale, type MessageKey } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string) => t(locale, key as MessageKey);
+// Before: overlapping windows (the first How it works step). After: the same three windows tiled, main left.
+const stages = {
+  before: [['6%', '10%', '46%', '52%', 2], ['30%', '28%', '44%', '50%', 1], ['52%', '8%', '40%', '46%', 3]],
+  after: [['2.81%', '4.5%', '46.56%', '91%', 1, 1], ['50.62%', '4.5%', '46.56%', '44%', 2], ['50.62%', '51.5%', '46.56%', '44%', 3]],
+} as const;
+---
+<section class="problem shell" aria-labelledby="problem-title">
+  <h2 id="problem-title">{m('problem.title')}</h2>
+  <div class="problem-pair">
+    {(['before', 'after'] as const).map((side) => (
+      <article class:list={['problem-card', `is-${side}`]}>
+        <div class="mini" aria-hidden="true">
+          {stages[side].map(([left, top, width, height, tile, accent]) => (
+            <span class:list={['pane', { 'is-accent': accent }]} style={`left:${left};top:${top};width:${width};height:${height};--pane:var(--color-tile-${tile})`}></span>
+          ))}
+        </div>
+        <h3>{m(`problem.${side}.title`)}</h3>
+        <p>{m(`problem.${side}.body`)}</p>
+      </article>
+    ))}
+  </div>
+  <div class="problem-power">
+    <h3>{m('problem.power.title')}</h3>
+    <p>{m('problem.power.body')}</p>
+    <p>{m('problem.power.snap')}</p>
+    <p>{m('problem.power.free')}</p>
+  </div>
+</section>
+
+<style>
+  .problem { padding-block: 40px 40px; }
+  .problem-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-5); }
+  .problem-card { border: 1px solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-5); }
+  .problem-card.is-after { border-color: var(--color-brand); }
+  .problem-card h3 { margin: 0 0 var(--space-2); }
+  .problem-card p { margin: 0; color: var(--color-text-muted); }
+  .problem-power { margin-top: var(--space-6); padding: var(--space-4) var(--space-5); border-inline-start: 4px solid var(--color-brand); border-radius: var(--radius-s); max-width: 72ch; }
+  .problem-power h3 { margin: 0 0 var(--space-2); }
+  .problem-power p { margin: 0 0 var(--space-2); color: var(--color-text-muted); }
+  .problem-power p:last-child { margin: 0; }
+</style>

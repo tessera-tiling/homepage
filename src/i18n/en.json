@@ -14,9 +14,9 @@
   "nav.docsNavigation": "Documentation navigation",
   "nav.previous": "Previous",
   "nav.next": "Next",
-  "landing.eyebrow": "A little more room to think",
-  "landing.title": "Make space for your work.",
-  "landing.intro": "Tessera arranges your windows into layouts. It asks your existing window manager to move and resize them, and never replaces it.",
+  "landing.eyebrow": "Automatic window tiling",
+  "landing.title": "Stop moving windows by hand. Tessera arranges them for you.",
+  "landing.intro": "Tessera gives each window that you open its own place on the screen, with no overlap. It does what a tiling window manager such as i3 or Sway does. It runs on the desktop that you already use: Linux (GNOME, KDE Plasma, Xfce), macOS and Windows 11.",
   "landing.download": "Download",
   "landing.demo": "See it in action",
   "landing.pro": "Get Tessera Pro",
@@ -285,5 +285,14 @@
   "pro.donateTitle": "Donations",
   "pro.donate": "Prefer to give without buying? These plain links unlock nothing.",
   "pro.privacyTitle": "Privacy",
-  "pro.privacy": "The app sends no telemetry. To activate and renew, it sends the licence service your key, a random installation id and its renewal credentials, never a hardware fingerprint or the app version. The service also sees your IP address, kept only as a hash for up to 3 days. Payment happens on Stripe's page. Mail passes through Cloudflare and Resend. Your name and e-mail address are kept encrypted for key recovery and deleted on request; after that, recovery stops."
+  "pro.privacy": "The app sends no telemetry. To activate and renew, it sends the licence service your key, a random installation id and its renewal credentials, never a hardware fingerprint or the app version. The service also sees your IP address, kept only as a hash for up to 3 days. Payment happens on Stripe's page. Mail passes through Cloudflare and Resend. Your name and e-mail address are kept encrypted for key recovery and deleted on request; after that, recovery stops.",
+  "problem.title": "The problem it solves",
+  "problem.before.title": "Without Tessera",
+  "problem.before.body": "New windows open on top of other windows. You move and resize each window by hand. You do this again each time a window opens or closes.",
+  "problem.after.title": "With Tessera",
+  "problem.after.body": "Tessera puts your windows in a layout when you open or close a window. The windows are side by side, with no overlap. Use the keyboard to change the layout or the focus. Drag a window onto a different window to swap the two windows.",
+  "problem.power.title": "Do you already use a tiling window manager?",
+  "problem.power.body": "i3 and Sway replace your window manager. Amethyst runs only on macOS, and komorebi runs only on Windows. Tessera keeps the window manager of your desktop, with its panel, theme and window rules. Tessera tells that window manager where to put each window.",
+  "problem.power.free": "Core tiling is free on all platforms. Tessera Pro adds custom JavaScript layouts, layout presets and an MCP server for AI assistants. MCP is available only on Linux and macOS.",
+  "problem.power.snap": "The same app, layouts and YAML configuration work on Linux, macOS and Windows. The built-in snap feature of your system places one window when you drag it. Tessera arranges all windows again each time a window opens or closes."
 }

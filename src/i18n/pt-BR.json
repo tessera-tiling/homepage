@@ -14,9 +14,9 @@
   "nav.docsNavigation": "Navegação da documentação",
   "nav.previous": "Anterior",
   "nav.next": "Próxima",
-  "landing.eyebrow": "Mais espaço para pensar",
-  "landing.title": "Abra espaço para o seu trabalho.",
-  "landing.intro": "O Tessera organiza suas janelas em layouts pedindo ao seu gerenciador de janelas que as mova e redimensione, sem substituí-lo.",
+  "landing.eyebrow": "Tiling automático de janelas",
+  "landing.title": "Pare de mover janelas à mão. O Tessera organiza tudo para você.",
+  "landing.intro": "O Tessera dá a cada janela que você abre um lugar próprio na tela, sem sobreposição. Ele faz o que um gerenciador de janelas em mosaico (tiling) como o i3 ou o Sway faz. Ele roda na área de trabalho que você já usa: Linux (GNOME, KDE Plasma, Xfce), macOS e Windows 11.",
   "landing.download": "Baixar",
   "landing.demo": "Veja em ação",
   "landing.pro": "Obter o Tessera Pro",
@@ -285,5 +285,14 @@
   "pro.donateTitle": "Doações",
   "pro.donate": "Prefere contribuir sem comprar? Estes links simples não desbloqueiam nada.",
   "pro.privacyTitle": "Privacidade",
-  "pro.privacy": "O app não envia telemetria. Para ativar e renovar, ele envia ao serviço de licenças sua chave, um id de instalação aleatório e as credenciais de renovação dele, nunca uma impressão digital do hardware nem a versão do app. O serviço também vê seu endereço IP, guardado só como hash por até 3 dias. O pagamento acontece na página da Stripe. O e-mail passa pela Cloudflare e pela Resend. Seu nome e e-mail ficam guardados criptografados para recuperar a chave e são apagados a pedido; depois disso, a recuperação deixa de funcionar."
+  "pro.privacy": "O app não envia telemetria. Para ativar e renovar, ele envia ao serviço de licenças sua chave, um id de instalação aleatório e as credenciais de renovação dele, nunca uma impressão digital do hardware nem a versão do app. O serviço também vê seu endereço IP, guardado só como hash por até 3 dias. O pagamento acontece na página da Stripe. O e-mail passa pela Cloudflare e pela Resend. Seu nome e e-mail ficam guardados criptografados para recuperar a chave e são apagados a pedido; depois disso, a recuperação deixa de funcionar.",
+  "problem.title": "O problema que ele resolve",
+  "problem.before.title": "Sem o Tessera",
+  "problem.before.body": "Janelas novas abrem por cima de outras janelas. Você move e redimensiona cada janela à mão. Você faz isso de novo sempre que uma janela abre ou fecha.",
+  "problem.after.title": "Com o Tessera",
+  "problem.after.body": "O Tessera coloca suas janelas em um layout quando você abre ou fecha uma janela. As janelas ficam lado a lado, sem sobreposição. Use o teclado para trocar o layout ou o foco. Arraste uma janela sobre outra para trocar as duas janelas de lugar.",
+  "problem.power.title": "Você já usa um gerenciador de janelas em mosaico?",
+  "problem.power.body": "O i3 e o Sway substituem o seu gerenciador de janelas. O Amethyst roda só no macOS, e o komorebi roda só no Windows. O Tessera mantém o gerenciador de janelas da sua área de trabalho, com o painel, o tema e as regras de janela. O Tessera diz a esse gerenciador de janelas onde colocar cada janela.",
+  "problem.power.free": "O tiling básico é gratuito em todas as plataformas. O Tessera Pro adiciona layouts personalizados em JavaScript, predefinições de layout e um servidor MCP para assistentes de IA. O MCP está disponível só no Linux e no macOS.",
+  "problem.power.snap": "O mesmo app, os mesmos layouts e a mesma configuração YAML funcionam no Linux, no macOS e no Windows. O encaixe nativo (snap) do seu sistema posiciona uma janela quando você a arrasta. O Tessera reorganiza todas as janelas sempre que uma janela abre ou fecha."
 }

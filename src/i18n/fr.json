@@ -14,9 +14,9 @@
   "nav.docsNavigation": "Navigation de la documentation",
   "nav.previous": "Précédent",
   "nav.next": "Suivant",
-  "landing.eyebrow": "Plus d’espace pour réfléchir",
-  "landing.title": "Faites place à votre travail.",
-  "landing.intro": "Tessera organise vos fenêtres en agencements. Il demande à votre gestionnaire de fenêtres de les déplacer et de les redimensionner, et ne le remplace jamais.",
+  "landing.eyebrow": "Tiling automatique des fenêtres",
+  "landing.title": "Arrêtez de déplacer vos fenêtres à la main. Tessera les range pour vous.",
+  "landing.intro": "Tessera donne à chaque fenêtre que vous ouvrez sa propre place à l’écran, sans chevauchement. Il fait ce que fait un gestionnaire de fenêtres en mosaïque (tiling) comme i3 ou Sway. Il fonctionne sur le bureau que vous utilisez déjà : Linux (GNOME, KDE Plasma, Xfce), macOS et Windows 11.",
   "landing.download": "Télécharger",
   "landing.demo": "Voir en action",
   "landing.pro": "Obtenir Tessera Pro",
@@ -285,5 +285,14 @@
   "pro.donateTitle": "Dons",
   "pro.donate": "Vous préférez donner sans acheter ? Ces liens simples ne débloquent rien.",
   "pro.privacyTitle": "Confidentialité",
-  "pro.privacy": "L'application n'envoie aucune télémétrie. Pour activer et renouveler, elle envoie au service de licences votre clé, un identifiant d'installation aléatoire et ses identifiants de renouvellement, jamais une empreinte matérielle ni la version de l'application. Le service voit aussi votre adresse IP, conservée seulement sous forme hachée pendant 3 jours au plus. Le paiement se fait sur la page de Stripe. Les e-mails passent par Cloudflare et Resend. Votre nom et votre adresse e-mail sont conservés chiffrés pour la récupération de la clé et supprimés sur demande ; ensuite, la récupération n'est plus possible."
+  "pro.privacy": "L'application n'envoie aucune télémétrie. Pour activer et renouveler, elle envoie au service de licences votre clé, un identifiant d'installation aléatoire et ses identifiants de renouvellement, jamais une empreinte matérielle ni la version de l'application. Le service voit aussi votre adresse IP, conservée seulement sous forme hachée pendant 3 jours au plus. Le paiement se fait sur la page de Stripe. Les e-mails passent par Cloudflare et Resend. Votre nom et votre adresse e-mail sont conservés chiffrés pour la récupération de la clé et supprimés sur demande ; ensuite, la récupération n'est plus possible.",
+  "problem.title": "Le problème qu’il résout",
+  "problem.before.title": "Sans Tessera",
+  "problem.before.body": "Les nouvelles fenêtres s’ouvrent par-dessus les autres fenêtres. Vous déplacez et redimensionnez chaque fenêtre à la main. Vous recommencez chaque fois qu’une fenêtre s’ouvre ou se ferme.",
+  "problem.after.title": "Avec Tessera",
+  "problem.after.body": "Tessera range vos fenêtres dans une disposition quand vous ouvrez ou fermez une fenêtre. Les fenêtres sont côte à côte, sans chevauchement. Changez de disposition ou de focus au clavier. Glissez une fenêtre sur une autre pour échanger les deux fenêtres.",
+  "problem.power.title": "Vous utilisez déjà un gestionnaire de fenêtres en mosaïque ?",
+  "problem.power.body": "i3 et Sway remplacent votre gestionnaire de fenêtres. Amethyst fonctionne uniquement sur macOS, et komorebi uniquement sur Windows. Tessera garde le gestionnaire de fenêtres de votre bureau, avec son panneau, son thème et ses règles de fenêtres. Tessera indique à ce gestionnaire de fenêtres où placer chaque fenêtre.",
+  "problem.power.free": "Le tiling de base est gratuit sur toutes les plateformes. Tessera Pro ajoute les dispositions personnalisées en JavaScript, des préréglages de disposition et un serveur MCP pour les assistants IA. MCP est disponible uniquement sur Linux et macOS.",
+  "problem.power.snap": "La même application, les mêmes dispositions et la même configuration YAML fonctionnent sur Linux, macOS et Windows. L’aimantation intégrée de votre système place une fenêtre quand vous la faites glisser. Tessera réorganise toutes les fenêtres chaque fois qu’une fenêtre s’ouvre ou se ferme."
 }

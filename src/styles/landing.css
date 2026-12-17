@@ -213,6 +213,16 @@ h2 {
   box-shadow: inset 0 0 0 2px var(--color-glass-4)
 }
 
+/* Small static stage: How it works steps and the before/after block. */
+.mini {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--color-stage-bg);
+  border-radius: var(--radius-m);
+  margin-block-end: var(--space-4);
+  overflow: hidden
+}
+
 .stage.is-animated .pane {
   transition: left var(--dur-layout) var(--ease), top var(--dur-layout) var(--ease), width var(--dur-layout) var(--ease), height var(--dur-layout) var(--ease), background-color var(--dur-layout)
 }

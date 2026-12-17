@@ -14,9 +14,9 @@
   "nav.docsNavigation": "Dokumentationsnavigation",
   "nav.previous": "Zurück",
   "nav.next": "Weiter",
-  "landing.eyebrow": "Mehr Raum zum Denken",
-  "landing.title": "Schaffen Sie Raum für Ihre Arbeit.",
-  "landing.intro": "Tessera ordnet Ihre Fenster in Layouts an. Es bittet Ihren vorhandenen Fenstermanager, sie zu verschieben und in der Größe zu ändern, und ersetzt ihn nie.",
+  "landing.eyebrow": "Automatisches Fenster-Tiling",
+  "landing.title": "Schluss mit dem Verschieben von Hand. Tessera ordnet Ihre Fenster für Sie an.",
+  "landing.intro": "Tessera gibt jedem Fenster, das Sie öffnen, einen eigenen Platz auf dem Bildschirm, ohne Überlappung. Es leistet, was ein Tiling-Fenstermanager wie i3 oder Sway leistet. Es läuft auf dem Desktop, den Sie schon nutzen: Linux (GNOME, KDE Plasma, Xfce), macOS und Windows 11.",
   "landing.download": "Herunterladen",
   "landing.demo": "In Aktion sehen",
   "landing.pro": "Tessera Pro holen",
@@ -285,5 +285,14 @@
   "pro.donateTitle": "Spenden",
   "pro.donate": "Lieber geben, ohne zu kaufen? Diese einfachen Links schalten nichts frei.",
   "pro.privacyTitle": "Datenschutz",
-  "pro.privacy": "Die App sendet keine Telemetrie. Zum Aktivieren und Erneuern sendet sie dem Lizenzdienst Ihren Schlüssel, eine zufällige Installations-ID und deren Erneuerungsdaten, nie einen Hardware-Fingerabdruck oder die App-Version. Der Dienst sieht auch Ihre IP-Adresse; sie wird nur als Hash und höchstens 3 Tage gespeichert. Die Zahlung erfolgt auf der Seite von Stripe. E-Mails laufen über Cloudflare und Resend. Ihr Name und Ihre E-Mail-Adresse werden für die Wiederherstellung verschlüsselt gespeichert und auf Anfrage gelöscht; danach ist keine Wiederherstellung mehr möglich."
+  "pro.privacy": "Die App sendet keine Telemetrie. Zum Aktivieren und Erneuern sendet sie dem Lizenzdienst Ihren Schlüssel, eine zufällige Installations-ID und deren Erneuerungsdaten, nie einen Hardware-Fingerabdruck oder die App-Version. Der Dienst sieht auch Ihre IP-Adresse; sie wird nur als Hash und höchstens 3 Tage gespeichert. Die Zahlung erfolgt auf der Seite von Stripe. E-Mails laufen über Cloudflare und Resend. Ihr Name und Ihre E-Mail-Adresse werden für die Wiederherstellung verschlüsselt gespeichert und auf Anfrage gelöscht; danach ist keine Wiederherstellung mehr möglich.",
+  "problem.title": "Welches Problem Tessera löst",
+  "problem.before.title": "Ohne Tessera",
+  "problem.before.body": "Neue Fenster öffnen sich über anderen Fenstern. Sie verschieben jedes Fenster von Hand und ändern seine Größe. Das tun Sie jedes Mal erneut, wenn ein Fenster geöffnet oder geschlossen wird.",
+  "problem.after.title": "Mit Tessera",
+  "problem.after.body": "Tessera ordnet Ihre Fenster in einem Layout an, wenn Sie ein Fenster öffnen oder schließen. Die Fenster liegen nebeneinander, ohne Überlappung. Wechseln Sie Layout oder Fokus mit der Tastatur. Ziehen Sie ein Fenster auf ein anderes, um die beiden Fenster zu tauschen.",
+  "problem.power.title": "Nutzen Sie schon einen Tiling-Fenstermanager?",
+  "problem.power.body": "i3 und Sway ersetzen Ihren Fenstermanager. Amethyst läuft nur unter macOS, und komorebi läuft nur unter Windows. Tessera behält den Fenstermanager Ihres Desktops mit seinem Panel, seinem Theme und seinen Fensterregeln. Tessera teilt diesem Fenstermanager mit, wohin jedes Fenster gehört.",
+  "problem.power.free": "Das grundlegende Tiling ist auf allen Plattformen kostenlos. Tessera Pro ergänzt eigene JavaScript-Layouts, Voreinstellungen für Layouts und einen MCP-Server für KI-Assistenten. MCP gibt es nur unter Linux und macOS.",
+  "problem.power.snap": "Dieselbe App, dieselben Layouts und dieselbe YAML-Konfiguration funktionieren unter Linux, macOS und Windows. Die eingebaute Andock-Funktion Ihres Systems platziert ein Fenster, wenn Sie es ziehen. Tessera ordnet alle Fenster neu an, sobald ein Fenster geöffnet oder geschlossen wird."
 }

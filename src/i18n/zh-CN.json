@@ -14,9 +14,9 @@
   "nav.docsNavigation": "文档导航",
   "nav.previous": "上一篇",
   "nav.next": "下一篇",
-  "landing.eyebrow": "为思考留出更多空间",
-  "landing.title": "为工作腾出空⁠间。",
-  "landing.intro": "Tessera 把窗口排列成布局。它请现有窗口管理器移动窗口并调整大小，绝不取代它。",
+  "landing.eyebrow": "自动平铺窗口",
+  "landing.title": "别再手动移动窗口了。Tessera 帮你排好。",
+  "landing.intro": "Tessera 给你打开的每个窗口在屏幕上分配一个位置，互不重叠。它能做到 i3 或 Sway 这类平铺窗口管理器所做的事。它运行在你现有的桌面上：Linux（GNOME、KDE Plasma、Xfce）、macOS 和 Windows 11。",
   "landing.download": "下载",
   "landing.demo": "查看实际效果",
   "landing.pro": "获取 Tessera Pro",
@@ -285,5 +285,14 @@
   "pro.donateTitle": "捐赠",
   "pro.donate": "只想支持而不购买？这些普通链接不会解锁任何功能。",
   "pro.privacyTitle": "隐私",
-  "pro.privacy": "应用不发送任何遥测数据。为激活和续期，应用会向许可服务发送你的密钥、一个随机安装 ID 及其续期凭据，绝不发送硬件指纹或应用版本。服务也会看到你的 IP 地址，但只以哈希形式保存，最多 3 天。付款在 Stripe 的页面上完成。邮件经由 Cloudflare 和 Resend 发送。你的姓名和电子邮件地址以加密形式保存，用于恢复密钥，并可应要求删除；删除后将无法再恢复。"
+  "pro.privacy": "应用不发送任何遥测数据。为激活和续期，应用会向许可服务发送你的密钥、一个随机安装 ID 及其续期凭据，绝不发送硬件指纹或应用版本。服务也会看到你的 IP 地址，但只以哈希形式保存，最多 3 天。付款在 Stripe 的页面上完成。邮件经由 Cloudflare 和 Resend 发送。你的姓名和电子邮件地址以加密形式保存，用于恢复密钥，并可应要求删除；删除后将无法再恢复。",
+  "problem.title": "Tessera 解决的问题",
+  "problem.before.title": "没有 Tessera",
+  "problem.before.body": "新窗口在其他窗口上方打开。你得手动移动每个窗口并调整大小。每次有窗口打开或关闭，你都要重做一遍。",
+  "problem.after.title": "有了 Tessera",
+  "problem.after.body": "你打开或关闭窗口时，Tessera 会把窗口排进布局。窗口并排摆放，互不重叠。用键盘切换布局或焦点。把一个窗口拖到另一个窗口上，即可交换这两个窗口。",
+  "problem.power.title": "已经在用平铺窗口管理器？",
+  "problem.power.body": "i3 和 Sway 会取代你的窗口管理器。Amethyst 只能在 macOS 上运行，komorebi 只能在 Windows 上运行。Tessera 保留你桌面原有的窗口管理器，连同面板、主题和窗口规则。Tessera 告诉这个窗口管理器每个窗口应放在哪里。",
+  "problem.power.free": "基础平铺功能在所有平台上免费。Tessera Pro 增加 JavaScript 自定义布局、布局预设和面向 AI 助手的 MCP 服务器。MCP 仅在 Linux 和 macOS 上可用。",
+  "problem.power.snap": "同一个应用、同样的布局和同一份 YAML 配置可在 Linux、macOS 和 Windows 上使用。系统自带的贴靠功能会在你拖动时放置一个窗口。每次有窗口打开或关闭，Tessera 都会重新排列所有窗口。"
 }

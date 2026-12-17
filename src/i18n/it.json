@@ -14,9 +14,9 @@
   "nav.docsNavigation": "Navigazione della documentazione",
   "nav.previous": "Precedente",
   "nav.next": "Successiva",
-  "landing.eyebrow": "Più spazio per pensare",
-  "landing.title": "Fai spazio al tuo lavoro.",
-  "landing.intro": "Tessera organizza le finestre in disposizioni. Chiede al tuo gestore di finestre di spostarle e ridimensionarle, e non lo sostituisce mai.",
+  "landing.eyebrow": "Tiling automatico delle finestre",
+  "landing.title": "Basta spostare le finestre a mano. Tessera le dispone per te.",
+  "landing.intro": "Tessera dà a ogni finestra che apri il suo posto sullo schermo, senza sovrapposizioni. Fa ciò che fa un gestore di finestre a mosaico (tiling) come i3 o Sway. Funziona sul desktop che usi già: Linux (GNOME, KDE Plasma, Xfce), macOS e Windows 11.",
   "landing.download": "Scarica",
   "landing.demo": "Guardalo in azione",
   "landing.pro": "Ottieni Tessera Pro",
@@ -285,5 +285,14 @@
   "pro.donateTitle": "Donazioni",
   "pro.donate": "Preferisci contribuire senza acquistare? Questi semplici link non sbloccano nulla.",
   "pro.privacyTitle": "Privacy e dati",
-  "pro.privacy": "L'app non invia telemetria. Per attivare e rinnovare, invia al servizio licenze la tua chiave, un id di installazione casuale e le sue credenziali di rinnovo, mai un'impronta dell'hardware né la versione dell'app. Il servizio vede anche il tuo indirizzo IP, conservato solo come hash per al massimo 3 giorni. Il pagamento avviene sulla pagina di Stripe. La posta passa per Cloudflare e Resend. Il tuo nome e il tuo indirizzo e-mail sono conservati cifrati per il recupero della chiave e cancellati su richiesta; dopo, il recupero non è più possibile."
+  "pro.privacy": "L'app non invia telemetria. Per attivare e rinnovare, invia al servizio licenze la tua chiave, un id di installazione casuale e le sue credenziali di rinnovo, mai un'impronta dell'hardware né la versione dell'app. Il servizio vede anche il tuo indirizzo IP, conservato solo come hash per al massimo 3 giorni. Il pagamento avviene sulla pagina di Stripe. La posta passa per Cloudflare e Resend. Il tuo nome e il tuo indirizzo e-mail sono conservati cifrati per il recupero della chiave e cancellati su richiesta; dopo, il recupero non è più possibile.",
+  "problem.title": "Il problema che risolve",
+  "problem.before.title": "Senza Tessera",
+  "problem.before.body": "Le nuove finestre si aprono sopra le altre finestre. Sposti e ridimensioni ogni finestra a mano. Lo rifai ogni volta che una finestra si apre o si chiude.",
+  "problem.after.title": "Con Tessera",
+  "problem.after.body": "Tessera dispone le tue finestre in un layout quando apri o chiudi una finestra. Le finestre stanno una accanto all’altra, senza sovrapposizioni. Usa la tastiera per cambiare layout o focus. Trascina una finestra su un’altra per scambiare le due finestre.",
+  "problem.power.title": "Usi già un gestore di finestre a mosaico?",
+  "problem.power.body": "i3 e Sway sostituiscono il tuo gestore di finestre. Amethyst funziona solo su macOS, e komorebi funziona solo su Windows. Tessera mantiene il gestore di finestre del tuo desktop, con il suo pannello, il suo tema e le sue regole delle finestre. Tessera dice a quel gestore di finestre dove mettere ogni finestra.",
+  "problem.power.free": "Il tiling di base è gratuito su tutte le piattaforme. Tessera Pro aggiunge layout personalizzati in JavaScript, preimpostazioni dei layout e un server MCP per gli assistenti IA. MCP è disponibile solo su Linux e macOS.",
+  "problem.power.snap": "La stessa app, gli stessi layout e la stessa configurazione YAML funzionano su Linux, macOS e Windows. L’aggancio integrato del tuo sistema posiziona una finestra quando la trascini. Tessera riorganizza tutte le finestre ogni volta che una finestra si apre o si chiude."
 }
