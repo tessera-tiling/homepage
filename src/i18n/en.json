@@ -131,7 +131,7 @@
   "install.title": "Install",
   "install.available": "Available now: {channels}.",
   "install.source": "build from source",
-  "install.soon": "Packages are not published yet.",
+  "install.soon": "Alpha builds are downloadable now. Package-manager channels (Homebrew, AUR, Flathub, winget) come later.",
   "install.cta": "Download and install",
   "docs.start": "Get started",
   "docs.use": "Use",
