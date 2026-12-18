@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { locales, wikiLinks } from './src/lib/wiki-links.mjs';
@@ -35,6 +35,12 @@ const darkVars = { ...lightVars, ...declarations(darkCss.join('')) };
 export default defineConfig({
   site: 'https://tesseratiling.app',
   trailingSlash: 'always',
+  // The editorial faces are downloaded at build time and served from this site (no third-party request at runtime).
+  fonts: [
+    { provider: fontProviders.google(), name: 'Bricolage Grotesque', cssVariable: '--face-sans', weights: ['200 800'], styles: ['normal'], subsets: ['latin'], fallbacks: ['sans-serif'] },
+    { provider: fontProviders.google(), name: 'Instrument Serif', cssVariable: '--face-serif', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], fallbacks: ['serif'] },
+    { provider: fontProviders.google(), name: 'IBM Plex Mono', cssVariable: '--face-mono', weights: [400], styles: ['normal'], subsets: ['latin'], fallbacks: ['monospace'] },
+  ],
   // Downloads and every package channel live on one page, pkg.tesseratiling.app; the old per-locale page forwards there.
   redirects: Object.fromEntries(locales.map((l) => [`/${l}/download`, 'https://pkg.tesseratiling.app/'])),
   integrations: [sitemap({

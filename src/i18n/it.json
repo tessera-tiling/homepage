@@ -294,5 +294,20 @@
   "problem.power.title": "Usi già un gestore di finestre a mosaico?",
   "problem.power.body": "i3 e Sway sostituiscono il tuo gestore di finestre. Amethyst funziona solo su macOS, e komorebi funziona solo su Windows. Tessera mantiene il gestore di finestre del tuo desktop, con il suo pannello, il suo tema e le sue regole delle finestre. Tessera dice a quel gestore di finestre dove mettere ogni finestra.",
   "problem.power.free": "Il tiling di base è gratuito su tutte le piattaforme. Tessera Pro aggiunge layout personalizzati in JavaScript, preimpostazioni dei layout e un server MCP per gli assistenti IA. MCP è disponibile solo su Linux e macOS.",
-  "problem.power.snap": "La stessa app, gli stessi layout e la stessa configurazione YAML funzionano su Linux, macOS e Windows. L’aggancio integrato del tuo sistema posiziona una finestra quando la trascini. Tessera riorganizza tutte le finestre ogni volta che una finestra si apre o si chiude."
+  "problem.power.snap": "La stessa app, gli stessi layout e la stessa configurazione YAML funzionano su Linux, macOS e Windows. L’aggancio integrato del tuo sistema posiziona una finestra quando la trascini. Tessera riorganizza tutte le finestre ogni volta che una finestra si apre o si chiude.",
+  "landing.hint": "Scorri per vedere una scrivania che si riordina da sola",
+  "landing.story.multi.title": "Ogni monitor mantiene il proprio layout",
+  "landing.story.platforms.title": "La tua scrivania, così com'è",
+  "landing.story.platforms.body": "Tessera mantiene il gestore di finestre della tua scrivania, con il suo pannello, il suo tema e le sue regole per le finestre.",
+  "landing.story.cap.problem": "Cinque finestre, ammucchiate dove si sono aperte.",
+  "landing.story.cap.tiling": "Le stesse cinque finestre nel layout {layout}.",
+  "landing.story.cap.layout": "{name}. {i} dei {n} layout integrati.",
+  "landing.story.cap.shortcuts": "Il focus passa da una finestra all'altra, dalla tastiera.",
+  "landing.story.cap.rules": "Una piccola finestra di dialogo resta mobile. Le tessere restano al loro posto.",
+  "landing.story.cap.multi": "{a} su un monitor, {b} sull'altro.",
+  "landing.story.cap.platforms": "Lo stesso layout, sotto il pannello di {name}.",
+  "landing.story.cap.pro": "Un layout personalizzato, scritto in JavaScript.",
+  "landing.pro.once": "pagamento unico",
+  "landing.pro.key": "La chiave non scade. Attivala su un massimo di tre dispositivi alla volta.",
+  "landing.compare.tool": "Strumento"
 }

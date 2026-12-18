@@ -1,6 +1,8 @@
 ---
 import favicon from '../assets/app/icons/tessera-window.svg?url';
 import faviconIco from '../assets/app/icons/tessera.ico?url';
+import { Font } from 'astro:assets';
+import tokens from '../styles/tokens.css?raw';
 import { locales, type Locale } from '../i18n';
 import SkipLink from '../components/shell/SkipLink.astro';
 
@@ -13,8 +15,10 @@ interface Props {
   skip: string;
   /** Attributes for <body> (data-*). */
   body?: Record<string, string | undefined>;
+  /** schema.org object, emitted as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
 }
-const { locale, title, description, canonical, skip, body } = Astro.props;
+const { locale, title, description, canonical, skip, body, jsonLd } = Astro.props;
 const site = Astro.site!;
 // Pages that exist in every locale (/<locale>/) get hreflang; others only a self canonical.
 const rest = Astro.url.pathname.replace(/^\/[^/]+\//, '');
@@ -24,7 +28,9 @@ const alternates = translated ? locales.map((l) => ({ hreflang: l, href: new URL
 const url = (canonical ?? (Astro.url.pathname === '/' ? new URL('/en/', site) : Astro.url)).toString();
 // The 404 page has no address of its own: no canonical, and search engines skip it.
 const notFound = /^\/404\/?$/.test(Astro.url.pathname);
-const ogImage = new URL('/og/tessera.png', site).href;
+const ogImage = new URL('/og-card.png', site).href;
+// theme-color needs a literal colour; tokens.css is the only place that holds one.
+const token = (name: string) => tokens.match(new RegExp(`--${name}:\\s*([^;]+);`))![1];
 ---
 <!doctype html>
 <html lang={locale}>
@@ -46,11 +52,17 @@ const ogImage = new URL('/og/tessera.png', site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tessera, a tiling window manager layer" />
+    <meta property="og:image:alt" content="Tessera: Stop moving windows by hand. Tessera arranges them for you." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={favicon} type="image/svg+xml" />
     <link rel="icon" href={faviconIco} sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="theme-color" content={token('paper')} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={token('gray-dk-950')} media="(prefers-color-scheme: dark)" />
+    <Font cssVariable="--face-sans" preload={[{ weight: '200 800', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--face-serif" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--face-mono" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>document.documentElement.classList.add('js')</script>
     <slot name="head" />
   </head>

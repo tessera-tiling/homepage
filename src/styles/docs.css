@@ -104,10 +104,10 @@ kbd {
   gap: .6rem;
   min-width: 11rem;
   min-height: 2.75rem;
-  padding: 0 .5rem 0 .75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-m);
-  background: var(--color-surface);
+  padding: 0 .5rem 0 .9rem;
+  border: 1px solid var(--color-hair);
+  border-radius: 999px;
+  background: none;
   color: var(--color-text-muted);
   font: inherit;
   font-size: .88rem;
@@ -346,26 +346,33 @@ kbd {
   text-wrap: balance;
 }
 
+/* Editorial headings: serif at its single weight, tight tracking; h4 stays sans for small labels. */
+.docs-article h1,
+.docs-article h2,
+.docs-article h3,
+.quick-links h2 {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-serif);
+  letter-spacing: var(--tracking-serif);
+  line-height: 1.1;
+}
+
 .docs-article h1 {
   margin: 0 0 1rem;
-  font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem);
-  font-weight: 800;
-  letter-spacing: -.035em;
+  font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.6rem);
   color: var(--color-text);
 }
 
 .docs-article h2 {
   margin: 2.75rem 0 .9rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
-  font-size: clamp(1.4rem, 1.2rem + .8vw, 1.75rem);
-  font-weight: 750;
+  border-top: 1px solid var(--color-hair);
+  font-size: clamp(1.8rem, 1.5rem + 1vw, 2.25rem);
 }
 
 .docs-article h3 {
   margin: 2rem 0 .6rem;
-  font-size: clamp(1.15rem, 1.05rem + .4vw, 1.3rem);
-  font-weight: 700;
+  font-size: clamp(1.4rem, 1.25rem + .5vw, 1.6rem);
 }
 
 .docs-article h4 {
@@ -618,7 +625,6 @@ kbd {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-m);
   overflow: hidden;
-  box-shadow: var(--shadow-1);
   background: var(--shiki-light-bg, var(--color-surface));
 }
 
@@ -867,8 +873,7 @@ kbd {
 
 .quick-links h2 {
   margin: 0 0 1rem;
-  font-size: 1.15rem;
-  letter-spacing: -.01em;
+  font-size: 1.75rem;
 }
 
 .quick-links ul {
@@ -897,13 +902,11 @@ kbd {
   background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
-  box-shadow: var(--shadow-1);
-  transition: transform .2s var(--ease), box-shadow .2s, border-color .2s;
+  transition: transform .2s var(--ease), border-color .2s;
 }
 
 .quick-links a:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-2);
   border-color: var(--accent);
 }
 
@@ -957,7 +960,6 @@ kbd {
 
 .pagination a:hover {
   border-color: var(--accent);
-  box-shadow: var(--shadow-1);
   transform: translateY(-2px);
 }
 
@@ -1106,6 +1108,23 @@ kbd {
 }
 
 /* ---- Responsive ------------------------------------------------------------------------ */
+/* The header carries Download too: the search button drops its label before the bar runs out of room. */
+@media (max-width: 1439px) {
+  .search-btn {
+    min-width: 0;
+  }
+
+  .search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 1024px) {
   .docs-shell {
     grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
@@ -1117,17 +1136,6 @@ kbd {
 
   .search-btn kbd {
     display: none;
-  }
-
-  /* Visually hidden, still the button's accessible name */
-  .search-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   .search-btn {
@@ -1178,8 +1186,8 @@ kbd {
     max-height: none;
     padding: 1rem 1rem 2rem;
     border: 0;
-    border-right: 1px solid var(--color-border);
-    background: var(--color-surface);
+    border-right: 1px solid var(--color-hair);
+    background: var(--color-bg);
     box-shadow: var(--shadow-2);
     transform: translateX(-102%);
     visibility: hidden;

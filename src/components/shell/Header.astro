@@ -1,6 +1,7 @@
 ---
 import Logo from '../brand/Logo.astro';
-import type { Locale } from '../../i18n';
+import { t, type Locale } from '../../i18n';
+import { PKG_URL } from '../../lib/links';
 import { landing, type NavLink } from '../../lib/routes';
 import Icon from './Icon.astro';
 import LanguageMenu from './LanguageMenu.astro';
@@ -27,10 +28,12 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
       {links.map((link) => (
         <a href={link.href} rel={link.external ? 'noopener' : undefined} aria-current={link.current ? 'page' : undefined}>{link.label}{link.external && <Icon name="external" size={13} />}</a>
       ))}
+      <a class="nav-download" href={PKG_URL}>{t(locale, 'landing.download')}</a>
     </nav>
     <span class="spacer"></span>
     <slot name="actions" />
     <LanguageMenu locale={locale} label={languageLabel} hrefFor={hrefFor} />
+    <a class="download" href={PKG_URL}>{t(locale, 'landing.download')}</a>
   </div>
 </header>
 
@@ -39,7 +42,7 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
   const button = header.querySelector<HTMLButtonElement>('.nav-toggle')!;
   const nav = header.querySelector<HTMLElement>('#site-nav')!;
   const languages = header.querySelector<HTMLDetailsElement>('[data-language-menu]')!;
-  const narrow = matchMedia('(max-width: 1100px)');
+  const narrow = matchMedia('(max-width: 1240px)');
 
   function setNav(open: boolean, restoreFocus = false) {
     button.setAttribute('aria-expanded', String(open));
@@ -86,29 +89,22 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
 </script>
 
 <style>
+  /* Editorial glass bar: paper at 78% over a blur, one hairline below. */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg);
-  }
-  /* Identity: four-tile stripe under the header (prototype .site-header::after). */
-  .site-header::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: -1px;
-    height: 4px;
-    background: linear-gradient(to right, var(--color-tile-1) 25%, var(--color-tile-2) 25% 50%, var(--color-tile-3) 50% 75%, var(--color-tile-4) 75%);
-    pointer-events: none;
+    border-bottom: 1px solid var(--color-hair);
+    background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
   }
   .bar {
     display: flex;
     align-items: center;
     gap: .5rem 1rem;
     min-height: var(--header-h, 3.75rem);
-    max-width: 1280px;
+    max-width: 1440px;
     margin-inline: auto;
     padding-inline: clamp(1rem, 3vw, 2rem);
   }
@@ -117,9 +113,9 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: .6rem;
-    color: var(--color-brand);
-    font-size: 1.2rem;
-    letter-spacing: -.03em;
+    color: var(--color-text);
+    font-size: 1.15rem;
+    letter-spacing: -.02em;
     text-decoration: none;
   }
   .nav { display: flex; gap: .25rem; margin-left: .75rem; }
@@ -127,16 +123,40 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: .3rem;
-    padding: .4rem .7rem;
+    padding: .4rem .55rem;
     border-radius: var(--radius-s);
     color: var(--color-text-muted);
-    font-size: .92rem;
+    font-size: .95rem;
     white-space: nowrap;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
-    transition: background .15s, color .15s;
+    text-underline-offset: .35em;
+    transition: color .15s;
   }
-  .nav a:hover, .nav a[aria-current] { background: var(--color-surface-2); color: var(--color-text); }
+  .nav a:hover, .nav a[aria-current] { color: var(--color-text); }
+  .nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; }
+  .download {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    background: var(--color-button);
+    color: var(--color-on-button);
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  /* paper on verdigris is 4.4:1; brand teal with its on-colour passes 4.5 in both themes */
+  .download:hover { background: var(--color-brand); color: var(--color-on-brand); }
+  /* Phones: the pill moves into the menu so the bar fits 390px. */
+  .nav .nav-download { display: none; }
+  @media (max-width: 640px) {
+    .bar > .download { display: none; }
+    .nav .nav-download { display: inline-flex; color: var(--color-text); font-weight: 600; }
+  }
   .nav-toggle {
     display: none;
     place-items: center;
@@ -154,10 +174,10 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
   .nav-toggle:hover { background: var(--color-surface-2); color: var(--color-text); }
 
   /* Without script the links stay in the page, stacked under the bar. */
-  @media (max-width: 1100px) {
+  @media (max-width: 1240px) {
     :global(html:not(.js)) .bar { flex-wrap: wrap; }
     .nav { order: 9; flex-direction: column; width: 100%; margin: 0 0 .5rem; }
-    :global(.js) .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 45; order: 0; width: auto; margin: 0; padding: .5rem clamp(1rem, 3vw, 2rem) 1rem; background: var(--color-surface); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-1); }
+    :global(.js) .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 45; order: 0; width: auto; margin: 0; padding: .5rem clamp(1rem, 3vw, 2rem) 1rem; background: var(--color-bg); border-bottom: 1px solid var(--color-hair); }
     :global(.js) .nav[data-open] { display: flex; }
     :global(.js) .nav-toggle { display: inline-grid; }
   }

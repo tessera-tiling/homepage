@@ -52,10 +52,9 @@ const canonical = new URL(fallback ? doc('en', info.id) : href(info.id), Astro.s
 const alternates = fallback ? [] : available.map((l) => ({ hreflang: l, href: new URL(doc(l, info.id), Astro.site).href }));
 const navLinks: NavLink[] = [
   { href: href('Home'), label: m('nav.docs'), current: info.id === 'Home' },
-  ...['install', 'configuration'].flatMap((id) => {
-    const page = pages.find((item) => item.id === id);
-    return page ? [{ href: href(id), label: page.title, current: info.id === id }] : [];
-  }),
+  // Short header labels (as on the home and Pro pages); the sidebar carries the full page titles.
+  ...([['install', 'nav.install'], ['configuration', 'nav.config']] as const).flatMap(([id, key]) =>
+    pages.some((item) => item.id === id) ? [{ href: href(id), label: m(key), current: info.id === id }] : []),
   { href: pro(locale), label: m('nav.pro') },
   { href: ISSUES_URL, label: m('docs.supportLabel'), external: true },
 ];

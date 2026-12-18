@@ -294,5 +294,20 @@
   "problem.power.title": "已经在用平铺窗口管理器？",
   "problem.power.body": "i3 和 Sway 会取代你的窗口管理器。Amethyst 只能在 macOS 上运行，komorebi 只能在 Windows 上运行。Tessera 保留你桌面原有的窗口管理器，连同面板、主题和窗口规则。Tessera 告诉这个窗口管理器每个窗口应放在哪里。",
   "problem.power.free": "基础平铺功能在所有平台上免费。Tessera Pro 增加 JavaScript 自定义布局、布局预设和面向 AI 助手的 MCP 服务器。MCP 仅在 Linux 和 macOS 上可用。",
-  "problem.power.snap": "同一个应用、同样的布局和同一份 YAML 配置可在 Linux、macOS 和 Windows 上使用。系统自带的贴靠功能会在你拖动时放置一个窗口。每次有窗口打开或关闭，Tessera 都会重新排列所有窗口。"
+  "problem.power.snap": "同一个应用、同样的布局和同一份 YAML 配置可在 Linux、macOS 和 Windows 上使用。系统自带的贴靠功能会在你拖动时放置一个窗口。每次有窗口打开或关闭，Tessera 都会重新排列所有窗口。",
+  "landing.hint": "向下滚动，看桌面自己变整齐",
+  "landing.story.multi.title": "每台显示器保留自己的布局",
+  "landing.story.platforms.title": "你的桌面，原样保留",
+  "landing.story.platforms.body": "Tessera 保留你桌面的窗口管理器，以及它的面板、主题和窗口规则。",
+  "landing.story.cap.problem": "五个窗口，堆在它们打开的位置。",
+  "landing.story.cap.tiling": "同样的五个窗口，使用{layout}布局。",
+  "landing.story.cap.layout": "{name}。{n} 种内置布局中的第 {i} 种。",
+  "landing.story.cap.shortcuts": "用键盘让焦点在窗口之间移动。",
+  "landing.story.cap.rules": "小对话框浮动显示，平铺窗口保持不动。",
+  "landing.story.cap.multi": "一台显示器用{a}，另一台用{b}。",
+  "landing.story.cap.platforms": "同样的布局，在 {name} 面板下。",
+  "landing.story.cap.pro": "用 JavaScript 编写的自定义布局。",
+  "landing.pro.once": "一次性付款",
+  "landing.pro.key": "密钥永不过期。最多可同时在三台设备上激活。",
+  "landing.compare.tool": "工具"
 }

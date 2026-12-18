@@ -2,43 +2,29 @@
 import '../../styles/landing.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/landing/Hero.astro';
-import LayoutStage from '../../components/landing/LayoutStage.astro';
-import Problem from '../../components/landing/Problem.astro';
+import Story from '../../components/landing/Story.astro';
 import HowItWorks from '../../components/landing/HowItWorks.astro';
-import SystemDemo from '../../components/landing/SystemDemo.astro';
-import LayoutGallery from '../../components/landing/LayoutGallery.astro';
-import Features from '../../components/landing/Features.astro';
-import InstallSummary from '../../components/landing/InstallSummary.astro';
-import Platforms from '../../components/landing/Platforms.astro';
 import Comparison from '../../components/landing/Comparison.astro';
-import Faq from '../../components/landing/Faq.astro';
-import Contribute from '../../components/landing/Contribute.astro';
 import Header from '../../components/shell/Header.astro';
 import Footer from '../../components/shell/Footer.astro';
 import { locales, t, type Locale, type MessageKey } from '../../i18n';
-import { ISSUES_URL } from '../../lib/links';
+import { ISSUES_URL, PKG_URL } from '../../lib/links';
 import { landing, pro, type NavLink } from '../../lib/routes';
-import { profileShots } from '../../lib/screenshots';
 import { docPath } from '../../lib/wiki-pages';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: {} }));
 }
 
-
-
 // The site root (/) renders this same page without a locale param: English is the default.
 const locale = (Astro.params.locale ?? 'en') as Locale;
 const m = (key: MessageKey) => t(locale, key);
 const text = {
   nav: m('nav.main'), docs: m('nav.docs'), install: m('nav.install'), config: m('nav.config'), layouts: m('nav.layouts'), support: m('nav.support'), pro: m('nav.pro'),
-  language: m('nav.language'), skip: m('landing.skip'), eyebrow: m('landing.eyebrow'), title: m('landing.title'), intro: m('landing.intro'),
-  download: m('landing.download'), getPro: m('landing.pro'), demo: m('landing.demo'), demoTitle: m('landing.demoTitle'), captured: m('landing.captured'),
-  pause: m('landing.pause'), resume: m('landing.resume'),
+  language: m('nav.language'), skip: m('landing.skip'), title: m('landing.title'), intro: m('landing.intro'),
+  download: m('landing.download'), getPro: m('landing.pro'), demo: m('landing.demo'), hint: m('landing.hint'),
   footer: m('landing.footer'),
 };
-const hasDemo = profileShots().length > 0;
-const root = `/${locale}/`;
 // Docs a locale has not translated are linked in English instead of being copied into every language.
 const docs = Object.fromEntries(await Promise.all(['Home', 'install', 'configuration', 'layouts'].map(async (page) => [page, await docPath(locale, page)])));
 const doc = (page: string) => docs[page];
@@ -47,23 +33,19 @@ const navLinks: NavLink[] = [
   { href: pro(locale), label: text.pro },
   { href: ISSUES_URL, label: text.support, external: true },
 ];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Tessera', applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Linux, macOS, Windows 11', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  downloadUrl: PKG_URL, url: new URL(`/${locale}/`, Astro.site).href, image: 'https://tesseratiling.app/og-card.png', description: text.intro,
+};
 ---
-<BaseLayout locale={locale} title={`Tessera — ${text.title.replaceAll('\u2060', '')}`} description={text.intro} skip={text.skip}>
+<BaseLayout locale={locale} title={`Tessera — ${text.title.replaceAll('\u2060', '')}`} description={text.intro} skip={text.skip} jsonLd={jsonLd}>
     <Header locale={locale} links={navLinks} nav={text.nav} languageLabel={text.language} hrefFor={landing} />
     <main id="content" tabindex="-1">
-      <Hero locale={locale} eyebrow={text.eyebrow} title={text.title} intro={text.intro} primary={text.download} pro={{ href: pro(locale), label: text.getPro }} secondary={hasDemo ? text.demo : undefined}>
-        <LayoutStage locale={locale} pause={text.pause} resume={text.resume} />
-      </Hero>
-      <Problem locale={locale} />
+      <Hero title={text.title} intro={text.intro} download={text.download} demo={text.demo} pro={text.getPro} hint={text.hint} />
+      <Story locale={locale} />
       <HowItWorks locale={locale} />
-      <SystemDemo locale={locale} title={text.demoTitle} caption={text.captured} />
-      <LayoutGallery locale={locale} />
-      <Features locale={locale} />
-      <Platforms locale={locale} />
-      <InstallSummary locale={locale} />
       <Comparison locale={locale} />
-      <Faq locale={locale} />
-      <Contribute locale={locale} />
     </main>
     <Footer locale={locale} links={navLinks} nav={text.nav} tagline={text.footer} />
   </BaseLayout>

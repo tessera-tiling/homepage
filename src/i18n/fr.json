@@ -294,5 +294,20 @@
   "problem.power.title": "Vous utilisez déjà un gestionnaire de fenêtres en mosaïque ?",
   "problem.power.body": "i3 et Sway remplacent votre gestionnaire de fenêtres. Amethyst fonctionne uniquement sur macOS, et komorebi uniquement sur Windows. Tessera garde le gestionnaire de fenêtres de votre bureau, avec son panneau, son thème et ses règles de fenêtres. Tessera indique à ce gestionnaire de fenêtres où placer chaque fenêtre.",
   "problem.power.free": "Le tiling de base est gratuit sur toutes les plateformes. Tessera Pro ajoute les dispositions personnalisées en JavaScript, des préréglages de disposition et un serveur MCP pour les assistants IA. MCP est disponible uniquement sur Linux et macOS.",
-  "problem.power.snap": "La même application, les mêmes dispositions et la même configuration YAML fonctionnent sur Linux, macOS et Windows. L’aimantation intégrée de votre système place une fenêtre quand vous la faites glisser. Tessera réorganise toutes les fenêtres chaque fois qu’une fenêtre s’ouvre ou se ferme."
+  "problem.power.snap": "La même application, les mêmes dispositions et la même configuration YAML fonctionnent sur Linux, macOS et Windows. L’aimantation intégrée de votre système place une fenêtre quand vous la faites glisser. Tessera réorganise toutes les fenêtres chaque fois qu’une fenêtre s’ouvre ou se ferme.",
+  "landing.hint": "Faites défiler pour voir un bureau se ranger tout seul",
+  "landing.story.multi.title": "Chaque écran garde sa propre disposition",
+  "landing.story.platforms.title": "Votre bureau, préservé",
+  "landing.story.platforms.body": "Tessera garde le gestionnaire de fenêtres de votre bureau, avec son panneau, son thème et ses règles de fenêtres.",
+  "landing.story.cap.problem": "Cinq fenêtres, empilées là où elles se sont ouvertes.",
+  "landing.story.cap.tiling": "Les mêmes cinq fenêtres dans la disposition {layout}.",
+  "landing.story.cap.layout": "{name}. {i} des {n} dispositions intégrées.",
+  "landing.story.cap.shortcuts": "Le focus passe d'une fenêtre à l'autre, au clavier.",
+  "landing.story.cap.rules": "Une petite boîte de dialogue flotte. Les tuiles restent en place.",
+  "landing.story.cap.multi": "{a} sur un écran, {b} sur l'autre.",
+  "landing.story.cap.platforms": "La même disposition, sous le panneau de {name}.",
+  "landing.story.cap.pro": "Une disposition personnalisée, écrite en JavaScript.",
+  "landing.pro.once": "paiement unique",
+  "landing.pro.key": "La clé n'expire pas. Activez-la sur trois appareils au plus à la fois.",
+  "landing.compare.tool": "Outil"
 }

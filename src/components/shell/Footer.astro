@@ -7,13 +7,14 @@ import Icon from './Icon.astro';
 
 
 interface Props { locale: Locale; links: NavLink[]; nav: string; tagline?: string }
-const { locale, links, nav, tagline } = Astro.props;
 const m = (key: string) => t(locale, key as MessageKey);
+const { locale, links, nav } = Astro.props;
+const tagline = Astro.props.tagline ?? t(locale, 'landing.footer');
 ---
 <footer class="site-footer">
   <div class="inner">
     <a class="brand" href={landing(locale)}><Logo size="md" /></a>
-    {tagline && <p>{tagline}</p>}
+    <p class="sign">{tagline}</p>
     <nav aria-label={nav}>
       {links.map((link) => (
         <a href={link.href} rel={link.external ? 'noopener' : undefined}>{link.label}{link.external && <Icon name="external" size={13} />}</a>
@@ -33,28 +34,30 @@ const m = (key: string) => t(locale, key as MessageKey);
 </footer>
 
 <style>
-  .site-footer { margin-top: 3rem; padding: 2.3rem 0; border-top: 1px solid var(--color-border); }
-  .legal { margin-top: 1rem; flex-wrap: wrap; }
-  /* A language list moves to the next row whole instead of leaving one name alone. */
-  .legal nav { flex: 0 0 auto; max-width: 100%; }
-  .legal nav:last-child { column-gap: 1rem; }
+  /* Editorial footer: brand, then the sign in ink, then graphite links on hairline rules. */
+  .site-footer { margin-top: 3rem; padding: 3rem 0 4rem; border-top: 1px solid var(--color-hair); color: var(--color-text-muted); }
   .inner {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: baseline;
     gap: 1rem 2rem;
     max-width: 1280px;
     margin-inline: auto;
     padding-inline: clamp(1rem, 3vw, 2rem);
   }
-  .brand { flex-shrink: 0; display: inline-flex; align-items: center; gap: .6rem; color: var(--color-brand); font-size: 1.2rem; letter-spacing: -.03em; text-decoration: none; }
-  p { margin: 0 auto; color: var(--color-text-muted); font-size: .88rem; }
-  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-left: auto; font-size: .88rem; font-weight: 600; }
-  p + nav { margin-left: 0; }
+  .brand { flex: 0 0 100%; display: inline-flex; align-items: center; gap: .5rem; color: var(--color-text); font-size: 1.15rem; letter-spacing: -.02em; text-decoration: none; }
+  .sign { margin: 0 auto 0 0; color: var(--color-text); font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+  .legal { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-hair); }
+  /* A language list moves to the next row whole instead of leaving one name alone. */
+  .legal nav { flex: 0 0 auto; max-width: 100%; }
+  .legal nav:last-child { column-gap: 1rem; margin-left: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .95rem; }
   nav a { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.5rem; color: var(--color-text-muted); text-decoration: none; }
-  nav a:hover { color: var(--color-link); }
+  nav a:hover { color: var(--color-text); text-decoration: underline; }
   @media (max-width: 640px) {
-    .inner { align-items: flex-start; flex-direction: column; }
-    nav { margin-left: 0; }
+    .inner { flex-direction: column; align-items: flex-start; }
+    .brand { flex-basis: auto; }
+    .legal nav:last-child { margin-left: 0; }
     nav a { min-height: 2.5rem; }
   }
 </style>

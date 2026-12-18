@@ -1,0 +1,248 @@
+---
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import product from '../../data/product.json';
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { boxes, CYCLE, PLATFORMS } from './story-layouts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: string, vars?: Record<string, string | number>) => t(locale, key as MessageKey, vars);
+const layoutCount = readdirSync(resolve(process.cwd(), 'src/assets/app/layouts')).filter((f) => f.endsWith('.svg')).length;
+const layoutName = (k: string) => m(`gallery.layout.${k}`);
+const profile = { gnome: 'gnome-wayland', kde: 'plasma-wayland', xfce: 'xfce-x11', macos: 'macos', windows: 'windows-11' };
+const plats = PLATFORMS.map((p) => ({ p, name: m(`platform.profile.${profile[p]}.name`), body: m(`platform.profile.${profile[p]}.integration`) }));
+const price = new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(Number(product.price_usd));
+// Copy the script needs while it drives the stage; {markers} are filled in there.
+const copy = {
+  names: Object.fromEntries(CYCLE.map((k) => [k, layoutName(k)])),
+  plats: plats.map((x) => x.name),
+  count: layoutCount,
+  cap: {
+    problem: m('landing.story.cap.problem'),
+    tiling: m('landing.story.cap.tiling', { layout: layoutName('tall') }),
+    layout: m('landing.story.cap.layout', { name: '{name}', i: '{i}', n: '{n}' }),
+    shortcuts: m('landing.story.cap.shortcuts'),
+    rules: m('landing.story.cap.rules'),
+    multi: m('landing.story.cap.multi', { a: layoutName('tall'), b: layoutName('column') }),
+    platforms: m('landing.story.cap.platforms', { name: '{name}' }),
+    pro: m('landing.story.cap.pro'),
+    hud: m('pro.layouts'),
+  },
+};
+// Without JavaScript the stage shows the tiled state, worked out here with the same math the script uses.
+const a = boxes('tall', 5, 'plain', 5);
+const b = boxes('column', 3, 'plain', 3);
+const pos = (box: ReturnType<typeof boxes>[number]) => box ? `left:${box.left};top:${box.top};width:${box.width};height:${box.height}` : '';
+const tile = (n: number) => `--c:var(--color-tile-${n})`;
+---
+<div class="story" id="story" data-story={JSON.stringify(copy)}>
+  <div class="stage" aria-hidden="true">
+    <div class="rigs">
+      <div class="rig a">
+        <div class="monitor"><div class="screen" data-platform="plain" data-screen="a">
+          <div class="panel"><span class="dot"></span><span class="menu"><b class="ln"></b><i class="ln"></i><i class="ln"></i><i class="ln"></i></span><span class="apps"><i></i><i></i><i></i><i></i><i></i></span><span class="clock">09:41</span></div>
+          <div class="win term focus" style={`${tile(1)};${pos(a[0])}`}><div class="bar"></div><div class="body"><div class="ln g" style="width:40%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:58%"></div><div class="ln g" style="width:30%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:46%"></div></div></div>
+          <div class="win code" style={`${tile(2)};${pos(a[1])}`}><div class="bar"></div><div class="body"><div class="ln a" style="width:30%"></div><div class="ln" style="width:62%;margin-left:8%"></div><div class="ln b" style="width:44%;margin-left:8%"></div><div class="ln c" style="width:52%;margin-left:16%"></div><div class="ln" style="width:38%;margin-left:8%"></div><div class="ln a" style="width:20%"></div></div></div>
+          <div class="win" style={`${tile(3)};${pos(a[2])}`}><div class="bar"></div><div class="body"><div class="img"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div></div></div>
+          <div class="win mail" style={`${tile(4)};${pos(a[3])}`}><div class="bar"></div><div class="body"><div class="row"><b></b><div class="ln"></div></div><div class="row"><b></b><div class="ln" style="opacity:.7"></div></div><div class="row"><b></b><div class="ln"></div></div><div class="row"><b></b><div class="ln" style="opacity:.6"></div></div></div></div>
+          <div class="win" style={`${tile(1)};${pos(a[4])}`}><div class="bar"></div><div class="body files">{Array.from({ length: 12 }, () => <i></i>)}</div></div>
+          <div class="win dialog" style={`${tile(2)};left:36%;top:32%;width:28%;height:30%`}><div class="bar"></div><div class="body"><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div><div class="btns"><i></i><i></i></div></div></div>
+          <div class="hud"></div>
+        </div></div>
+        <svg class="stand" viewBox="0 0 300 70"><path d="M120 0 L112 56 L188 56 L180 0" /><rect x="40" y="56" width="220" height="10" rx="5" /></svg>
+        <div class="ground"></div>
+      </div>
+      <div class="rig b">
+        <div class="monitor"><div class="screen" data-platform="plain" data-screen="b">
+          <div class="panel"><span class="dot"></span><span class="clock">09:41</span></div>
+          <div class="win code" style={`${tile(2)};${pos(b[0])}`}><div class="bar"></div><div class="body"><div class="ln a" style="width:30%"></div><div class="ln" style="width:60%;margin-left:8%"></div><div class="ln b" style="width:46%;margin-left:8%"></div><div class="ln c" style="width:52%;margin-left:16%"></div></div></div>
+          <div class="win" style={`${tile(3)};${pos(b[1])}`}><div class="bar"></div><div class="body"><div class="img"></div><div class="ln" style="width:60%"></div></div></div>
+          <div class="win term" style={`${tile(1)};${pos(b[2])}`}><div class="bar"></div><div class="body"><div class="ln g" style="width:40%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div></div></div>
+        </div></div>
+        <svg class="stand" viewBox="0 0 300 70"><path d="M120 0 L112 56 L188 56 L180 0" /><rect x="40" y="56" width="220" height="10" rx="5" /></svg>
+        <div class="ground"></div>
+      </div>
+    </div>
+    <p class="caption" data-caption>{copy.cap.tiling}</p>
+  </div>
+
+  <div class="chapters">
+    <section class="chapter" data-ch="problem" aria-labelledby="c1"><div class="inner">
+      <h2 id="c1">{m('problem.before.title')}</h2>
+      <p>{m('problem.before.body')}</p>
+    </div></section>
+
+    <section class="chapter" data-ch="tiling" aria-labelledby="c2"><div class="inner">
+      <h2 id="c2">{m('problem.after.title')}</h2>
+      <p>{m('problem.after.body')}</p>
+    </div></section>
+
+    <section class="chapter long" id="layouts" data-ch="layouts" aria-labelledby="c3"><div class="inner">
+      <h2 id="c3" data-claim="A-02">{m('landing.feature1.title', { n: layoutCount })}</h2>
+      <p>{m('landing.feature1.body')}</p>
+      <ul class="cycle">{CYCLE.map((k) => <li>{layoutName(k)}</li>)}</ul>
+    </div></section>
+
+    <section class="chapter long" data-ch="shortcuts" aria-labelledby="c4"><div class="inner">
+      <h2 id="c4" data-claim="A-11">{m('landing.feature2.title')}</h2>
+      <p>{m('landing.feature2.body')}</p>
+      <div class="keys"><kbd>mod1</kbd><kbd>mod2</kbd><kbd>mod3</kbd><kbd>mod4</kbd></div>
+    </div></section>
+
+    <section class="chapter" data-ch="rules" aria-labelledby="c5"><div class="inner">
+      <h2 id="c5">{m('landing.feature7.title')}</h2>
+      <p>{m('landing.feature7.body')}</p>
+    </div></section>
+
+    <section class="chapter" data-ch="multi" aria-labelledby="c6"><div class="inner">
+      <h2 id="c6">{m('landing.story.multi.title')}</h2>
+      <p>{m('landing.feature4.body')}</p>
+    </div></section>
+
+    <section class="chapter long" data-ch="platforms" aria-labelledby="c7"><div class="inner">
+      <h2 id="c7">{m('landing.story.platforms.title')}</h2>
+      <p>{m('landing.story.platforms.body')} {m('platform.intro')}</p>
+      <ul class="plats">{plats.map((x) => <li><b>{x.name}</b><span>{x.body}</span></li>)}</ul>
+    </div></section>
+
+    <section class="chapter" id="pro" data-ch="pro" aria-labelledby="c8"><div class="inner">
+      <h2 id="c8">{m('nav.pro')}</h2>
+      <p class="strong">{m('pro.intro')}</p>
+      <ul class="prolist"><li>{m('pro.layouts')}</li><li>{m('pro.presets')}</li><li>{m('pro.mcp')}</li></ul>
+      <div class="price"><strong>{price}</strong><span>{m('landing.pro.once')}</span></div>
+      <p>{m('landing.pro.key')}</p>
+      <p><a class="btn" href={product.payment_link}>{m('pro.buy')}</a></p>
+    </div></section>
+  </div>
+</div>
+
+<script>
+  import { boxes, CYCLE, PLATFORMS } from './story-layouts';
+
+  const story = document.querySelector<HTMLElement>('[data-story]')!;
+  const copy = JSON.parse(story.dataset.story!);
+  const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const easing = getComputedStyle(document.documentElement).getPropertyValue('--ease-expo-in-out').trim() || 'ease-in-out';
+  const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = story) => [...r.querySelectorAll<T>(s)];
+  const screen = (k: string) => story.querySelector<HTMLElement>(`[data-screen=${k}]`)!;
+  const A = { screen: screen('a'), wins: $$('[data-screen=a] .win:not(.dialog)'), dialog: story.querySelector<HTMLElement>('.dialog')!, hud: story.querySelector<HTMLElement>('.hud')! };
+  const B = { screen: screen('b'), wins: $$('[data-screen=b] .win') };
+  const caption = story.querySelector<HTMLElement>('[data-caption]')!;
+
+  type State = { layout: string; n: number; focus: number; dialog: boolean; multi: boolean; platform: string };
+  let S: State = { layout: 'tall', n: 5, focus: 0, dialog: false, multi: false, platform: 'plain' };
+
+  // FLIP: set each final box once, then animate only transform and opacity from the old box.
+  function place(m: { screen: HTMLElement; wins: HTMLElement[] }, layout: string, n: number, platform: string) {
+    const k = m.screen.getBoundingClientRect().width / m.screen.offsetWidth || 1;
+    const first = m.wins.map((el) => el.getBoundingClientRect());
+    const shown = m.wins.map((el) => el.style.opacity !== '0');
+    const next = boxes(layout, n, platform, m.wins.length);
+    m.wins.forEach((el, i) => {
+      el.getAnimations().forEach((x) => x.cancel());
+      el.style.zIndex = String(layout === 'pile' ? i + 1 : 1);
+      el.style.opacity = next[i] ? '1' : '0';
+      if (next[i]) Object.assign(el.style, next[i]);
+    });
+    if (reduce) return;
+    m.wins.forEach((el, i) => {
+      const a = first[i], z = el.getBoundingClientRect();
+      if (!next[i]) {
+        if (shown[i]) el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.9)' }], { duration: 500, easing });
+        return;
+      }
+      const from = shown[i] ? `translate(${(a.left - z.left) / k}px, ${(a.top - z.top) / k}px) scale(${a.width / z.width || 1}, ${a.height / z.height || 1})` : 'scale(.9)';
+      el.animate([{ transform: from, opacity: shown[i] ? 1 : 0, transformOrigin: '0 0' }, { transform: 'none', opacity: 1, transformOrigin: '0 0' }], { duration: 850, delay: i * 35, easing, fill: 'backwards' });
+    });
+  }
+
+  let hudTimer = 0;
+  function hud(text?: string) {
+    if (!text) return;
+    A.hud.textContent = text;
+    A.hud.classList.add('on');
+    clearTimeout(hudTimer);
+    hudTimer = window.setTimeout(() => A.hud.classList.remove('on'), 1100);
+  }
+
+  function go(next: Partial<State>, text?: string, hudText?: string) {
+    const prev = S;
+    S = { ...S, ...next };
+    if (prev.platform !== S.platform) A.screen.dataset.platform = B.screen.dataset.platform = S.platform;
+    if (prev.layout !== S.layout || prev.n !== S.n || prev.platform !== S.platform) {
+      place(A, S.layout, S.n, S.platform);
+      place(B, 'column', 3, S.platform);
+    }
+    A.wins.forEach((w, i) => w.classList.toggle('focus', i === S.focus && S.layout !== 'pile'));
+    A.dialog.classList.toggle('on', S.dialog);
+    story.classList.toggle('multi', S.multi);
+    if (text) caption.textContent = text;
+    hud(hudText);
+  }
+
+  const solo = { dialog: false, multi: false, platform: 'plain' };
+  const CH: Record<string, () => void> = {
+    problem: () => go({ ...solo, layout: 'pile', n: 5, focus: 4 }, copy.cap.problem),
+    tiling: () => go({ ...solo, layout: 'tall', n: 5, focus: 0 }, copy.cap.tiling),
+    layouts: () => go(solo),
+    shortcuts: () => go({ ...solo, layout: 'tall', n: 5 }, copy.cap.shortcuts),
+    rules: () => go({ ...solo, layout: 'tall', n: 4, dialog: true, focus: 0 }, copy.cap.rules),
+    multi: () => go({ ...solo, layout: 'tall', n: 5, multi: true, focus: 0 }, copy.cap.multi),
+    platforms: () => go({ layout: 'grid', n: 4, dialog: false, multi: false }),
+    pro: () => go({ ...solo, layout: 'spiral', n: 5, focus: 1 }, copy.cap.pro, copy.cap.hud),
+  };
+  // Long chapters scrub through steps as they scroll; `step` remembers the last one shown.
+  const step: Record<string, number> = {};
+  const keys = $$('.keys kbd'), cycle = $$('.cycle li'), plats = $$('.plats li');
+  const SCRUB: Record<string, (i: number) => void> = {
+    layouts: (i) => {
+      const k = CYCLE[i];
+      cycle.forEach((li, j) => li.classList.toggle('on', j === i));
+      go({ layout: k, n: 5, focus: 0 }, fill(copy.cap.layout, { name: copy.names[k], i: i + 1, n: copy.count }), copy.names[k]);
+    },
+    shortcuts: (i) => {
+      const key = keys[i % 4];
+      keys.forEach((x) => x.classList.toggle('on', x === key));
+      setTimeout(() => key.classList.remove('on'), 260);
+      go({ focus: i });
+    },
+    platforms: (i) => {
+      plats.forEach((li, j) => li.classList.toggle('on', j === i));
+      go({ platform: PLATFORMS[i] }, fill(copy.cap.platforms, { name: copy.plats[i] }));
+    },
+  };
+  const steps: Record<string, number> = { layouts: CYCLE.length, shortcuts: 5, platforms: PLATFORMS.length };
+
+  const chapters = $$('.chapter');
+  const rigs = story.querySelector<HTMLElement>('.rigs')!;
+  let active: HTMLElement | undefined;
+  function tick() {
+    const line = innerHeight * .55;
+    const hit = chapters.find((ch) => { const r = ch.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+    if (hit !== active) {
+      active = hit;
+      for (const k in step) delete step[k];
+      // A chapter, once reached, stays revealed: faded text would fail contrast.
+      if (hit) { hit.classList.add('on'); CH[hit.dataset.ch!](); }
+    }
+    const k = hit?.dataset.ch;
+    if (hit && k && SCRUB[k]) {
+      const r = hit.getBoundingClientRect();
+      const i = Math.min(steps[k] - 1, Math.floor(((line - r.top) / r.height) * steps[k]));
+      if (step[k] !== i) { step[k] = i; SCRUB[k](i); }
+    }
+    // The stage eases in from the hero as the story arrives.
+    if (!reduce) {
+      const p = Math.min(1, Math.max(0, (innerHeight - story.getBoundingClientRect().top) / (innerHeight * .85)));
+      rigs.style.transform = `translateY(${60 * (1 - p)}px) scale(${.86 + .14 * p})`;
+      rigs.style.opacity = String(.2 + .8 * p);
+    }
+  }
+  let queued = false;
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  tick();
+</script>
