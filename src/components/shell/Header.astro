@@ -5,6 +5,7 @@ import { PKG_URL } from '../../lib/links';
 import { landing, type NavLink } from '../../lib/routes';
 import Icon from './Icon.astro';
 import LanguageMenu from './LanguageMenu.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   locale: Locale;
@@ -32,6 +33,7 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
     </nav>
     <span class="spacer"></span>
     <slot name="actions" />
+    <ThemeToggle locale={locale} />
     <LanguageMenu locale={locale} label={languageLabel} hrefFor={hrefFor} />
     <a class="download" href={PKG_URL}>{t(locale, 'landing.download')}</a>
   </div>

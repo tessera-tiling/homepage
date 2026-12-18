@@ -7,7 +7,8 @@
    - src/assets/app/icons/app.tesseratiling.Tessera.svg  lead #12303C, glass #EEF3F6
    - brand colour: teal glass #0E93A1 darkened (light) or lightened (dark) to reach 4.5:1
    - semantic state colours and typography: the role definitions below
-   Dark theme overrides the semantic layer only (prefers-color-scheme). */
+   Each themed semantic token is light-dark(<light>, <dark>): the system picks one, and the
+   header toggle forces one through data-theme (BaseLayout sets it before paint). */
 :root {
   color-scheme: light dark;
 
@@ -94,34 +95,34 @@
   --shadow-ink-dark-2: rgb(0 0 0 / 55%);
 
   /* ---- Semantic: colour (light) ---- */
-  --color-bg: var(--paper);
-  --color-surface: var(--gray-0);
-  --color-surface-2: var(--paper-2);
-  --color-text: var(--ink);
-  --color-text-muted: var(--graphite);
-  --color-border: var(--hair);
-  --color-border-control: var(--gray-500);
-  --color-brand: var(--teal-700);
-  --color-on-brand: var(--gray-0);
-  --color-brand-hover: var(--teal-800);
+  --color-bg: light-dark(var(--paper), var(--gray-dk-950));
+  --color-surface: light-dark(var(--gray-0), var(--gray-dk-900));
+  --color-surface-2: light-dark(var(--paper-2), var(--gray-dk-800));
+  --color-text: light-dark(var(--ink), var(--gray-dk-50));
+  --color-text-muted: light-dark(var(--graphite), var(--gray-dk-300));
+  --color-border: light-dark(var(--hair), var(--gray-dk-700));
+  --color-border-control: light-dark(var(--gray-500), var(--gray-dk-500));
+  --color-brand: light-dark(var(--teal-700), var(--teal-300));
+  --color-on-brand: light-dark(var(--gray-0), var(--gray-dk-950));
+  --color-brand-hover: light-dark(var(--teal-800), var(--teal-200));
   --color-link: var(--color-brand);
-  --color-focus: var(--verdigris);
-  --color-hair: var(--hair);
-  --color-button: var(--ink);
-  --color-on-button: var(--paper);
-  --color-button-hover: var(--verdigris);
+  --color-focus: light-dark(var(--verdigris), var(--teal-300));
+  --color-hair: light-dark(var(--hair), var(--gray-dk-700));
+  --color-button: light-dark(var(--ink), var(--gray-dk-50));
+  --color-on-button: light-dark(var(--paper), var(--gray-dk-950));
+  --color-button-hover: light-dark(var(--verdigris), var(--teal-300));
   /* pieces paint drawing only, never text */
   --color-tile-1: var(--vitral-teal);
   --color-tile-2: var(--vitral-orange);
   --color-tile-3: var(--vitral-pink);
   --color-tile-4: var(--vitral-green);
-  --color-state-ok: var(--ok-700);
-  --color-state-ok-bg: var(--ok-100);
-  --color-state-mid: var(--mid-700);
-  --color-state-mid-bg: var(--mid-100);
-  --color-state-bad: var(--bad-700);
-  --color-state-bad-bg: var(--bad-100);
-  --color-stage-bg: var(--stage-900);
+  --color-state-ok: light-dark(var(--ok-700), var(--ok-300));
+  --color-state-ok-bg: light-dark(var(--ok-100), var(--ok-900));
+  --color-state-mid: light-dark(var(--mid-700), var(--mid-300));
+  --color-state-mid-bg: light-dark(var(--mid-100), var(--mid-900));
+  --color-state-bad: light-dark(var(--bad-700), var(--bad-300));
+  --color-state-bad-bg: light-dark(var(--bad-100), var(--bad-900));
+  --color-stage-bg: light-dark(var(--stage-900), var(--stage-950));
   --color-stage-chrome: var(--stage-600);
   --color-stage-caption: var(--stage-200);
   --color-scrim: var(--scrim);
@@ -168,8 +169,8 @@
   --radius-l: 20px;
   --radius-tile: 18.75%;
   /* 3/16 of the side, as in the icon */
-  --shadow-1: 0 12px 28px var(--shadow-ink-light);
-  --shadow-2: 0 30px 70px var(--shadow-ink-light-2);
+  --shadow-1: 0 12px 28px light-dark(var(--shadow-ink-light), var(--shadow-ink-dark));
+  --shadow-2: 0 30px 70px light-dark(var(--shadow-ink-light-2), var(--shadow-ink-dark-2));
   --shadow-drop: 0 12px 18px rgb(0 0 0 / 28%);
   --shell: 1200px;
   --measure: 72ch;
@@ -197,43 +198,15 @@
   --strip-plasma-bg: #eff0f1;
   --strip-plasma-fg: #232629;
   --strip-plasma-line: #c9cccf;
-  --strip-macos-bg: #f2f2f2;
-  --strip-macos-fg: #1b1b1b;
+  --strip-macos-bg: light-dark(#f2f2f2, #2b2b2b);
+  --strip-macos-fg: light-dark(#1b1b1b, #fff);
   --strip-windows-bg: #eef1f6;
   --strip-windows-fg: #1b1b1b;
   --strip-windows-line: #d5dae2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: var(--gray-dk-950);
-    --color-surface: var(--gray-dk-900);
-    --color-surface-2: var(--gray-dk-800);
-    --color-text: var(--gray-dk-50);
-    --color-text-muted: var(--gray-dk-300);
-    --color-border: var(--gray-dk-700);
-    --color-border-control: var(--gray-dk-500);
-    --color-brand: var(--teal-300);
-    --color-on-brand: var(--gray-dk-950);
-    --color-brand-hover: var(--teal-200);
-    --color-state-ok: var(--ok-300);
-    --color-state-ok-bg: var(--ok-900);
-    --color-state-mid: var(--mid-300);
-    --color-state-mid-bg: var(--mid-900);
-    --color-state-bad: var(--bad-300);
-    --color-state-bad-bg: var(--bad-900);
-    --color-stage-bg: var(--stage-950);
-    --color-focus: var(--teal-300);
-    --color-hair: var(--gray-dk-700);
-    --color-button: var(--gray-dk-50);
-    --color-on-button: var(--gray-dk-950);
-    --color-button-hover: var(--teal-300);
-    --strip-macos-bg: #2b2b2b;
-    --strip-macos-fg: #fff;
-    --shadow-1: 0 12px 28px var(--shadow-ink-dark);
-    --shadow-2: 0 30px 70px var(--shadow-ink-dark-2);
-  }
-}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
 
 /* CJK text, shared by every shell. Japanese and Chinese break at phrase boundaries (auto-phrase; ignored where unsupported), never inside a word such as 余白. */
 :lang(ja) :is(h1, h2, h3),

@@ -63,7 +63,8 @@ const token = (name: string) => tokens.match(new RegExp(`--${name}:\\s*([^;]+);`
     <Font cssVariable="--face-serif" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
     <Font cssVariable="--face-mono" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    {/* Before first paint: mark JS and apply the theme stored by ThemeToggle, so no page flashes the wrong theme. */}
+    <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
     <slot name="head" />
   </head>
   <body {...body}>

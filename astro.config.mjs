@@ -5,10 +5,10 @@ import sitemap from '@astrojs/sitemap';
 import { locales, wikiLinks } from './src/lib/wiki-links.mjs';
 
 // Code themes are built from src/styles/tokens.css so syntax colours are tokens, not a stock palette:
-// the root block is light, the prefers-color-scheme: dark block overrides the semantic layer.
+// each themed token is light-dark(<light>, <dark>), so every theme takes its half.
 const css = readFileSync(new URL('./src/styles/tokens.css', import.meta.url), 'utf8');
-const [lightCss, ...darkCss] = css.split('@media (prefers-color-scheme: dark)');
-const declarations = (text) => Object.fromEntries([...text.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const declarations = (pick) => Object.fromEntries([...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)]
+  .map((m) => [m[1], m[2].trim().replace(/light-dark\(\s*([^,]+?)\s*,\s*([^,]+?)\s*\)$/, pick)]));
 function tokenTheme(name, type, vars) {
   const resolve = (value) => {
     const ref = /^var\((--[\w-]+)\)$/.exec(value);
@@ -29,8 +29,8 @@ function tokenTheme(name, type, vars) {
     ],
   };
 }
-const lightVars = declarations(lightCss);
-const darkVars = { ...lightVars, ...declarations(darkCss.join('')) };
+const lightVars = declarations('$1');
+const darkVars = declarations('$2');
 
 export default defineConfig({
   site: 'https://tesseratiling.app',
@@ -60,7 +60,7 @@ export default defineConfig({
   markdown: {
     processor: unified({ remarkPlugins: [wikiLinks] }),
     shikiConfig: {
-      // Both themes are emitted as CSS variables; docs.css picks one with prefers-color-scheme.
+      // Both themes are emitted as CSS variables; docs.css picks one with light-dark().
       themes: { light: tokenTheme('tessera-light', 'light', lightVars), dark: tokenTheme('tessera-dark', 'dark', darkVars) },
       defaultColor: false,
       transformers: [{

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Accessibility audit: axe-core (via @axe-core/playwright) over every route in
-// scripts/audit-routes.mjs against a local preview of dist/. Fails on any
+// scripts/audit-routes.mjs, in light and dark, against a local preview of dist/. Fails on any
 // serious or critical violation, printing route and rule id. The preview server
 // is stopped in finally. Browser: system Chrome via PLAYWRIGHT_CHROME or the
 // default macOS path, launched headless; no download and no display use.
@@ -22,17 +22,20 @@ async function auditRoutes(dist, routes, out = console.log) {
   let browser;
   try {
     browser = await chromium.launch({ executablePath: CHROME, headless: true });
-    const ctx = await browser.newContext();
-    const page = await ctx.newPage();
-    for (const route of routes) {
-      const res = await page.goto(base + route, { waitUntil: 'load' });
-      if (!res || res.status() !== 200) { problems.push(`${route}: HTTP ${res ? res.status() : 'no response'}`); continue; }
-      const axe = await new AxeBuilder({ page }).analyze();
-      for (const v of axe.violations) {
-        if (A11Y_SEVERITY.includes(v.impact)) problems.push(`${route}: ${v.impact} ${v.id} (${v.nodes.length} node(s))`);
+    // Every route in both themes: contrast must hold in light and in dark.
+    for (const colorScheme of ['light', 'dark']) {
+      const ctx = await browser.newContext({ colorScheme });
+      const page = await ctx.newPage();
+      for (const route of routes) {
+        const res = await page.goto(base + route, { waitUntil: 'load' });
+        if (!res || res.status() !== 200) { problems.push(`${route} [${colorScheme}]: HTTP ${res ? res.status() : 'no response'}`); continue; }
+        const axe = await new AxeBuilder({ page }).analyze();
+        for (const v of axe.violations) {
+          if (A11Y_SEVERITY.includes(v.impact)) problems.push(`${route} [${colorScheme}]: ${v.impact} ${v.id} (${v.nodes.length} node(s))`);
+        }
       }
+      await ctx.close();
     }
-    await ctx.close();
   } finally {
     if (browser) await browser.close();
     await new Promise((r) => server.close(r));

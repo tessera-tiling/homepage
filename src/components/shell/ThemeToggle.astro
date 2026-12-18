@@ -1,0 +1,70 @@
+---
+import { t, type Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const label = t(locale, 'theme.label');
+const names = { system: t(locale, 'theme.system'), light: t(locale, 'theme.light'), dark: t(locale, 'theme.dark') };
+---
+{/* Cycles system -> the other scheme -> the system's scheme -> system. BaseLayout applies the stored choice before paint. */}
+<button class="theme-toggle" type="button" data-theme-toggle data-label={label} data-system={names.system} data-light={names.light} data-dark={names.dark} aria-label={`${label}: ${names.system}`} title={`${label}: ${names.system}`}>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <g class="system"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" /></g>
+    <g class="light"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g>
+    <g class="dark"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z" /></g>
+  </svg>
+</button>
+
+<script>
+  type Mode = 'system' | 'light' | 'dark';
+  const root = document.documentElement;
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    const show = () => {
+      const text = `${button.dataset.label}: ${button.dataset[root.dataset.theme ?? 'system']}`;
+      button.setAttribute('aria-label', text);
+      button.title = text;
+    };
+    show();
+    button.addEventListener('click', () => {
+      // The first click always changes what the visitor sees.
+      const order: Mode[] = dark.matches ? ['system', 'light', 'dark'] : ['system', 'dark', 'light'];
+      const next = order[(order.indexOf((root.dataset.theme ?? 'system') as Mode) + 1) % order.length];
+      if (next === 'system') delete root.dataset.theme;
+      else root.dataset.theme = next;
+      try {
+        if (next === 'system') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', next);
+      } catch {
+        // Storage blocked: the choice lasts for this page only.
+      }
+      show();
+      document.dispatchEvent(new CustomEvent('tessera:theme'));
+    });
+  }
+</script>
+
+<style is:global>
+  /* Global, not scoped: scoping stamps an attribute on every SVG node, which costs page weight on every page. */
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-m);
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+  .theme-toggle:hover { background: var(--color-surface-2); color: var(--color-text); }
+  .theme-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  html:not(.js) .theme-toggle { display: none; }
+  .theme-toggle svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-toggle .system path { fill: currentColor; }
+  .theme-toggle g { display: none; }
+  :root:not([data-theme]) .theme-toggle .system,
+  :root[data-theme=light] .theme-toggle .light,
+  :root[data-theme=dark] .theme-toggle .dark { display: inline; }
+</style>
