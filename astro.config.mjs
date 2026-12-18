@@ -42,7 +42,11 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'IBM Plex Mono', cssVariable: '--face-mono', weights: [400], styles: ['normal'], subsets: ['latin'], fallbacks: ['monospace'] },
   ],
   // Downloads and every package channel live on one page, pkg.tesseratiling.app; the old per-locale page forwards there.
-  redirects: Object.fromEntries(locales.map((l) => [`/${l}/download`, 'https://pkg.tesseratiling.app/'])),
+  // The bare docs folder has no page of its own; it forwards to the docs home so no listing or 404 shows there.
+  redirects: Object.fromEntries(locales.flatMap((l) => [
+    [`/${l}/download`, 'https://pkg.tesseratiling.app/'],
+    [`/${l}/docs`, `/${l}/docs/Home/`],
+  ])),
   integrations: [sitemap({
     i18n: { defaultLocale: 'en', locales: Object.fromEntries(locales.map((l) => [l, l])) },
     // The root only redirects to /en/ (its canonical); a doc page without a translation (wiki/<locale>--<page>.md) is a
