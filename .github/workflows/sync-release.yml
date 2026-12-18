@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "public/schema/${VERSION}" public/schema/latest
-          gh release download "v${VERSION}" -R tessera-tiling/tessera-tiling \
+          gh release download "${VERSION}" -R tessera-tiling/tessera-tiling \
             --pattern "tessera-${VERSION}-config.schema.json" -O "public/schema/${VERSION}/config.json"
           cp "public/schema/${VERSION}/config.json" public/schema/latest/config.json
           jq -e '."$id" == "https://tesseratiling.app/schema/latest/config.json"' public/schema/latest/config.json

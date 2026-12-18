@@ -50,6 +50,11 @@ async function main() {
     await toggle.click();
     expect((await toggle.getAttribute('aria-expanded')) === 'true', 'toggle click did not set aria-expanded=true');
     expect(await page.locator('#site-nav').getAttribute('data-open') !== null, 'nav panel not opened');
+    // Audit the settled page, as audit-a11y.mjs does: hero words fade in after load, so on a slow runner
+    // axe would sample mid-fade contrast. Infinite animations are not awaited.
+    await page.evaluate(() => Promise.all(document.getAnimations()
+      .filter((a) => a.effect && a.effect.getComputedTiming().endTime !== Infinity)
+      .map((a) => a.finished.catch(() => {}))));
     const axe = await new AxeBuilder({ page }).analyze();
     const bad = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.length === 0, `axe serious/critical on open panel: ${bad.map((v) => v.id).join(', ')}`);
