@@ -29,9 +29,20 @@ async function auditRoutes(dist, routes, out = console.log) {
       for (const route of routes) {
         const res = await page.goto(base + route, { waitUntil: 'load' });
         if (!res || res.status() !== 200) { problems.push(`${route} [${colorScheme}]: HTTP ${res ? res.status() : 'no response'}`); continue; }
+        // Audit the settled page: mid-fade text (hero words animate in after load) has transient
+        // contrast, and when axe samples it depends on runner speed. Infinite animations are not awaited.
+        await page.evaluate(() => Promise.all(document.getAnimations()
+          .filter((a) => a.effect && a.effect.getComputedTiming().endTime !== Infinity)
+          .map((a) => a.finished.catch(() => {}))));
         const axe = await new AxeBuilder({ page }).analyze();
         for (const v of axe.violations) {
-          if (A11Y_SEVERITY.includes(v.impact)) problems.push(`${route} [${colorScheme}]: ${v.impact} ${v.id} (${v.nodes.length} node(s))`);
+          if (!A11Y_SEVERITY.includes(v.impact)) continue;
+          problems.push(`${route} [${colorScheme}]: ${v.impact} ${v.id} (${v.nodes.length} node(s))`);
+          // Node detail (selector, colours, ratio for contrast) so a CI-only failure is diagnosable from the log.
+          for (const n of v.nodes) {
+            const d = n.any.find((c) => c.data && c.data.contrastRatio !== undefined)?.data;
+            out(`  node ${n.target.join(' ')}${d ? `: fg ${d.fgColor} bg ${d.bgColor} ratio ${d.contrastRatio} (need ${d.expectedContrastRatio})` : ''}`);
+          }
         }
       }
       await ctx.close();
