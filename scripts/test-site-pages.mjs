@@ -63,6 +63,20 @@ expect(jobs.deploy?.environment?.name === 'github-pages', 'deploy lacks environm
 const deploySteps = (jobs.deploy?.steps ?? []).map((s) => s.name ?? '');
 expect(/verify|sha|moved/i.test(deploySteps[0] ?? ''), `SHA guard is not the first deploy step (got "${deploySteps[0]}")`);
 
+// --- wiki redeploy: schedule, gate, marker, serial deploys ---------------
+const on = wf.on ?? {};
+for (const ev of ['push', 'pull_request', 'workflow_dispatch', 'schedule']) expect(ev in on, `workflow lacks trigger: ${ev}`);
+expect(Array.isArray(on.schedule) && on.schedule.some((s) => s.cron), 'schedule trigger has no cron');
+const gateRuns = (jobs.gate?.steps ?? []).map((s) => String(s.run ?? '')).join('\n');
+expect(gateRuns.includes('scripts/wiki-changed.mjs'), 'gate job does not run scripts/wiki-changed.mjs');
+expect(String(jobs.gate?.outputs?.changed ?? '').includes('outputs.changed'), 'gate job does not export changed');
+expect(jobs.build?.needs === 'gate' || jobs.build?.needs?.includes?.('gate'), 'build does not need gate');
+expect(/needs\.gate\.outputs\.changed\s*==\s*'true'/.test(String(jobs.build?.if ?? '')), 'build does not run only when the gate says changed');
+const markerIdx = (jobs.build?.steps ?? []).findIndex((s) => String(s.run ?? '').includes('dist/wiki-sha.txt'));
+expect(markerIdx >= 0 && markerIdx < (jobs.build?.steps ?? []).indexOf(uploadStep), 'build does not write dist/wiki-sha.txt before the upload');
+expect(!wf.concurrency, 'workflow-level concurrency lets a poll replace a pending push run');
+expect(jobs.deploy?.concurrency?.group === 'tessera-pages' && jobs.deploy?.concurrency?.['cancel-in-progress'] === false, 'deploy lacks serial concurrency group tessera-pages');
+
 // --- only deploy holds write permissions --------------------------------
 for (const [name, job] of Object.entries(jobs)) {
   if (name === 'deploy') continue;
