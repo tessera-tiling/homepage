@@ -204,7 +204,7 @@
       "label": "landing.compare.row.layouts",
       "cells": {
         "tessera": {
-          "value": "18",
+          "value": "20",
           "claim": "A-02"
         },
         "amethyst": {
