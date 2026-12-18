@@ -294,5 +294,20 @@
   "problem.power.title": "이미 타일링 창 관리자를 쓰고 있나요?",
   "problem.power.body": "i3와 Sway는 창 관리자를 대체합니다. Amethyst는 macOS에서만, komorebi는 Windows에서만 동작합니다. Tessera는 데스크톱의 창 관리자를 패널, 테마, 창 규칙과 함께 그대로 둡니다. Tessera는 그 창 관리자에게 각 창을 둘 위치를 알려 줍니다.",
   "problem.power.free": "기본 타일링은 모든 플랫폼에서 무료입니다. Tessera Pro는 JavaScript 사용자 지정 레이아웃, 레이아웃 프리셋, AI 도우미용 MCP 서버를 더합니다. MCP는 Linux와 macOS에서만 쓸 수 있습니다.",
-  "problem.power.snap": "같은 앱, 같은 레이아웃, 같은 YAML 설정이 Linux, macOS, Windows에서 동작합니다. 시스템의 기본 스냅 기능은 끌어 놓은 창 하나를 배치합니다. Tessera는 창이 열리거나 닫힐 때마다 모든 창을 다시 배치합니다."
+  "problem.power.snap": "같은 앱, 같은 레이아웃, 같은 YAML 설정이 Linux, macOS, Windows에서 동작합니다. 시스템의 기본 스냅 기능은 끌어 놓은 창 하나를 배치합니다. Tessera는 창이 열리거나 닫힐 때마다 모든 창을 다시 배치합니다.",
+  "landing.hint": "스크롤하면 데스크톱이 스스로 정리되는 모습을 볼 수 있습니다",
+  "landing.story.multi.title": "모니터마다 자체 레이아웃을 유지합니다",
+  "landing.story.platforms.title": "데스크톱은 그대로",
+  "landing.story.platforms.body": "Tessera는 데스크톱의 창 관리자를 패널, 테마, 창 규칙과 함께 그대로 유지합니다.",
+  "landing.story.cap.problem": "열린 자리에 쌓인 창 다섯 개.",
+  "landing.story.cap.tiling": "같은 창 다섯 개를 {layout} 레이아웃으로.",
+  "landing.story.cap.layout": "{name}. 기본 제공 레이아웃 {n}개 중 {i}번째.",
+  "landing.story.cap.shortcuts": "키보드로 포커스가 창에서 창으로 옮겨 갑니다.",
+  "landing.story.cap.rules": "작은 대화 상자는 떠 있고, 타일은 그대로 있습니다.",
+  "landing.story.cap.multi": "한 모니터에는 {a}, 다른 모니터에는 {b}.",
+  "landing.story.cap.platforms": "같은 레이아웃, {name} 패널 아래에서.",
+  "landing.story.cap.pro": "JavaScript로 작성한 사용자 정의 레이아웃.",
+  "landing.pro.once": "일회 결제",
+  "landing.pro.key": "키는 만료되지 않습니다. 동시에 최대 세 대의 기기에서 활성화할 수 있습니다.",
+  "landing.compare.tool": "도구"
 }

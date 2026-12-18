@@ -294,5 +294,20 @@
   "problem.power.title": "タイル型ウィンドウマネージャーをすでに使っていますか?",
   "problem.power.body": "i3 と Sway はウィンドウマネージャーを置き換えます。Amethyst は macOS でのみ、komorebi は Windows でのみ動きます。Tessera はデスクトップのウィンドウマネージャーを、パネル、テーマ、ウィンドウルールとともにそのまま使います。Tessera はそのウィンドウマネージャーに、各ウィンドウを置く場所を伝えます。",
   "problem.power.free": "基本のタイリングはすべてのプラットフォームで無料です。Tessera Pro では、JavaScript のカスタムレイアウト、レイアウトのプリセット、AI アシスタント向け MCP サーバーが加わります。MCP は Linux と macOS でのみ使えます。",
-  "problem.power.snap": "同じアプリ、同じレイアウト、同じ YAML 設定が Linux、macOS、Windows で動きます。システム標準のスナップ機能は、ドラッグしたウィンドウを 1 つ配置します。Tessera は、ウィンドウが開くたび、閉じるたびに、すべてのウィンドウを並べ直します。"
+  "problem.power.snap": "同じアプリ、同じレイアウト、同じ YAML 設定が Linux、macOS、Windows で動きます。システム標準のスナップ機能は、ドラッグしたウィンドウを 1 つ配置します。Tessera は、ウィンドウが開くたび、閉じるたびに、すべてのウィンドウを並べ直します。",
+  "landing.hint": "スクロールすると、デスクトップがひとりでに整います",
+  "landing.story.multi.title": "モニターごとに独自のレイアウトを保持",
+  "landing.story.platforms.title": "いつものデスクトップのまま",
+  "landing.story.platforms.body": "Tessera はデスクトップのウィンドウマネージャーを、パネル、テーマ、ウィンドウルールごとそのまま使います。",
+  "landing.story.cap.problem": "開いた場所に重なった5つのウィンドウ。",
+  "landing.story.cap.tiling": "同じ5つのウィンドウを{layout}レイアウトで。",
+  "landing.story.cap.layout": "{name}。{n} 種類の組み込みレイアウトのうち {i} 番目。",
+  "landing.story.cap.shortcuts": "キーボードで、フォーカスがウィンドウからウィンドウへ移ります。",
+  "landing.story.cap.rules": "小さなダイアログはフローティング。タイルはそのまま。",
+  "landing.story.cap.multi": "一方のモニターは{a}、もう一方は{b}。",
+  "landing.story.cap.platforms": "同じレイアウトを {name} のパネルの下で。",
+  "landing.story.cap.pro": "JavaScript で書いたカスタムレイアウト。",
+  "landing.pro.once": "1回払い",
+  "landing.pro.key": "キーに有効期限はありません。同時に最大3台のデバイスで有効化できます。",
+  "landing.compare.tool": "ツール"
 }

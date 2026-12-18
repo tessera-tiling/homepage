@@ -294,5 +294,20 @@
   "problem.power.title": "Você já usa um gerenciador de janelas em mosaico?",
   "problem.power.body": "O i3 e o Sway substituem o seu gerenciador de janelas. O Amethyst roda só no macOS, e o komorebi roda só no Windows. O Tessera mantém o gerenciador de janelas da sua área de trabalho, com o painel, o tema e as regras de janela. O Tessera diz a esse gerenciador de janelas onde colocar cada janela.",
   "problem.power.free": "O tiling básico é gratuito em todas as plataformas. O Tessera Pro adiciona layouts personalizados em JavaScript, predefinições de layout e um servidor MCP para assistentes de IA. O MCP está disponível só no Linux e no macOS.",
-  "problem.power.snap": "O mesmo app, os mesmos layouts e a mesma configuração YAML funcionam no Linux, no macOS e no Windows. O encaixe nativo (snap) do seu sistema posiciona uma janela quando você a arrasta. O Tessera reorganiza todas as janelas sempre que uma janela abre ou fecha."
+  "problem.power.snap": "O mesmo app, os mesmos layouts e a mesma configuração YAML funcionam no Linux, no macOS e no Windows. O encaixe nativo (snap) do seu sistema posiciona uma janela quando você a arrasta. O Tessera reorganiza todas as janelas sempre que uma janela abre ou fecha.",
+  "landing.hint": "Role a página e veja uma área de trabalho se arrumar sozinha",
+  "landing.story.multi.title": "Cada monitor mantém o próprio layout",
+  "landing.story.platforms.title": "Sua área de trabalho, intacta",
+  "landing.story.platforms.body": "O Tessera mantém o gerenciador de janelas da sua área de trabalho, com o painel, o tema e as regras de janela.",
+  "landing.story.cap.problem": "Cinco janelas, empilhadas onde abriram.",
+  "landing.story.cap.tiling": "As mesmas cinco janelas no layout {layout}.",
+  "landing.story.cap.layout": "{name}. {i} dos {n} layouts incluídos.",
+  "landing.story.cap.shortcuts": "O foco passa de janela em janela, pelo teclado.",
+  "landing.story.cap.rules": "Uma pequena caixa de diálogo flutua. Os blocos ficam no lugar.",
+  "landing.story.cap.multi": "{a} em um monitor, {b} no outro.",
+  "landing.story.cap.platforms": "O mesmo layout, sob o painel do {name}.",
+  "landing.story.cap.pro": "Um layout personalizado, escrito em JavaScript.",
+  "landing.pro.once": "pagamento único",
+  "landing.pro.key": "A chave não expira. Ative-a em até três dispositivos ao mesmo tempo.",
+  "landing.compare.tool": "Ferramenta"
 }

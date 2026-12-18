@@ -294,5 +294,20 @@
   "problem.power.title": "Nutzen Sie schon einen Tiling-Fenstermanager?",
   "problem.power.body": "i3 und Sway ersetzen Ihren Fenstermanager. Amethyst läuft nur unter macOS, und komorebi läuft nur unter Windows. Tessera behält den Fenstermanager Ihres Desktops mit seinem Panel, seinem Theme und seinen Fensterregeln. Tessera teilt diesem Fenstermanager mit, wohin jedes Fenster gehört.",
   "problem.power.free": "Das grundlegende Tiling ist auf allen Plattformen kostenlos. Tessera Pro ergänzt eigene JavaScript-Layouts, Voreinstellungen für Layouts und einen MCP-Server für KI-Assistenten. MCP gibt es nur unter Linux und macOS.",
-  "problem.power.snap": "Dieselbe App, dieselben Layouts und dieselbe YAML-Konfiguration funktionieren unter Linux, macOS und Windows. Die eingebaute Andock-Funktion Ihres Systems platziert ein Fenster, wenn Sie es ziehen. Tessera ordnet alle Fenster neu an, sobald ein Fenster geöffnet oder geschlossen wird."
+  "problem.power.snap": "Dieselbe App, dieselben Layouts und dieselbe YAML-Konfiguration funktionieren unter Linux, macOS und Windows. Die eingebaute Andock-Funktion Ihres Systems platziert ein Fenster, wenn Sie es ziehen. Tessera ordnet alle Fenster neu an, sobald ein Fenster geöffnet oder geschlossen wird.",
+  "landing.hint": "Scrollen Sie und sehen Sie, wie sich ein Desktop selbst ordnet",
+  "landing.story.multi.title": "Jeder Monitor behält sein eigenes Layout",
+  "landing.story.platforms.title": "Ihr Desktop bleibt, wie er ist",
+  "landing.story.platforms.body": "Tessera behält den Fenstermanager Ihres Desktops, mit seiner Leiste, seinem Thema und seinen Fensterregeln.",
+  "landing.story.cap.problem": "Fünf Fenster, gestapelt, wo sie sich geöffnet haben.",
+  "landing.story.cap.tiling": "Dieselben fünf Fenster im Layout {layout}.",
+  "landing.story.cap.layout": "{name}. {i} von {n} integrierten Layouts.",
+  "landing.story.cap.shortcuts": "Der Fokus wandert per Tastatur von Fenster zu Fenster.",
+  "landing.story.cap.rules": "Ein kleiner Dialog schwebt. Die Kacheln bleiben, wo sie sind.",
+  "landing.story.cap.multi": "{a} auf einem Monitor, {b} auf dem anderen.",
+  "landing.story.cap.platforms": "Dasselbe Layout, unter der Leiste von {name}.",
+  "landing.story.cap.pro": "Ein eigenes Layout, in JavaScript geschrieben.",
+  "landing.pro.once": "einmalige Zahlung",
+  "landing.pro.key": "Der Schlüssel läuft nicht ab. Aktivieren Sie ihn auf bis zu drei Geräten gleichzeitig.",
+  "landing.compare.tool": "Werkzeug"
 }

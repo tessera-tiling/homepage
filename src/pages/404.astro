@@ -1,5 +1,6 @@
 ---
 import '../styles/tokens.css';
+import '../styles/page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/shell/Header.astro';
 import Footer from '../components/shell/Footer.astro';
@@ -66,9 +67,3 @@ const en = shells.find((s) => s.locale === 'en')!;
   </script>
 </BaseLayout>
 
-<style is:global>
-  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); line-height: 1.5; }
-  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; }
-  main h1 { text-wrap: balance; }
-  main a { color: var(--color-link); }
-</style>

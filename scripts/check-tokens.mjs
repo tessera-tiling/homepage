@@ -204,10 +204,8 @@ function selfTest() {
       fixture('ease', { css: 'p { transition: all .2s cubic-bezier(.2,0,0,1); }\n' }),
       ['cubic-bezier'],
     );
-    const lowContrast = readFileSync(join(here, '..', TOKENS), 'utf8').replace(
-      '--gray-900: #17222d;',
-      '--gray-900: #6b7c8c;',
-    );
+    // First --color-text declaration is the light one; a pale grey fails 4.5 on any light background.
+    const lowContrast = readFileSync(join(here, '..', TOKENS), 'utf8').replace(/--color-text:[^;]+;/, '--color-text: #9aa5b1;');
     expectFail(
       'failing text pair reports pair, theme and ratio',
       fixture('ratio', { tokens: lowContrast }),

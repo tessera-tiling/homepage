@@ -294,5 +294,20 @@
   "problem.power.title": "¿Ya usas un gestor de ventanas en mosaico?",
   "problem.power.body": "i3 y Sway reemplazan tu gestor de ventanas. Amethyst solo funciona en macOS, y komorebi solo funciona en Windows. Tessera conserva el gestor de ventanas de tu escritorio, con su panel, su tema y sus reglas de ventanas. Tessera le indica a ese gestor de ventanas dónde poner cada ventana.",
   "problem.power.free": "El tiling básico es gratuito en todas las plataformas. Tessera Pro añade diseños personalizados en JavaScript, ajustes predefinidos de diseño y un servidor MCP para asistentes de IA. MCP solo está disponible en Linux y macOS.",
-  "problem.power.snap": "La misma app, los mismos diseños y la misma configuración YAML funcionan en Linux, macOS y Windows. El ajuste integrado (snap) de tu sistema coloca una ventana cuando la arrastras. Tessera reorganiza todas las ventanas cada vez que una ventana se abre o se cierra."
+  "problem.power.snap": "La misma app, los mismos diseños y la misma configuración YAML funcionan en Linux, macOS y Windows. El ajuste integrado (snap) de tu sistema coloca una ventana cuando la arrastras. Tessera reorganiza todas las ventanas cada vez que una ventana se abre o se cierra.",
+  "landing.hint": "Desplázate para ver cómo un escritorio se ordena solo",
+  "landing.story.multi.title": "Cada monitor conserva su propia disposición",
+  "landing.story.platforms.title": "Tu escritorio, tal cual",
+  "landing.story.platforms.body": "Tessera conserva el gestor de ventanas de tu escritorio, con su panel, su tema y sus reglas de ventanas.",
+  "landing.story.cap.problem": "Cinco ventanas, apiladas donde se abrieron.",
+  "landing.story.cap.tiling": "Las mismas cinco ventanas con la disposición {layout}.",
+  "landing.story.cap.layout": "{name}. {i} de las {n} disposiciones incluidas.",
+  "landing.story.cap.shortcuts": "El foco pasa de ventana en ventana, desde el teclado.",
+  "landing.story.cap.rules": "Un pequeño diálogo flota. Los mosaicos se quedan en su sitio.",
+  "landing.story.cap.multi": "{a} en un monitor, {b} en el otro.",
+  "landing.story.cap.platforms": "La misma disposición, bajo el panel de {name}.",
+  "landing.story.cap.pro": "Una disposición personalizada, escrita en JavaScript.",
+  "landing.pro.once": "pago único",
+  "landing.pro.key": "La clave no caduca. Actívala en hasta tres dispositivos a la vez.",
+  "landing.compare.tool": "Herramienta"
 }

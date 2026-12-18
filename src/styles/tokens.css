@@ -19,6 +19,27 @@
   --vitral-lead: #12303c;
   --vitral-glass: #eef3f6;
 
+  /* ---- Global: editorial page (redesign-homepage-product-page): porcelain paper, slate ink ---- */
+  --paper: #f3f5f6;
+  --paper-2: #e8ecee;
+  --ink: #1b2430;
+  --graphite: #5a6472;
+  --verdigris: #0c7e8a;
+  --hair: rgb(27 36 48 / 14%);
+  --hair-strong: rgb(27 36 48 / 30%);
+  --shadow-ink: rgb(27 36 48 / 38%);
+  /* the drawn monitor on the landing */
+  --monitor: #fcfdfd;
+  --screen-1: #eef2f4;
+  --screen-2: #e1e8ec;
+  --term-bg: #1b2430;
+  --term-bar: #222d3b;
+  --term-line: #3e5266;
+  --term-ok: #50b37a;
+  --term-text: #9fb0c2;
+  --panel-light: rgb(255 255 255 / 60%);
+  --panel-xfce: #e9edf0;
+
   /* ---- Global: brand teal ---- */
   --teal-800: #095e67;
   --teal-700: #0b747f;
@@ -73,18 +94,22 @@
   --shadow-ink-dark-2: rgb(0 0 0 / 55%);
 
   /* ---- Semantic: colour (light) ---- */
-  --color-bg: var(--gray-50);
+  --color-bg: var(--paper);
   --color-surface: var(--gray-0);
-  --color-surface-2: var(--gray-100);
-  --color-text: var(--gray-900);
-  --color-text-muted: var(--gray-600);
-  --color-border: var(--gray-200);
+  --color-surface-2: var(--paper-2);
+  --color-text: var(--ink);
+  --color-text-muted: var(--graphite);
+  --color-border: var(--hair);
   --color-border-control: var(--gray-500);
   --color-brand: var(--teal-700);
   --color-on-brand: var(--gray-0);
   --color-brand-hover: var(--teal-800);
   --color-link: var(--color-brand);
-  --color-focus: var(--color-brand);
+  --color-focus: var(--verdigris);
+  --color-hair: var(--hair);
+  --color-button: var(--ink);
+  --color-on-button: var(--paper);
+  --color-button-hover: var(--verdigris);
   /* pieces paint drawing only, never text */
   --color-tile-1: var(--vitral-teal);
   --color-tile-2: var(--vitral-orange);
@@ -106,8 +131,12 @@
   --color-glass-4: var(--white-85);
 
   /* ---- Semantic: type ---- */
-  --font-sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Cantarell, Roboto, "Noto Sans", "Noto Sans CJK SC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Self-hosted faces from astro.config.mjs `fonts` (--face-*); system fonts cover scripts they lack (CJK, Cyrillic). */
+  --font-sans: var(--face-sans, "Bricolage Grotesque"), "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Cantarell, Roboto, "Noto Sans", "Noto Sans CJK SC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--face-serif, "Instrument Serif"), Georgia, "Noto Serif", "Noto Serif CJK SC", "Times New Roman", serif;
+  --font-mono: var(--face-mono, "IBM Plex Mono"), ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+  --weight-serif: 400;
+  --tracking-serif: -.02em;
   --text-xs: .75rem;
   --text-sm: .875rem;
   --text-base: 1rem;
@@ -156,6 +185,9 @@
   --dur-base: .2s;
   --dur-layout: .9s;
   --ease: cubic-bezier(.2, 0, 0, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-expo-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-expo-in-out: cubic-bezier(.87, 0, .13, 1);
 
   /* ---- Global: system bars drawn by ProfileStrip (macOS follows the site theme; other host bars stay fixed) ---- */
   --strip-xfce-bg: #3b3e3f;
@@ -191,6 +223,11 @@
     --color-state-bad: var(--bad-300);
     --color-state-bad-bg: var(--bad-900);
     --color-stage-bg: var(--stage-950);
+    --color-focus: var(--teal-300);
+    --color-hair: var(--gray-dk-700);
+    --color-button: var(--gray-dk-50);
+    --color-on-button: var(--gray-dk-950);
+    --color-button-hover: var(--teal-300);
     --strip-macos-bg: #2b2b2b;
     --strip-macos-fg: #fff;
     --shadow-1: 0 12px 28px var(--shadow-ink-dark);

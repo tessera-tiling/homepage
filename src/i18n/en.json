@@ -294,5 +294,20 @@
   "problem.power.title": "Do you already use a tiling window manager?",
   "problem.power.body": "i3 and Sway replace your window manager. Amethyst runs only on macOS, and komorebi runs only on Windows. Tessera keeps the window manager of your desktop, with its panel, theme and window rules. Tessera tells that window manager where to put each window.",
   "problem.power.free": "Core tiling is free on all platforms. Tessera Pro adds custom JavaScript layouts, layout presets and an MCP server for AI assistants. MCP is available only on Linux and macOS.",
-  "problem.power.snap": "The same app, layouts and YAML configuration work on Linux, macOS and Windows. The built-in snap feature of your system places one window when you drag it. Tessera arranges all windows again each time a window opens or closes."
+  "problem.power.snap": "The same app, layouts and YAML configuration work on Linux, macOS and Windows. The built-in snap feature of your system places one window when you drag it. Tessera arranges all windows again each time a window opens or closes.",
+  "landing.hint": "Scroll to watch one desktop tidy itself",
+  "landing.story.multi.title": "Every monitor keeps its own layout",
+  "landing.story.platforms.title": "Your desktop, kept",
+  "landing.story.platforms.body": "Tessera keeps the window manager of your desktop, with its panel, theme and window rules.",
+  "landing.story.cap.problem": "Five windows, piled where they opened.",
+  "landing.story.cap.tiling": "The same five windows in the {layout} layout.",
+  "landing.story.cap.layout": "{name}. {i} of the {n} built-in layouts.",
+  "landing.story.cap.shortcuts": "Focus moves from window to window, from the keyboard.",
+  "landing.story.cap.rules": "A small dialog floats. The tiles stay put.",
+  "landing.story.cap.multi": "{a} on one monitor, {b} on the other.",
+  "landing.story.cap.platforms": "The same layout, under the {name} panel.",
+  "landing.story.cap.pro": "A custom layout, written in JavaScript.",
+  "landing.pro.once": "one payment",
+  "landing.pro.key": "The key does not expire. Activate it on up to three devices at a time.",
+  "landing.compare.tool": "Tool"
 }
