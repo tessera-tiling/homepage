@@ -15,7 +15,7 @@ const NAMES = ['Tessera Pro', 'Tessera', 'GitHub', 'GNOME', 'KDE Plasma', 'macOS
 const COGNATES = {
   'pt-BR': ['nav.layouts', 'docs.menu', 'gallery.count'],
   fr: ['nav.docs', 'nav.install', 'nav.config', 'docs.menu', 'docs.important', 'docs.guides', 'docs.note'],
-  de: ['nav.install', 'nav.layouts'],
+  de: ['nav.install', 'nav.layouts', 'theme.system'],
   it: ['nav.home', 'docs.menu'],
 };
 

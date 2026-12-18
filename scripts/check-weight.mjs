@@ -18,8 +18,9 @@ export const BASELINE = {
   'en/index.html': 22700,
   'pt-BR/index.html': 23185,
   'license/index.html': 8771, // Approved activation and privacy terms, plus the self-hosted editorial @font-face CSS (redesign-site).
-  'en/docs/user-guide/index.html': 11889,
-  'pt-BR/docs/user-guide/index.html': 12095,
+  // Re-measured 2026-12-18 on branch site-themes: the light/dark theme toggle in the header of every page.
+  'en/docs/user-guide/index.html': 13488,
+  'pt-BR/docs/user-guide/index.html': 13780,
 };
 
 export function budgetOf(baseline) {

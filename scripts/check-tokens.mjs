@@ -73,20 +73,15 @@ export function scanLiterals(root) {
   return findings;
 }
 
-// Parses `--name: value;` declarations. Dark declarations override light ones.
+// Parses `--name: value;` declarations; light-dark(<light>, <dark>) yields one value per theme.
+const LIGHT_DARK = /light-dark\(\s*((?:[^,()]|\([^()]*\))+?)\s*,\s*((?:[^,()]|\([^()]*\))+?)\s*\)/g;
 function parseTokens(text) {
-  const clean = stripComments(text);
-  const split = clean.indexOf('@media (prefers-color-scheme: dark)');
-  const light = clean.slice(0, split < 0 ? clean.length : split);
-  const dark = split < 0 ? '' : clean.slice(split);
-  const decl = (block) => {
+  const decl = (pick) => {
     const map = new Map();
-    for (const m of block.matchAll(/--([a-z0-9-]+)\s*:\s*([^;]+);/g)) map.set(m[1], m[2].trim());
+    for (const m of stripComments(text).matchAll(/--([a-z0-9-]+)\s*:\s*([^;]+);/g)) map.set(m[1], m[2].trim().replace(LIGHT_DARK, pick));
     return map;
   };
-  const lightMap = decl(light);
-  const darkMap = new Map([...lightMap, ...decl(dark)]);
-  return { light: lightMap, dark: darkMap };
+  return { light: decl('$1'), dark: decl('$2') };
 }
 
 function resolveColour(name, map, depth = 0) {
@@ -210,6 +205,12 @@ function selfTest() {
       'failing text pair reports pair, theme and ratio',
       fixture('ratio', { tokens: lowContrast }),
       ['pair color-text on color-bg [light]', 'ratio'],
+    );
+    const darkLow = readFileSync(join(here, '..', TOKENS), 'utf8').replace(/--color-text:[^;]+;/, '--color-text: light-dark(var(--ink), #2e3e4d);');
+    expectFail(
+      'failing dark half of light-dark() reports the dark theme',
+      fixture('dark-ratio', { tokens: darkLow }),
+      ['pair color-text on color-bg [dark]', 'ratio'],
     );
     const missing = readFileSync(join(here, '..', TOKENS), 'utf8').replace(/--color-on-brand:[^;]+;/, '');
     expectFail(

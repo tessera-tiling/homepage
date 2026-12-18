@@ -579,23 +579,11 @@ kbd {
 /* ---- Code ------------------------------------------------------------------------------ */
 .astro-code,
 .astro-code span {
-  color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+  background-color: light-dark(var(--shiki-light-bg), var(--shiki-dark-bg));
   font-style: var(--shiki-light-font-style);
   font-weight: var(--shiki-light-font-weight);
   text-decoration: var(--shiki-light-text-decoration);
-}
-
-@media (prefers-color-scheme: dark) {
-
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg);
-    font-style: var(--shiki-dark-font-style);
-    font-weight: var(--shiki-dark-font-weight);
-    text-decoration: var(--shiki-dark-text-decoration);
-  }
 }
 
 .astro-code span {
@@ -625,13 +613,7 @@ kbd {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-m);
   overflow: hidden;
-  background: var(--shiki-light-bg, var(--color-surface));
-}
-
-@media (prefers-color-scheme: dark) {
-  .code-block {
-    background: var(--shiki-dark-bg, var(--color-surface));
-  }
+  background: light-dark(var(--shiki-light-bg, var(--color-surface)), var(--shiki-dark-bg, var(--color-surface)));
 }
 
 .code-block pre {
@@ -688,7 +670,7 @@ kbd {
   border: 1px solid color-mix(in srgb, var(--c) 35%, var(--color-border));
   border-left: 4px solid var(--c);
   border-radius: var(--radius-m);
-  background: color-mix(in srgb, var(--c) 8%, var(--color-surface));
+  background: light-dark(color-mix(in srgb, var(--c) 8%, var(--color-surface)), color-mix(in srgb, var(--c) 12%, var(--color-surface)));
   color: var(--color-text);
   font-style: normal;
 }
@@ -702,7 +684,7 @@ kbd {
   align-items: center;
   gap: .5rem;
   margin: 0 0 .45rem;
-  color: color-mix(in srgb, var(--c) 72%, var(--color-text));
+  color: light-dark(color-mix(in srgb, var(--c) 72%, var(--color-text)), color-mix(in srgb, var(--c) 65%, var(--color-text)));
   font-weight: 750;
   font-size: .92rem;
   letter-spacing: .01em;
@@ -744,16 +726,6 @@ kbd {
   --c: var(--color-state-bad);
   --label: var(--label-caution);
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2h8l6 6v8l-6 6H8l-6-6V8l6-6Zm3 5v6h2V7h-2Zm0 8v2h2v-2h-2Z'/%3E%3C/svg%3E");
-}
-
-@media (prefers-color-scheme: dark) {
-  .callout {
-    background: color-mix(in srgb, var(--c) 12%, var(--color-surface));
-  }
-
-  .callout-title {
-    color: color-mix(in srgb, var(--c) 65%, var(--color-text));
-  }
 }
 
 /* ---- Layout cards (images/layouts/*.svg) ----------------------------------------------- */
@@ -1263,12 +1235,9 @@ kbd {
   border: 1px solid color-mix(in srgb, var(--color-brand) 35%, var(--color-border));
   border-left: 4px solid var(--color-brand);
   border-radius: var(--radius-m);
-  background: color-mix(in srgb, var(--color-brand) 8%, var(--color-surface));
+  background: light-dark(color-mix(in srgb, var(--color-brand) 8%, var(--color-surface)), color-mix(in srgb, var(--color-brand) 12%, var(--color-surface)));
   color: var(--color-text);
   font-size: .92rem;
-}
-@media (prefers-color-scheme: dark) {
-  .docs-note { background: color-mix(in srgb, var(--color-brand) 12%, var(--color-surface)); }
 }
 
 /* ---- Mermaid diagrams ------------------------------------------------ */

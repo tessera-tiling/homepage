@@ -69,7 +69,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 .plats li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .65rem 0; border-top: 1px solid var(--color-hair); color: var(--color-text-muted); transition: color .3s }
 .plats li b { font-weight: 600 }
 .plats li.on { color: var(--color-text) }
-.plats li.on b { box-shadow: inset 0 -.35em 0 var(--tile-mist-1) }
+.plats li.on b { box-shadow: inset 0 -.35em 0 color-mix(in srgb, var(--color-tile-1) 16%, var(--color-surface)) }
 .keys { display: flex; gap: .6rem; margin-top: 1.6rem }
 .keys kbd { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; min-width: 4.2rem; text-align: center; padding: .9rem .6rem .7rem; border-radius: 12px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-hair); box-shadow: 0 3px 0 var(--color-hair); transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-base), color var(--dur-base) }
 .keys kbd.on { transform: translateY(3px); box-shadow: none; background: var(--color-button); color: var(--color-on-button) }

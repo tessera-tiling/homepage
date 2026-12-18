@@ -109,24 +109,30 @@ if (mermaidBlocks.length > 0) {
     const renderAll = () => {
       renderQueue = renderQueue.then(async () => {
         const cycle = ++renderCycle;
-        const styles = getComputedStyle(document.documentElement);
-        const token = (name: string) => styles.getPropertyValue(name).trim();
+        // Colour tokens are light-dark() pairs: a probe resolves them to the colour in use.
+        const probe = document.body.appendChild(document.createElement('i'));
+        const token = (name: string) => {
+          probe.style.color = `var(${name})`;
+          return getComputedStyle(probe).color;
+        };
+        const isDark = (document.documentElement.dataset.theme ?? (darkQuery.matches ? 'dark' : 'light')) === 'dark';
         const surface = token('--color-surface');
         const surface2 = token('--color-surface-2');
         const text = token('--color-text');
         const textMuted = token('--color-text-muted');
         const border = token('--color-border');
         const brand = token('--color-brand');
-        const fontSans = token('--font-sans');
+        const fontSans = getComputedStyle(document.documentElement).getPropertyValue('--font-sans').trim();
+        probe.remove();
 
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
           suppressErrorRendering: true,
           theme: 'base',
-          darkMode: darkQuery.matches,
+          darkMode: isDark,
           themeVariables: {
-            darkMode: darkQuery.matches,
+            darkMode: isDark,
             background: surface,
             primaryColor: surface,
             primaryTextColor: text,
@@ -172,6 +178,7 @@ if (mermaidBlocks.length > 0) {
 
     await renderAll();
     darkQuery.addEventListener('change', () => { void renderAll(); });
+    document.addEventListener('tessera:theme', () => { void renderAll(); });
   })();
   // The mermaid bundle (with its layout engine) is ~2 MB: pull it only when a
   // diagram nears the viewport so it never competes with first paint. The <pre>
