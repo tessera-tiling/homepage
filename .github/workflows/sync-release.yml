@@ -16,6 +16,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-24.04
+    env:
+      PLAYWRIGHT_CHROME: /usr/bin/google-chrome
     steps:
       - name: Check out the site and the wiki submodule
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,6 +68,18 @@ jobs:
             --pattern "tessera-${VERSION}-config.schema.json" -O "public/schema/${VERSION}/config.json"
           cp "public/schema/${VERSION}/config.json" public/schema/latest/config.json
           jq -e '."$id" == "https://tesseratiling.app/schema/latest/config.json"' public/schema/latest/config.json
+
+      # Chrome for Testing stable pinned 2026-12-08; bump when audits need a newer engine.
+      - name: Install pinned Chrome when absent
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y unzip libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 libcairo2 libcups2t64 libdrm2 libgbm1 libnspr4 libnss3 libpango-1.0-0 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2
+            curl -fsSL -o /tmp/chrome.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.59/linux64/chrome-linux64.zip
+            sudo unzip -q /tmp/chrome.zip -d /opt
+            sudo ln -sf /opt/chrome-linux64/chrome /usr/bin/google-chrome
+          fi
 
       - name: Verify site build and checks
         if: steps.diff.outputs.changed == 'true'
