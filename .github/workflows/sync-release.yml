@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write
 
 concurrency:
   group: sync-release
@@ -85,26 +85,16 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: npm run check
 
-      - name: Create or update release sync PR
+      - name: Commit the release sync to main
         if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.diff.outputs.version }}
         run: |
-          BRANCH="release/sync-v${VERSION}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
           git add src/data/release.json src/data/channels.json public/schema
           git commit -m "chore(release): sync Tessera v${VERSION}"
-          git push --force-with-lease origin "$BRANCH"
-
-          if gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then
-            echo "Open PR already exists for $BRANCH"
-          else
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "chore(release): sync Tessera v${VERSION}" \
-              --body "Automatically synced \`src/data/release.json\` and \`src/data/channels.json\` from the published GitHub release \`v${VERSION}\` of \`tessera-tiling/tessera-tiling\`. All site build, i18n, link, and wiki checks passed."
-          fi
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          # A GITHUB_TOKEN push does not trigger site-pages.yml, so dispatch it.
+          gh workflow run site-pages.yml --ref main
