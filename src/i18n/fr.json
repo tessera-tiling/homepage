@@ -281,7 +281,7 @@
   "pro.price": "{price} US$, un paiement unique.",
   "pro.buy": "Acheter Pro",
   "pro.keyTitle": "Votre clé",
-  "pro.perpetual": "La clé n'expire pas. Elle est envoyée à l'adresse e-mail donnée lors du paiement. Activez-la en ligne sur trois appareils au maximum en même temps. L'application renouvelle chaque activation tous les 7 jours et garde Pro actif hors ligne jusqu'à 30 jours. Vous pouvez désactiver un appareil dans l'application.",
+  "pro.perpetual": "La clé n'expire pas. Elle est envoyée à l'adresse e-mail donnée lors du paiement. Activez-la en ligne sur trois appareils au maximum en même temps. L'application renouvelle chaque activation tous les 7 jours et garde Pro actif hors ligne. Vous pouvez désactiver un appareil dans l'application.",
   "pro.refund": "Vous pouvez demander un remboursement dans les 14 jours suivant l'achat. Après un remboursement, la licence prend fin et l'application cesse de la renouveler : Pro s'arrête dans les 30 jours.",
   "pro.lostTitle": "Clé perdue ?",
   "pro.lost": "Demandez un lien de récupération. Il est envoyé à l'adresse e-mail de l'achat, ne fonctionne qu'une fois et permet aussi de désactiver tous vos appareils.",

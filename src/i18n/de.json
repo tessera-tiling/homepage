@@ -281,7 +281,7 @@
   "pro.price": "{price} US$, eine einmalige Zahlung.",
   "pro.buy": "Pro kaufen",
   "pro.keyTitle": "Ihr Schlüssel",
-  "pro.perpetual": "Der Schlüssel läuft nicht ab. Er wird an die E-Mail-Adresse gesendet, die Sie beim Bezahlen angeben. Aktivieren Sie ihn online auf bis zu drei Geräten gleichzeitig. Die App erneuert jede Aktivierung alle 7 Tage und hält Pro bis zu 30 Tage offline aktiv. Sie können ein Gerät in der App deaktivieren.",
+  "pro.perpetual": "Der Schlüssel läuft nicht ab. Er wird an die E-Mail-Adresse gesendet, die Sie beim Bezahlen angeben. Aktivieren Sie ihn online auf bis zu drei Geräten gleichzeitig. Die App erneuert jede Aktivierung alle 7 Tage und hält Pro auch offline aktiv. Sie können ein Gerät in der App deaktivieren.",
   "pro.refund": "Innerhalb von 14 Tagen nach dem Kauf können Sie eine Erstattung verlangen. Nach einer Erstattung endet die Lizenz und die App erneuert sie nicht mehr, sodass Pro innerhalb von 30 Tagen endet.",
   "pro.lostTitle": "Schlüssel verloren?",
   "pro.lost": "Fordern Sie einen Wiederherstellungslink an. Er geht an die E-Mail-Adresse des Kaufs, funktioniert einmal und kann auch alle Ihre Geräte deaktivieren.",

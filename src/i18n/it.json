@@ -281,7 +281,7 @@
   "pro.price": "US$ {price}, un unico pagamento.",
   "pro.buy": "Acquista Pro",
   "pro.keyTitle": "La tua chiave",
-  "pro.perpetual": "La chiave non scade. Viene inviata all'indirizzo e-mail indicato al pagamento. Attivala online su un massimo di tre dispositivi alla volta. L'app rinnova ogni attivazione ogni 7 giorni e mantiene Pro attivo offline fino a 30 giorni. Puoi disattivare un dispositivo nell'app.",
+  "pro.perpetual": "La chiave non scade. Viene inviata all'indirizzo e-mail indicato al pagamento. Attivala online su un massimo di tre dispositivi alla volta. L'app rinnova ogni attivazione ogni 7 giorni e mantiene Pro attivo offline. Puoi disattivare un dispositivo nell'app.",
   "pro.refund": "Puoi chiedere un rimborso entro 14 giorni dall'acquisto. Dopo il rimborso la licenza termina e l'app smette di rinnovarla, quindi Pro si ferma entro 30 giorni.",
   "pro.lostTitle": "Hai perso la chiave?",
   "pro.lost": "Chiedi un link di recupero. Viene inviato all'indirizzo e-mail dell'acquisto, funziona una sola volta e può anche disattivare tutti i tuoi dispositivi.",

@@ -281,7 +281,7 @@
   "pro.price": "US$ {price}, un único pago.",
   "pro.buy": "Comprar Pro",
   "pro.keyTitle": "Tu clave",
-  "pro.perpetual": "La clave no caduca. Se envía a la dirección de correo que indicas al pagar. Actívala en línea en hasta tres dispositivos a la vez. La aplicación renueva cada activación cada 7 días y mantiene Pro funcionando sin conexión hasta 30 días. Puedes desactivar un dispositivo en la aplicación.",
+  "pro.perpetual": "La clave no caduca. Se envía a la dirección de correo que indicas al pagar. Actívala en línea en hasta tres dispositivos a la vez. La aplicación renueva cada activación cada 7 días y mantiene Pro funcionando sin conexión. Puedes desactivar un dispositivo en la aplicación.",
   "pro.refund": "Puedes pedir un reembolso dentro de los 14 días posteriores a la compra. Tras el reembolso la licencia termina y la aplicación deja de renovarla, así que Pro se detiene en un máximo de 30 días.",
   "pro.lostTitle": "¿Perdiste tu clave?",
   "pro.lost": "Pide un enlace de recuperación. Se envía al correo de la compra, funciona una sola vez y también puede desactivar todos tus dispositivos.",

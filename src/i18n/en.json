@@ -281,7 +281,7 @@
   "pro.price": "US$ {price}, one payment.",
   "pro.buy": "Buy Pro",
   "pro.keyTitle": "Your key",
-  "pro.perpetual": "The key does not expire. It is sent to the e-mail address you give at checkout. Activate it online on up to three devices at a time. The app renews each activation every 7 days and keeps Pro working offline for up to 30 days. You can deactivate a device in the app.",
+  "pro.perpetual": "The key does not expire. It is sent to the e-mail address you give at checkout. Activate it online on up to three devices at a time. The app renews each activation every 7 days and keeps Pro working offline. You can deactivate a device in the app.",
   "pro.refund": "You can ask for a refund within 14 days of purchase. After a refund the licence ends and the app stops renewing it, so Pro stops within 30 days.",
   "pro.lostTitle": "Lost your key?",
   "pro.lost": "Ask for a recovery link. It is sent to the e-mail address of the purchase, works once and can also deactivate all your devices.",
