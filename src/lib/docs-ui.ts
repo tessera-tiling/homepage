@@ -16,7 +16,7 @@ export const sidebarGroups: { key: SidebarGroup; pages: string[] }[] = [
     key: 'platforms',
     pages: ['profile-xfce-x11', 'profile-gnome-wayland', 'profile-kde-plasma-wayland', 'profile-macos', 'profile-windows', 'Support'],
   },
-  { key: 'reference', pages: ['configuration', 'cli-and-diagnostics', 'upgrading', 'troubleshooting-xfce', 'faq', 'comparison'] },
+  { key: 'reference', pages: ['configuration', 'cli-and-diagnostics', 'shortcuts-reference', 'settings-reference', 'commands-reference', 'upgrading', 'troubleshooting-xfce', 'faq', 'comparison'] },
   { key: 'contribute', pages: ['architecture', 'ui-architecture', 'development', 'adding-a-backend'] },
 ];
 
