@@ -18,6 +18,8 @@ const CHECKS = [
   ['check-weight.mjs', []],
   ['check-claims.mjs', ['--self-test']],
   ['check-claims.mjs', []],
+  ['check-agreement.mjs', ['--self-test']],
+  ['check-agreement.mjs', []],
 ];
 
 const summary = [];
