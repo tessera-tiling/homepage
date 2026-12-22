@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 
 const root = resolve(dirname(import.meta.filename), '..');
 // Copy the agreement to src/data/EULA.txt and its sha256 here, together.
-const AGREEMENT = '46b007196443eab98b270d012ec952ae669bf75fb808fb6b58dbda93113d7ec9';
+const AGREEMENT = '8b99cf434c2eb9732fed0ff481b0d9e9bf23a64d49c55e6691668a681bc9a77a';
 
 // Returns problem strings; `agreement` is null where the text is not on disk.
 export function check(page, digest, agreement) {
