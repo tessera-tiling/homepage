@@ -30,6 +30,6 @@ All rights reserved.
 
 10. Limitation of liability. TO THE EXTENT THE LAW ALLOWS, THE AUTHORS AND COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, OR FOR ANY CLAIM ARISING FROM THE USE OF THE SOFTWARE. Rights you have under mandatory consumer law are not affected.
 
-11. Termination. This agreement ends if you break it. A Pro licence also ends after a refund or a reversed payment (section 4). Then you must stop using the Software and delete your copies. Sections 7 to 10 survive.
+11. Termination. This agreement ends if you break it. Then you must stop using the Software and delete your copies. A Pro licence also ends after a refund or a reversed payment (section 4). Then you must stop using the Pro features. Sections 7 to 10 survive.
 
 12. Law. This agreement is governed by the laws of Brazil. Disputes go to the courts of Brasília, Distrito Federal, Brazil, without affecting rights you have under mandatory consumer law.
