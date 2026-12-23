@@ -34,9 +34,13 @@ const links: NavLink[] = [
       <li>{m('pro.layouts')}</li>
       <li>{m('pro.mcp')}</li>
       <li>{m('pro.presets')}</li>
+      <li>{m('pro.sync')}</li>
+      <li>{m('pro.profiles')}</li>
+      <li>{m('pro.sessions')}</li>
     </ul>
     <p>{m('pro.free')}</p>
     <p><strong>{m('pro.platforms')}</strong></p>
+    <p>{m('pro.flatpak')}</p>
     <p>{m('pro.price', { price: product.price_usd })}</p>
     <p><a class="pill" href={product.payment_link ?? '/buy/'}>{m('pro.buy')}</a></p>
     <h2>{m('pro.keyTitle')}</h2>
