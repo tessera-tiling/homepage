@@ -55,7 +55,6 @@ that repo; to refresh them, copy the files again.
 | `crates/tessera-ui/assets/icons/app.tesseratiling.Tessera.svg`, `tessera-window.svg`, `tessera-tray.svg`, `tessera-tray-24.svg`, `tessera.ico` | `src/assets/app/icons/` |
 | `crates/tessera-ui/assets/icons/app.tesseratiling.Tessera-{about,agents,application,areas,layouts,mouse,rules,shortcuts,spacing}-symbolic.svg` | `src/assets/app/icons/` |
 | `crates/tessera-ui/assets/layouts/*.svg` | `src/assets/app/layouts/` |
-| `docs/compatibility/support-manifest.yaml` | `src/data/support-manifest.yaml` |
 | `crates/tessera-pro/EULA.txt` | `src/data/EULA.txt` (change the digest in `scripts/check-agreement.mjs` in the same commit) |
 
 ## License

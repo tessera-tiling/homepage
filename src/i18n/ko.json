@@ -109,7 +109,7 @@
   "gallery.count": "레이아웃 {n}개",
   "gallery.layout.adaptive-columns": "적응형 열",
   "gallery.layout.bsp": "이진 분할",
-  "gallery.layout.centered": "가운데",
+  "gallery.layout.centered": "가운데 정렬",
   "gallery.layout.column": "열",
   "gallery.layout.floating": "플로팅",
   "gallery.layout.four-column-left": "4열 왼쪽",
