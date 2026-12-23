@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/page.css';
 import text from '../data/EULA.txt?raw';
+import release from '../data/release.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/shell/Header.astro';
 import Footer from '../components/shell/Footer.astro';
@@ -15,8 +16,8 @@ const links: NavLink[] = [
   { href: pro('en'), label: 'Tessera Pro' },
   { href: ISSUES_URL, label: 'Support', external: true },
 ];
-// The branch beta, because main does not hold crates/tessera-pro/ yet.
-const source = `${REPO_URL}/blob/beta`;
+// The published version, never a branch: branches come and go.
+const source = `${REPO_URL}/blob/${release.version || 'HEAD'}`;
 ---
 <BaseLayout locale="en" title="Tessera — License" description="Tessera is free to use. Its core is under the GNU GPL, the source of its Pro features is under the Elastic License 2.0, and the official programs are under the Tessera EULA." skip="Skip to content">
   <Header locale="en" links={links} nav="Main navigation" languageLabel="Language" hrefFor={landing} />
@@ -26,7 +27,7 @@ const source = `${REPO_URL}/blob/beta`;
     <ul>
       <li>The core is free software under the <a href={`${source}/LICENSE`}>GNU General Public License</a>, version 3 or later.</li>
       <li>The GNOME extension and the KWin script are free software under the GNU General Public License, version 2 or later.</li>
-      <li>The source of the Pro features, in the folder <code>crates/tessera-pro/</code>, is public under the <a href={`${source}/crates/tessera-pro/LICENSE`}>Elastic License 2.0</a>. This is not an open source license.</li>
+      <li>The source of the Pro features, in the folder <code>crates/tessera-pro/</code>, is public under the <a href="https://www.elastic.co/licensing/elastic-license">Elastic License 2.0</a>. This is not an open source license.</li>
       <li>The official programs are under the agreement below.</li>
     </ul>
     <pre class="eula">{text}</pre>
