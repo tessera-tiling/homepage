@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // The licence page (src/data/EULA.txt) shows the agreement that the official packages ship.
-// That agreement lives in the private tessera-tiling-pro repository, which CI cannot read, so
+// That agreement is crates/tessera-pro/EULA.txt of the public tessera-tiling repository, which the CI of this site does not check out, so
 //  - CI compares the page with the digest of the agreement it was copied from;
 //  - where the agreement is on disk, the two texts are compared, so a change on that side fails too.
-// Usage: check-agreement.mjs [agreement] [--self-test]; default ../tessera-tiling-pro/LICENSE, or $TESSERA_AGREEMENT.
+// Usage: check-agreement.mjs [agreement] [--self-test]; default ../tessera-tiling/crates/tessera-pro/EULA.txt, or $TESSERA_AGREEMENT.
 // Exit: 0 ok, 1 failure. A file that is named and missing is a failure.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 
 const root = resolve(dirname(import.meta.filename), '..');
 // Copy the agreement to src/data/EULA.txt and its sha256 here, together.
-const AGREEMENT = '92bf013a3185a3d5baf587269ea640f90f8598465f9bddf25234d5d2898b49ad';
+const AGREEMENT = '264ed512a2aae736e443f80ec7916cefd00f209bacc20941d175c5a6c54d1897';
 
 // Returns problem strings; `agreement` is null where the text is not on disk.
 export function check(page, digest, agreement) {
@@ -39,7 +39,7 @@ let problems;
 if (args.includes('--self-test')) problems = selfTest();
 else {
   const named = args[0] ?? process.env.TESSERA_AGREEMENT;
-  const path = named ?? resolve(root, '../tessera-tiling-pro/LICENSE');
+  const path = named ?? resolve(root, '../tessera-tiling/crates/tessera-pro/EULA.txt');
   const found = existsSync(path);
   if (!found) console.log(`check-agreement: the text was not compared, only its digest: ${path} is not here`);
   problems = check(readFileSync(join(root, 'src/data/EULA.txt')), AGREEMENT, found ? readFileSync(path) : null);

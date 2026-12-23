@@ -17,7 +17,8 @@ export const BASELINE = {
   'index.html': 22614,
   'en/index.html': 22700,
   'pt-BR/index.html': 23185,
-  'license/index.html': 8771, // Approved activation and privacy terms, plus the self-hosted editorial @font-face CSS (redesign-site).
+  // Re-measured 2026-12-23: the agreement of crates/tessera-pro/EULA.txt and the list of licenses above it.
+  'license/index.html': 9895, // Approved activation and privacy terms, plus the self-hosted editorial @font-face CSS (redesign-site).
   // Re-measured 2026-12-18 on branch site-themes: the light/dark theme toggle in the header of every page.
   'en/docs/user-guide/index.html': 13488,
   'pt-BR/docs/user-guide/index.html': 13780,
