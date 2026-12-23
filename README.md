@@ -40,14 +40,14 @@ itself does not change external settings or prove publication.
 `.github/workflows/sync-release.yml` keeps `src/data/release.json` and `src/data/channels.json` aligned with the latest published GitHub release of `tessera-tiling/tessera-tiling`:
 
 - `src/data/release.json` stores `{ version, date, url, notes_url }`, where `url` is the GitHub release asset download base and `notes_url` is the release notes page.
-- `src/data/channels.json` lists download and installation channels (`artifact`, `thirdparty`, `source`) rendered on `/<locale>/download`.
+- `src/data/channels.json` lists download and installation channels (`artifact`, `thirdparty`, `source`). Only the check and sync scripts read it: `/<locale>/download` redirects to `https://pkg.tesseratiling.app/`.
 - Triggered by `tessera-tiling/tessera-tiling` via `repository_dispatch` (`tessera-release`) or manually via `workflow_dispatch`.
 - Executes `node scripts/sync-release.mjs`, runs `npm run check`, and opens or updates a PR (`release/sync-v<version>`) when a new release or asset changes.
 - Verify the sync logic locally with `npm run test:sync`.
 
 ## Assets copied from the app repo
 
-These files come from the Tessera app repo (`tessera`). The site does not need
+These files come from the Tessera app repo (`tessera-tiling`). The site does not need
 that repo; to refresh them, copy the files again.
 
 | Source in the app repo | Destination here |
@@ -56,4 +56,9 @@ that repo; to refresh them, copy the files again.
 | `crates/tessera-ui/assets/icons/app.tesseratiling.Tessera-{about,agents,application,areas,layouts,mouse,rules,shortcuts,spacing}-symbolic.svg` | `src/assets/app/icons/` |
 | `crates/tessera-ui/assets/layouts/*.svg` | `src/assets/app/layouts/` |
 | `docs/compatibility/support-manifest.yaml` | `src/data/support-manifest.yaml` |
-| `LICENSE` | `LICENSE` |
+| `crates/tessera-pro/EULA.txt` | `src/data/EULA.txt` (change the digest in `scripts/check-agreement.mjs` in the same commit) |
+
+## License
+
+`LICENSE` (MIT) covers only this website. It does not cover Tessera, whose
+licenses are on `/license/`.

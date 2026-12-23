@@ -220,7 +220,7 @@
     "command": "yay -S tessera-tiling-bin",
     "claim": "Arch User Repository",
     "released": true,
-    "evidence": "https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1",
+    "evidence": "https://aur.archlinux.org/packages/tessera-tiling-bin",
     "package_url": "https://aur.archlinux.org/packages/tessera-tiling-bin"
   },
   {
