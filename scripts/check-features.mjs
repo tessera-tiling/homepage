@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { LAYOUTS } from '../src/components/landing/story-layouts.ts';
+import { boxes, LAYOUTS } from '../src/components/landing/story-layouts.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { desktopPackage } from '../src/lib/download.mjs';
@@ -66,7 +66,8 @@ function checkPro(locale, catalog, html) {
   const errors = [];
   const blocks = [...html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
     .matchAll(/<article\b[^>]*data-pro="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
-  if (!/<header\b[^>]*class="hero"[^>]*>[\s\S]*?href="#pro"[\s\S]*?<\/header>/.test(html))
+  const hero = html.match(/<header\b[^>]*class="hero"[^>]*>[\s\S]*?<\/header>/)?.[0];
+  if (!hero?.includes('href="#pro"'))
     errors.push(locale + ': missing hero link to Pro');
   if (blocks.map(m => m[1]).join() !== proItems.join()) errors.push(locale + ': incomplete or reordered Pro highlights');
   for (const id of proItems) {
@@ -76,6 +77,37 @@ function checkPro(locale, catalog, html) {
     if (!title || !block.includes('>' + escape(title) + '</h4>') || !block.includes('>' + escape(body) + '</p>') ||
         !block.includes('data-scene') || !block.includes('class="win ') || hidden.test(block.split('>')[0]))
       errors.push(locale + ': missing Pro highlight, action or illustration for ' + id);
+  }
+  errors.push(...checkPrompts(locale, catalog, blocks.find(m => m[1] === 'agents')?.[0] ?? ''));
+  return errors;
+}
+
+function checkPrompts(locale, catalog, html) {
+  const errors = [];
+  const prompts = [...html.matchAll(/<li\b[^>]*data-prompt="([^"]+)"[^>]*>[\s\S]*?<\/li>/g)];
+  if (!catalog['prompt.limits'] || !html.includes('>' + escape(catalog['prompt.limits']) + '</p>'))
+    errors.push(locale + ': missing agent permissions, connection and undo information');
+  const examples = { compare: ['row', 'column'], rows: ['column', 'row'] };
+  const ids = ['compare', 'rows', 'move', 'open', 'why', 'undo'];
+  if (prompts.length !== ids.length) errors.push(locale + ': expected six agent prompts');
+  for (const id of ids) {
+    const item = prompts.find(m => m[1] === id)?.[0] ?? '';
+    const prompt = catalog['prompt.' + id];
+    const copy = item.match(/<button\b[^>]*data-copy\b[^>]*>([^<]+)<\/button>/);
+    if (!prompt || !item.includes('id="prompt-' + id + '"') || !item.includes('>' + escape(prompt) + '</q>') ||
+        !copy || normalize(copy[1]) !== escape(catalog['prompt.copy']) ||
+        !copy[0].includes('aria-describedby="prompt-' + id + '"') || !item.includes('role="status"'))
+      errors.push(locale + ': missing agent prompt or copy control for ' + id);
+    if (!(id in examples)) continue;
+    const [from, to] = examples[id];
+    const windows = [...item.matchAll(/class="win(?: [^"]*)?" style="([^"]+)"/g)];
+    const expected = [from, to].flatMap(layout => boxes(layout, 3, 'plain', 3));
+    const answer = catalog['prompt.' + id + 'Result'];
+    if (!answer || !item.includes('>' + escape(answer) + '</p>') ||
+        !item.includes('data-from="' + from + '"') || !item.includes('data-to="' + to + '"') ||
+        !item.includes('data-replay') || windows.length !== expected.length ||
+        expected.some((box, i) => Object.entries(box).some(([key, value]) => !windows[i][1].includes(key + ':' + value))))
+      errors.push(locale + ': incorrect before or after windows for ' + id);
   }
   return errors;
 }
@@ -136,5 +168,5 @@ else {
   if (errors.length) {
     for (const error of errors) console.error(error);
     process.exitCode = 1;
-  } else console.log(locales.length+' locales, '+keys.size+' static pairs each, both offers checked');
+  } else console.log(locales.length+' locales, '+keys.size+' static pairs each, six Pro highlights, six prompts, two before/after examples and both offers checked');
 }

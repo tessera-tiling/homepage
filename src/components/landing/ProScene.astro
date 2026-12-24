@@ -8,13 +8,23 @@ interface Props {
   to: string;
   count?: number;
   companion?: string;
+  compare?: boolean;
 }
-const { locale, from, to, count = 5, companion } = Astro.props;
+const { locale, from, to, count = 5, companion, compare } = Astro.props;
 ---
 <div data-scene data-from={from} data-to={to}>
-  <div class:list={['screens', { pair: companion }]}>
+  <div class:list={['screens', { pair: companion || compare }]}>
+    {compare && (
+      <div class="before">
+        <span>{t(locale, 'prompt.before')}</span>
+        <Monitor layout={from} count={count} secondary={false} />
+      </div>
+    )}
     {companion && <Monitor layout={companion} count={3} />}
-    <div data-result><Monitor layout={to} count={count} /></div>
+    <div data-result>
+      {compare && <span>{t(locale, 'prompt.after')}</span>}
+      <Monitor layout={to} count={count} secondary={false} />
+    </div>
   </div>
   <button hidden type="button" data-replay>{t(locale, 'landing.play')}</button>
 </div>
@@ -30,6 +40,7 @@ const { locale, from, to, count = 5, companion } = Astro.props;
     // The rendered boxes are always the destination, even if motion is interrupted.
     const stop = () => windows.forEach(win => win.getAnimations().forEach(a => a.cancel()));
     function play() {
+      observer.disconnect();
       stop();
       windows.forEach((win, i) => {
         win.animate([{ ...start[i], offset: 0 }, { ...start[i], offset: .22 }, { offset: 1 }],
@@ -40,7 +51,7 @@ const { locale, from, to, count = 5, companion } = Astro.props;
     button.addEventListener('click', play);
     reduced.addEventListener('change', stop);
     const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
+      if (!entries.some(entry => entry.intersectionRatio >= .5)) return;
       observer.disconnect();
       if (!reduced.matches) play();
     }, { threshold: .5 });
@@ -51,6 +62,11 @@ const { locale, from, to, count = 5, companion } = Astro.props;
 <style>
   [data-scene] { min-width: 0; text-align: center }
   .pair { display: grid; grid-template-columns: 1fr 1.35fr; gap: 3%; align-items: end }
+  span { display: block; margin-bottom: .65rem; color: var(--color-text-muted); font-size: .9rem }
+  @media (max-width: 32rem) {
+    .pair:has(.before) { grid-template-columns: minmax(0, 1fr); gap: 1rem }
+    .before { width: 70%; justify-self: center }
+  }
   button {
     margin-top: 1rem; min-height: 44px; font: inherit; font-size: .9rem; cursor: pointer;
     background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border-control);

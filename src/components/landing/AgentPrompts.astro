@@ -1,0 +1,99 @@
+---
+import { t, type Locale, type MessageKey } from '../../i18n';
+import ProScene from './ProScene.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: MessageKey) => t(locale, key);
+const groups = [
+  { title: 'task', prompts: ['compare'] },
+  { title: 'layout', prompts: ['rows'] },
+  { title: 'monitors', prompts: ['move'] },
+  { title: 'inspect', prompts: ['open', 'why'] },
+  { title: 'restore', prompts: ['undo'] },
+] as const;
+const scenes = {
+  compare: { from: 'row', to: 'column' },
+  rows: { from: 'column', to: 'row' },
+};
+---
+<p class="limits">{m('prompt.limits')}</p>
+{groups.map(({ title, prompts }) => (
+  <div class="group">
+    <h5>{m(`prompt.${title}`)}</h5>
+    <ul>
+      {prompts.map(id => (
+        <li data-prompt={id}>
+          <div class="request">
+            <q id={`prompt-${id}`}>{m(`prompt.${id}`)}</q>
+            <div class="actions">
+              <button type="button" hidden data-copy data-copied={m('prompt.copied')} data-manual={m('prompt.manual')}
+                aria-describedby={`prompt-${id}`}>{m('prompt.copy')}</button>
+              <span role="status"></span>
+            </div>
+          </div>
+          {(id === 'compare' || id === 'rows') && (
+            <div class="answer">
+              <p>{m(`prompt.${id}Result`)}</p>
+              <ProScene locale={locale} {...scenes[id]} count={3} compare />
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const item = button.closest('[data-prompt]')!;
+    const prompt = item.querySelector('q')!;
+    const status = item.querySelector('[role="status"]')!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(prompt.textContent!);
+        status.textContent = button.dataset.copied!;
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(prompt);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = button.dataset.manual!;
+      }
+    });
+  }
+</script>
+
+<style>
+  .limits { margin: .65rem 0 2rem; max-width: 69ch; text-wrap: pretty }
+  .group { padding-block: 1.6rem; border-top: 1px solid var(--color-border-control) }
+  .group:last-child { padding-bottom: 0 }
+  h5 { margin: 0 0 .85rem; font: 600 1rem/1.35 var(--font-sans); color: var(--color-link) }
+  ul { list-style: none; padding: 0; margin: 0 }
+  li + li { margin-top: 1rem }
+  .request, .actions { display: flex; align-items: center; gap: .5rem 1rem }
+  .request { justify-content: space-between }
+  .actions { flex-wrap: wrap; font-size: .9rem }
+  q { font-size: clamp(1.1rem, 1.65vw, 1.4rem); line-height: 1.35; user-select: text; text-wrap: pretty }
+  q::before, q::after { content: none }
+  button {
+    font: inherit; border: 1px solid var(--color-border-control); border-radius: 999px;
+    padding: .45rem 1rem; min-height: 44px; background: var(--color-surface); color: var(--color-text);
+    cursor: pointer; white-space: nowrap;
+  }
+  button:hover { text-decoration: underline }
+  .answer p { margin: 0 0 1rem; text-wrap: pretty }
+  li:has(.answer) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 5% }
+  li:has(.answer) .request { display: block }
+  li:has(.answer) q { display: block; font: var(--weight-serif) clamp(1.45rem, 2.6vw, 2.35rem)/1.15 var(--font-serif) }
+  li:has(.answer) .actions { margin-top: 1rem }
+  @media (max-width: 55rem) {
+    li:has(.answer) { grid-template-columns: minmax(0, 1fr); gap: 1.25rem }
+    .request { flex-direction: column; align-items: start }
+    li + li { margin-top: 1.5rem }
+  }
+  @media print { .actions { display: none } }
+</style>

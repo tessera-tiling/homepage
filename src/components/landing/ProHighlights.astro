@@ -1,11 +1,12 @@
 ---
+import AgentPrompts from './AgentPrompts.astro';
 import ProScene from './ProScene.astro';
 import { t, type Locale } from '../../i18n';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const highlights = [
-  { id: 'agents', body: 'landing.assistant', scene: { from: 'row', to: 'column', count: 3 } },
+  { id: 'agents', body: 'landing.assistant' },
   { id: 'sessions', body: 'pro.sessions', scene: { from: 'pile', to: 'tall' } },
   { id: 'profiles', body: 'pro.profiles', scene: { from: 'tall', to: 'grid', count: 4, companion: 'column' } },
   { id: 'layouts', body: 'landing.feature3.body', scene: { from: 'grid', to: 'spiral' } },
@@ -14,14 +15,18 @@ const highlights = [
 ] as const;
 ---
 <div class="highlights">
-  {highlights.map(({ id, body, scene }, index) => (
-    <article data-pro={id}>
+  {highlights.map((item, index) => (
+    <article data-pro={item.id}>
       <div class="copy">
         <span aria-hidden="true">0{index + 1}</span>
-        <h4>{t(locale, `highlight.${id}`)}</h4>
-        <p>{t(locale, body)}</p>
+        <h4>{t(locale, `highlight.${item.id}`)}</h4>
+        <p>{t(locale, item.body)}</p>
       </div>
-      <ProScene locale={locale} {...scene} />
+      {item.id === 'agents' ? (
+        <AgentPrompts locale={locale} />
+      ) : (
+        <ProScene locale={locale} {...item.scene} />
+      )}
     </article>
   ))}
 </div>
@@ -37,9 +42,11 @@ const highlights = [
   h4 { font: var(--weight-serif) clamp(1.8rem, 3.4vw, 3.25rem)/1.08 var(--font-serif); letter-spacing: var(--tracking-serif); margin: .75rem 0; text-wrap: balance }
   p { margin: 0; max-width: 40ch; color: var(--color-text-muted); text-wrap: pretty }
   [data-pro="agents"] {
-    background: var(--color-surface-2); border-top: 3px solid var(--color-link);
+    display: block; background: var(--color-surface-2); border-top: 3px solid var(--color-link);
     padding: clamp(1rem, 4vw, 3.5rem);
   }
+  [data-pro="agents"] .copy { max-width: 46rem }
+  [data-pro="agents"] .copy p { max-width: none }
   [data-pro="agents"] h4 { font-size: clamp(2rem, 4.6vw, 4rem) }
   [data-pro="sessions"] { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); border: none }
   [data-pro="sessions"] .copy { grid-area: 1 / 2 }

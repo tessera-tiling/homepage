@@ -1,3 +1,4 @@
+import { boxes } from '../src/components/landing/story-layouts.ts';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { locales } from '../src/lib/wiki-links.mjs';
@@ -12,7 +13,7 @@ async function checkBounds(page, label, expect) {
     const issues = [];
     if (document.documentElement.scrollWidth > innerWidth) issues.push('document overflow');
     if (document.querySelectorAll('h1').length !== 1) issues.push('expected a single h1');
-    for (const el of document.querySelectorAll('.site-header :is(a,button,summary), .cta a, .sample')) {
+    for (const el of document.querySelectorAll('.site-header :is(a,button,summary), .cta a, .sample, [data-pro] button')) {
       if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       const r = el.getBoundingClientRect();
       if (r.left < -1 || r.right > innerWidth + 1) issues.push(el.textContent.trim() + ' outside viewport');
@@ -42,7 +43,7 @@ async function checkLanding(page, label, expect, scripts = true) {
     }
     if (innerWidth === 390 || innerWidth === 1440) {
       const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
-      for (const selector of ['.hero-mark', '.hero h1', '.sample', '.hero [data-packages]']) {
+      for (const selector of ['.hero-mark', '.hero h1', '.sample', '.hero [data-packages]', '.hero a[href="#pro"]']) {
         const el = document.querySelector(selector);
         const box = el?.getBoundingClientRect();
         if (!visible(el) || box.top < header || box.bottom > innerHeight || box.left < 0 || box.right > innerWidth + 1) {
@@ -126,12 +127,69 @@ async function checkPaint(page, label, expect) {
   for (const key of hidden) expect(false, label + ' hidden or clipped ' + key);
 }
 
+async function checkAgentExamples(page, expect, reduced) {
+  const mode = reduced ? 'reduced' : 'normal';
+  for (const [id, from, to] of [['compare', 'row', 'column'], ['rows', 'column', 'row']]) {
+    const example = page.locator('[data-prompt="' + id + '"]');
+    const label = mode + ' motion ' + id;
+    await example.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const result = example.locator('[data-result]');
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    if (reduced) expect(await result.evaluate(el => !el.getAnimations({ subtree: true }).length), label + ' autoplay');
+    const matches = async layout => result.evaluate((el, expected) => {
+      const screen = el.querySelector('.screen').getBoundingClientRect();
+      const windows = [...el.querySelectorAll('.win')];
+      return windows.length === expected.length && windows.every((win, i) => {
+        const rect = win.getBoundingClientRect();
+        return Object.entries(expected[i]).every(([key, percent]) => {
+          const origin = key === 'left' ? screen.left : key === 'top' ? screen.top : 0;
+          const scale = key === 'left' || key === 'width' ? screen.width : screen.height;
+          return scale > 0 && Math.abs(rect[key] - origin - parseFloat(percent) * scale / 100) < 1;
+        });
+      });
+    }, boxes(layout, 3, 'plain', 3));
+    await result.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
+    expect(await matches(to), label + ' initial result');
+    await example.locator('[data-replay]').press('Enter');
+    const moving = await result.evaluate(el => {
+      const animations = el.getAnimations({ subtree: true });
+      animations.forEach(a => { a.pause(); a.currentTime = 0; });
+      return animations.length;
+    });
+    expect(moving === 3 && await matches(from), label + ' missing start');
+    await result.evaluate(el => el.getAnimations({ subtree: true }).forEach(a => {
+      a.currentTime = a.effect.getComputedTiming().endTime - 1;
+    }));
+    expect(await matches(to), label + ' incorrect last frame');
+    await result.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => {
+      a.play();
+      return a.finished;
+    })));
+    expect(await matches(to), label + ' wrong final arrangement');
+  }
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true,
+    value: { writeText: async text => { window.copiedPrompt = text; } } }));
+  const prompts = page.locator('[data-prompt]');
+  expect(await prompts.count() === 6, 'agent prompt count');
+  for (const prompt of await prompts.all()) {
+    const button = prompt.locator('button[data-copy]');
+    await button.press('Enter');
+    const copied = await prompt.evaluate(el => window.copiedPrompt === el.querySelector('q').textContent &&
+      el.querySelector('[role=status]').textContent === el.querySelector('[data-copy]').dataset.copied);
+    expect(copied, mode + ' copy or announcement failed');
+  }
+  await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('denied'); }; });
+  await prompts.first().locator('[data-copy]').press('Space');
+  expect(await prompts.first().evaluate(el => getSelection().toString() === el.querySelector('q').textContent &&
+    el.querySelector('[role=status]').textContent === el.querySelector('[data-copy]').dataset.manual), 'manual copy fallback');
+}
+
 async function checkMotion(browser, base, expect, reducedMotion, viewport) {
   const reduced = reducedMotion === 'reduce';
   const context = await browser.newContext({ reducedMotion, viewport });
   const page = await context.newPage();
   await page.goto(base + '/en/', { waitUntil: 'domcontentloaded' });
-  const button = page.getByRole('button', { name: 'Play animation', exact: true });
+  const button = page.locator('.hero').getByRole('button', { name: 'Play animation', exact: true });
   expect(await button.isVisible() === reduced, 'wrong play button visibility');
   if (reduced) {
     expect(await page.evaluate(() => !document.getAnimations().length && !document.querySelector('.hero-mark img')),
@@ -224,6 +282,7 @@ async function checkMotion(browser, base, expect, reducedMotion, viewport) {
       states.push(scene);
     }
   }
+  await checkAgentExamples(page, expect, reduced);
   for (const setting of ['reduce', 'no-preference', 'reduce']) {
     await page.emulateMedia({ reducedMotion: setting });
     await button.waitFor({ state: setting === 'reduce' ? 'visible' : 'hidden' });

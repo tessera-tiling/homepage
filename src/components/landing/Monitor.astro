@@ -9,9 +9,10 @@ interface Props {
   screen?: 'a' | 'b';
   dialog?: boolean;
   sample?: boolean;
+  secondary?: boolean;
 }
 const { layout = 'tall', count = 5, platform = 'plain', focus = 0, screen, dialog, sample } = Astro.props;
-const secondary = screen === 'b' || layout === 'column';
+const secondary = Astro.props.secondary ?? (screen === 'b' || layout === 'column');
 const slots = boxes(layout, count, platform, count);
 const pos = (index: number, color: number) => ({
   '--c': `var(--color-tile-${color})`,
