@@ -6,9 +6,9 @@ import { pro } from '../../lib/routes';
 interface Props { locale: Locale; home?: boolean }
 const { locale, home } = Astro.props;
 const m = (key: MessageKey) => t(locale, key, { price: product.price_usd });
-const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profiles', 'pro.sessions', 'pro.mcp'] as const;
+const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profiles', 'pro.sessions', home ? 'landing.assistant' : 'pro.mcp'] as const;
 ---
-<section class:list={['editions', { plain: home }]} aria-labelledby={home && 'pro'}>
+<section class:list={['editions', { plain: home }]} aria-labelledby={home ? 'pro' : undefined}>
   {home && <h2 class="big" id="pro" tabindex="-1">{m('nav.editions')}</h2>}
   <div class:list={[{ offers: home }]}>
     {home && (

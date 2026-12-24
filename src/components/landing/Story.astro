@@ -110,7 +110,7 @@ const copy = {
       <h2 id="c7">{m('landing.story.platforms.title')}</h2>
       <p>{m('landing.story.platforms.body')}</p>
       <ul class="plats">{PLATFORMS.map((p, i) => (
-        <li><b>{plats[i]}</b><span>{m(`platform.profile.${profile[p]}.integration`)}</span></li>
+        <li><b>{plats[i]}</b><span>{m(`landing.desktop.${p}`)}</span></li>
       ))}</ul>
       </div>
       <div class="still" aria-hidden="true"><Monitor layout="grid" platform="gnome" count={4} /></div>

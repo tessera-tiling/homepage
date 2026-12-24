@@ -7,9 +7,9 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const m = (key: MessageKey) => t(locale, key);
 const systems = [
-  ['GNOME · Wayland', 'gnome-wayland', 'install.gnome', 'tessera gnome-extension install'],
-  ['KDE Plasma · Wayland', 'kde-plasma-wayland', 'install.kde', 'tessera kwin-script install'],
-  ['Xfce · X11', 'xfce-x11', 'install.xfce', ''],
+  ['GNOME', 'gnome-wayland', 'install.gnome', 'tessera gnome-extension install'],
+  ['KDE Plasma', 'kde-plasma-wayland', 'install.kde', 'tessera kwin-script install'],
+  ['Xfce', 'xfce-x11', 'install.xfce', ''],
   ['macOS', 'macos', 'install.mac', ''],
   ['Windows 11', 'windows', 'install.win', ''],
 ] as const;
@@ -17,7 +17,7 @@ const systems = [
 <section class="plain" aria-labelledby="install">
   <h2 class="big" id="install" tabindex="-1">{m('install.title')}</h2>
   <h3>Linux</h3>
-  <p>{m('install.rpm')} {m('install.flatpak')}</p>
+  <p>{m('landing.session')} {m('install.rpm')} {m('install.flatpak')}</p>
   {systems.map(([name, profile, key, command], i) => (
     <div class="system">
       <h3><a href={doc(locale, 'profile-' + profile)}>{name}</a></h3>

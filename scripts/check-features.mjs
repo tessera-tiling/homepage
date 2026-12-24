@@ -90,9 +90,9 @@ else {
     for (const key of ['landing.featuresTitle','access.heading']) {
       if (!catalog[key] || !html.includes('>'+escape(catalog[key])+'</h2>')) errors.push(locale+': '+key);
     }
-    for (const page of [html, read(dir,locale,'pro/index.html')]) {
+    for (const [page, assistant] of [[html, 'landing.assistant'], [read(dir,locale,'pro/index.html'), 'pro.mcp']]) {
       const before = page.split('href="'+payment+'"');
-      for (const key of ['landing.feature3.body','pro.presets','pro.sync','pro.profiles','pro.sessions','pro.mcp','pro.flatpak','pro.free','landing.pro.key']) {
+      for (const key of ['landing.feature3.body','pro.presets','pro.sync','pro.profiles','pro.sessions',assistant,'pro.flatpak','pro.free','landing.pro.key']) {
         if (before.length !== 2 || !before[0].includes('>'+escape(catalog[key])+'<')) errors.push(locale+': '+key+' before purchase');
       }
     }
