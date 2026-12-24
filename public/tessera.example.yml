@@ -2,16 +2,14 @@
 # Tessera Configuration Example
 # ==============================================================================
 # This file provides a complete, documented default configuration for Tessera,
-# the tiling window manager companion for XFCE on X11 (cooperating with Xfwm4).
+# the tiling window manager companion for Xfce on X11 (cooperating with Xfwm4).
 #
 # To use this configuration, copy this file to:
 #   ~/.config/tessera/tessera.yml
 # (or $XDG_CONFIG_HOME/tessera/tessera.yml)
 #
-# To reload the configuration without restarting the session:
-#   systemctl --user reload tessera
-# or:
-#   tessera service reload
+# After editing the file by hand, choose "Refresh diagnostics" in Preferences
+# on any system.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------

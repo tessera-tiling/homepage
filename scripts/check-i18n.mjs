@@ -10,7 +10,7 @@ import { locales } from '../src/lib/wiki-links.mjs';
 const here = dirname(import.meta.filename);
 
 // Proper names and acronyms: a value made only of these (plus digits, markers and punctuation) may equal English.
-const NAMES = ['Tessera Pro', 'Tessera', 'GitHub', 'GNOME', 'KDE Plasma', 'macOS', 'Windows', 'XFCE', 'HUD', 'MCP', 'YAML', 'JavaScript'];
+const NAMES = ['Tessera Pro', 'Tessera', 'GitHub', 'GNOME', 'KDE Plasma', 'macOS', 'Windows', 'Xfce', 'HUD', 'MCP', 'YAML', 'JavaScript'];
 // Real cognates: this word is spelled the same in English and in that language. locale -> keys.
 const COGNATES = {
   'pt-BR': ['nav.layouts', 'docs.menu', 'gallery.count'],
