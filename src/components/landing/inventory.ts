@@ -23,5 +23,5 @@ export const accessibility = [
   ['contrast', 'GNOME · KDE Plasma · Windows 11'],
   ['motion', 'GNOME · Xfce · macOS'],
   ['order', all],
-  ['names', 'macOS · Windows 11'],
+  ['names', all],
 ] as const;
