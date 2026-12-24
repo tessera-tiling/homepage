@@ -14,13 +14,21 @@ const highlights = [
   { id: 'sync', body: 'pro.sync', scene: { from: 'column', to: 'tall', count: 3, companion: 'tall' } },
 ] as const;
 ---
-<div class="highlights">
+<pro-highlights>
+  <div role="tablist" aria-label={t(locale, 'nav.pro')} hidden>
+    {highlights.map(({ id }) => (
+      <button type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`}>
+        {t(locale, `proTab.${id}`)}
+      </button>
+    ))}
+  </div>
   {highlights.map((item, index) => (
-    <article data-pro={item.id}>
+    <article data-pro={item.id} id={`panel-${item.id}`}>
       <div class="copy">
-        <span aria-hidden="true">0{index + 1}</span>
+        <span aria-hidden="true">0{index + 1} / 0{highlights.length}</span>
         <h4>{t(locale, `highlight.${item.id}`)}</h4>
         <p>{t(locale, item.body)}</p>
+        {item.id !== 'agents' && <p class="example">{t(locale, `proExample.${item.id}`)}</p>}
       </div>
       {item.id === 'agents' ? (
         <AgentPrompts locale={locale} />
@@ -29,35 +37,96 @@ const highlights = [
       )}
     </article>
   ))}
-</div>
+</pro-highlights>
+
+<script>
+  customElements.define('pro-highlights', class extends HTMLElement {
+    connectedCallback() {
+      const list = this.querySelector<HTMLElement>('[role="tablist"]')!;
+      const tabs = Array.from(list.querySelectorAll('button'));
+      const panels = this.querySelectorAll('article[data-pro]');
+      function select(index: number) {
+        tabs.forEach((tab, i) => {
+          tab.tabIndex = i === index ? 0 : -1;
+          tab.setAttribute('aria-selected', String(i === index));
+          panels[i].hidden = i !== index;
+        });
+      }
+      tabs.forEach((tab, i) => {
+        panels[i].setAttribute('role', 'tabpanel');
+        panels[i].setAttribute('aria-labelledby', tab.id);
+        panels[i].tabIndex = 0;
+        tab.onclick = () => select(i);
+        tab.onkeydown = event => {
+          const next = new Map([
+            ['ArrowRight', (i + 1) % tabs.length],
+            ['ArrowLeft', (i + tabs.length - 1) % tabs.length],
+            ['Home', 0], ['End', tabs.length - 1],
+          ]).get(event.key);
+          if (next === undefined) return;
+          event.preventDefault();
+          select(next);
+          tabs[next].focus();
+        };
+      });
+      select(0);
+      list.hidden = false;
+    }
+  });
+</script>
 
 <style>
-  .highlights { margin-block: 2rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 4% }
+  pro-highlights { display: block; margin-block: 2rem; scroll-margin-top: 6rem }
+  [hidden] { display: none }
+  [role="tablist"]:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+  }
+  button {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--color-hair);
+    padding: .9rem .35rem;
+    font: 600 .95rem/1.3 var(--font-sans);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  button:hover, button[aria-selected="true"] {
+    background: var(--color-surface-2);
+    color: var(--color-link);
+    border-color: currentColor;
+  }
   article {
-    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 5vw, 4rem);
-    border-top: 1px solid var(--color-hair); overflow-wrap: anywhere;
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+    background: var(--color-surface-2);
+    overflow-wrap: anywhere;
   }
+  article:not([hidden]):not([data-pro="agents"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    min-height: 24rem;
+  }
+  .copy { max-width: 46rem }
   .copy span { font: 500 .9rem/1 var(--font-mono); color: var(--color-link); letter-spacing: .08em }
-  h4 { font: var(--weight-serif) clamp(1.8rem, 3.4vw, 3.25rem)/1.08 var(--font-serif); letter-spacing: var(--tracking-serif); margin: .75rem 0; text-wrap: balance }
-  p { margin: 0; max-width: 40ch; color: var(--color-text-muted); text-wrap: pretty }
-  [data-pro="agents"] {
-    display: block; background: var(--color-surface-2); border-top: 3px solid var(--color-link);
-    padding: clamp(1rem, 4vw, 3.5rem);
+  h4 {
+    font: var(--weight-serif) clamp(1.8rem, 3.4vw, 3.25rem)/1.08 var(--font-serif);
+    letter-spacing: var(--tracking-serif);
+    margin: .75rem 0;
+    text-wrap: balance;
   }
-  [data-pro="agents"] .copy { max-width: 46rem }
-  [data-pro="agents"] .copy p { max-width: none }
-  [data-pro="agents"] h4 { font-size: clamp(2rem, 4.6vw, 4rem) }
-  [data-pro="sessions"] { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); border: none }
-  [data-pro="sessions"] .copy { grid-area: 1 / 2 }
-  [data-pro="layouts"], [data-pro="presets"], [data-pro="sync"] {
-    grid-column: span 4; grid-template-columns: 1fr; gap: 1.5rem; align-content: start;
-    grid-row: span 2; grid-template-rows: subgrid;
+  p { margin: 0; color: var(--color-text-muted); text-wrap: pretty }
+  .example { margin-top: 1rem; line-height: 1.6; color: inherit; max-width: 48ch }
+  @media (max-width: 64rem) {
+    [role="tablist"]:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   }
-  [data-pro="layouts"] h4, [data-pro="presets"] h4, [data-pro="sync"] h4 { font-size: clamp(1.65rem, 2.4vw, 2.3rem) }
   @media (max-width: 48rem) {
-    .highlights { display: block }
-    .highlights article { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 1.5rem }
-    [data-pro="sessions"] .copy { grid-area: auto }
+    article:not([hidden]):not([data-pro="agents"]) { grid-template-columns: minmax(0, 1fr) }
+  }
+  @media (max-width: 30rem) {
+    [role="tablist"]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   }
 </style>
