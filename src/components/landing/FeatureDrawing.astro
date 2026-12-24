@@ -1,0 +1,35 @@
+---
+interface Props { id: number }
+const { id } = Astro.props;
+type Tile = [number, number, number, number];
+const drawings: Partial<Record<number, Tile[]>> = {
+  1: [[7, 7, 43, 46], [54, 7, 35, 21], [54, 32, 35, 21]],
+  16: [[7, 7, 39, 46], [50, 7, 39, 46]],
+  4: [[5, 11, 41, 32], [50, 11, 41, 32]],
+  7: [[7, 7, 41, 46], [52, 7, 37, 46], [25, 17, 46, 28]],
+  15: [[7, 7, 82, 46]],
+  21: [[35, 7, 46, 30], [45, 21, 43, 32]],
+};
+const tiles = drawings[id];
+---
+{tiles && (
+  <svg class="drawing" viewBox="0 0 96 60" aria-hidden="true" focusable="false">
+    {tiles.map(([x, y, width, height], i) => (
+      <g>
+        <rect x={x} y={y} width={width} height={height} rx="3" />
+        <rect x={x + 4} y={y + 4} width="5" height="5" rx="1" style={`fill:var(--color-tile-${i + 1})`} />
+      </g>
+    ))}
+    {id === 16 && <path d="M48 9v42 M31 30h34 m-6 -6 6 6 -6 6 M37 24l-6 6 6 6" />}
+    {id === 4 && <path d="M25 43v6m-9 0h18m37-6v6m-9 0h18" />}
+    {id === 7 && <path d="M43 31l4 4 8-9" />}
+    {id === 15 && [19, 39, 59].map(x => <rect class="key" x={x} y="24" width="17" height="15" rx="3" />)}
+    {id === 21 && <path d="M28 45a14 14 0 0 0-1-28H10m8-8-8 8 8 8" />}
+  </svg>
+)}
+<style>
+  .drawing { width: 100%; background: var(--monitor); border: 1px solid var(--ink); border-radius: 8px }
+  g rect:first-child { fill: var(--gray-0); stroke: var(--hair-strong) }
+  path, .key { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none }
+  .key { fill: var(--tile-mist-1); stroke-width: 1 }
+</style>

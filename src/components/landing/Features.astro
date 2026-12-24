@@ -1,5 +1,6 @@
 ---
 import { t, type Locale, type MessageKey } from '../../i18n';
+import FeatureDrawing from './FeatureDrawing.astro';
 import { doc } from '../../lib/routes';
 import { accessibility, groups, layoutCount, limits } from './inventory';
 
@@ -15,11 +16,14 @@ const m = (key: MessageKey) => t(locale, key, { n: layoutCount });
       <h3>{m(heading)}</h3>
       <div class="pairs">
         {ids.map(id => (
-          <article data-feature={`landing.feature${id}`} data-claim={id === 1 ? 'A-02' : undefined}>
-            <h4>{m(`landing.feature${id}.title`)}</h4>
-            {limits[id] && <small>{limits[id]}</small>}
-            <p>{m(`landing.feature${id}.body`)}</p>
-          </article>
+          <div class="entry">
+            <FeatureDrawing id={id} />
+            <article data-feature={`landing.feature${id}`} data-claim={id === 1 ? 'A-02' : undefined}>
+              <h4>{m(`landing.feature${id}.title`)}</h4>
+              {limits[id] && <small>{limits[id]}</small>}
+              <p>{m(`landing.feature${id}.body`)}</p>
+            </article>
+          </div>
         ))}
       </div>
     </div>
@@ -43,7 +47,8 @@ const m = (key: MessageKey) => t(locale, key, { n: layoutCount });
   .group { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding: 1.6rem 0; border-top: 1px solid var(--color-hair) }
   .group > h3 { margin: 0; font-size: clamp(1.6rem, 2.5vw, 2.6rem); line-height: 1.1 }
   .pairs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.35rem 2rem }
-  article :is(h3,h4) { margin: 0; font: 650 1.05rem/1.4 var(--font-sans) }
+  .entry:has(svg) { display: grid; grid-template-columns: clamp(4.5rem, 7vw, 6rem) minmax(0, 1fr); column-gap: 1rem; align-items: start }
+article :is(h3,h4) { margin: 0; font: 650 1.05rem/1.4 var(--font-sans) }
   article p { margin: .15rem 0 0; color: var(--color-text-muted) }
   small { display: block; color: var(--color-link); font-weight: 600 }
   @media (max-width: 48rem) {
