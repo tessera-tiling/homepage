@@ -9,6 +9,7 @@ const CHECKS = [
   ['render-og.mjs', ['--self-test']],
   ['render-og.mjs', ['--check']],
   ['check-i18n.mjs', []],
+  ['check-features.mjs', ['dist']],
   ['check-head.mjs', ['--self-test']],
   ['check-head.mjs', []],
   ['check-mobile-nav.mjs', []],

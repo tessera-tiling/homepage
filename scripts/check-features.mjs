@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { locales } from '../src/lib/wiki-links.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const read = (...path) => readFileSync(join(...path), 'utf8');
+const count = readdirSync(join(root, 'src/assets/app/layouts')).filter(f => f.endsWith('.svg')).length;
+const minimum = [1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(i => 'landing.feature' + i);
+const access = ['keyboard','contrast','motion','order','names'].map(id => 'access.' + id);
+const normalize = text => text.replace(/\s+/gu, ' ').trim();
+const escape = text => normalize(text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'));
+const hidden = /\s(?:hidden|inert|aria-hidden="true")|(?:display:\s*none|opacity:\s*0\b|visibility:\s*hidden)/i;
+
+// Derive the contract from the catalogs, independently of the display order.
+function pairs(catalogs) {
+  const keys = new Set([...minimum, ...access]);
+  for (const messages of Object.values(catalogs)) {
+    for (const key of Object.keys(messages)) {
+      const match = /^(landing\.feature\d+|access\.\w+)\.(title|body)$/.exec(key);
+      if (match) keys.add(match[1]);
+    }
+  }
+  return keys;
+}
+
+function check(locale, catalog, html, keys) {
+  const errors = [];
+  const source = html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, '');
+  const articles = [...source.matchAll(/<article\b[^>]*data-feature="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
+  for (const key of keys) {
+    const matches = articles.filter(m => m[1] === key);
+    const item = matches[0]?.[0] || '';
+    for (const [part, tag] of [['title','h[34]'], ['body','p']]) {
+      const id = key + '.' + part;
+      const expected = catalog[id]?.replaceAll('{n}', String(count));
+      const actual = item.match(new RegExp('<' + tag + '\\b[^>]*>([^<]*)</' + tag + '>'))?.[1];
+      if (matches.length !== 1 || hidden.test(item) || !expected || !actual || normalize(actual) !== escape(expected))
+        errors.push(locale + ': ' + id + ' missing, hidden, duplicated or different');
+    }
+  }
+  return errors;
+}
+
+function selfTest() {
+  const key = 'landing.feature1';
+  const messages = { [key+'.title']: '{n} layouts', [key+'.body']: 'Arrange windows' };
+  const good = '<article data-feature="'+key+'"><h4>'+count+' layouts</h4><p>Arrange windows</p></article>';
+  const test = html => check('en', messages, html, [key]);
+  assert.deepEqual(test(good), []);
+  for (const bad of ['', good.replace('h4','span'), good.replace('<p>','<i>'), good.replace('<p>', '<p hidden>'),
+    good.replace(String(count),'{n}'), '<script>'+good+'</script>', good.replace('Arrange windows','Fenster anordnen')]) {
+    assert.match(test(bad)[0], /en: landing\.feature1\.(title|body)/);
+  }
+  const extra = pairs({ en: messages, de: { 'landing.feature87.body': 'Neu' } });
+  assert(check('de', messages, good, extra).some(e => e.includes('de: landing.feature87.title')));
+  console.log('Feature fixtures passed');
+}
+
+if (process.argv.includes('--self-test')) selfTest();
+else {
+  const dir = process.argv[2] || 'dist';
+  const catalogs = Object.fromEntries(locales.map(l => [l, JSON.parse(read(root, 'src/i18n', l+'.json'))]));
+  const keys = pairs(catalogs);
+  const errors = [];
+  const payment = JSON.parse(read(root,'src/data/product.json')).payment_link;
+  for (const locale of locales) {
+    const catalog = catalogs[locale];
+    const html = read(dir, locale, 'index.html');
+    errors.push(...check(locale, catalog, html, keys));
+    for (const key of ['landing.featuresTitle','access.heading']) {
+      if (!catalog[key] || !html.includes('>'+escape(catalog[key])+'</h2>')) errors.push(locale+': '+key);
+    }
+    for (const page of [html, read(dir,locale,'pro/index.html')]) {
+      const before = page.split('href="'+payment+'"');
+      for (const key of ['landing.feature3.body','pro.presets','pro.sync','pro.profiles','pro.sessions','pro.mcp','pro.flatpak','pro.free']) {
+        if (before.length !== 2 || !before[0].includes('>'+escape(catalog[key])+'<')) errors.push(locale+': '+key+' before purchase');
+      }
+    }
+  }
+  if (errors.length) {
+    for (const error of errors) console.error(error);
+    process.exitCode = 1;
+  } else console.log(locales.length+' locales, '+keys.size+' visible pairs each, both offers checked');
+}
