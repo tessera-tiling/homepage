@@ -40,7 +40,7 @@ async function checkLanding(page, label, expect) {
     if (document.getAnimations().some(a => a.playState === 'running' && a.effect.target.closest('.hero, #story'))) {
       issues.push('motion in the still view');
     }
-    if (innerWidth === 390) {
+    if (innerWidth === 390 || innerWidth === 1440) {
       const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
       for (const selector of ['.hero-mark', '.hero h1', '.sample', '.hero [data-packages]']) {
         const el = document.querySelector(selector);
@@ -51,6 +51,11 @@ async function checkLanding(page, label, expect) {
       }
     }
     if (innerWidth === 1440) {
+      const sample = document.querySelector('.sample').getBoundingClientRect();
+      for (const el of document.querySelectorAll('.hero .w, .hero .lede')) {
+        const box = el.getBoundingClientRect();
+        if (box.right > sample.left && box.bottom > sample.top + 4 && box.top < sample.bottom) issues.push('example covers "' + el.textContent + '"');
+      }
       const link = document.querySelector('.cta .systems');
       if (!visible(link)) issues.push('missing systems link');
       else {

@@ -38,10 +38,16 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 .hero-mark { width: clamp(60px, 6vw, 92px); aspect-ratio: 1; margin: 0 0 clamp(1rem, 2vw, 1.6rem) -.4%; display: block }
 .hero-mark svg, .hero-mark img { width: 100%; height: 100%; display: block; overflow: visible }
 .hero-mark polygon { transform-box: fill-box; transform-origin: 50% 50% }
-.hero h1 { margin: 0; font-size: calc(clamp(3.3rem, 10.4vw, 10.5rem) * .84); line-height: .92; letter-spacing: -.025em }
+.hero h1 { margin: 0; font-size: calc(clamp(3.3rem, 10.4vw, 10.5rem) * var(--title, .84)); line-height: .92; letter-spacing: -.025em }
 .hero h1 .l2 { display: block; font-style: italic; color: var(--color-text-muted); letter-spacing: var(--tracking-serif) }
 .hero h1 .w { display: inline-block; max-width: 100%; overflow-wrap: anywhere }
-.hero .sample { grid-column: 2; grid-row: 1 / 4; align-self: center }
+/* Longer titles are smaller, so that the download stays in the first screen. */
+.hero:lang(de), .hero:lang(fr), .hero:lang(ja), .hero:lang(ko), .hero:lang(ru) { --title: .66; --sample: 80% }
+/* The title keeps its full width. The example stands in the space that its second sentence and the text leave free. */
+.hero-mark, .hero h1, .hero .lede { grid-column: 1 }
+.hero h1 { grid-column: 1 / -1; grid-row: 2 }
+.hero h1 .l2 { max-width: 59% }
+.hero .sample { grid-column: 2; grid-row: 2 / 4; align-self: end; justify-self: end; width: var(--sample, 100%); margin-bottom: 1.4rem }
 .sample.monitor { background: var(--color-surface); border-color: var(--color-hair) }
 .sample .screen { background: var(--color-surface-2) }
 .sample .panel { background: var(--color-surface); color: var(--color-text-muted) }
@@ -57,8 +63,9 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 @media (max-width: 800px) {
   .hero { grid-template-columns: minmax(0,1fr); padding-block: 1rem }
   .hero-mark { width: clamp(38px, 12vw, 60px); margin-bottom: .65rem }
-  .hero h1 { font-size: clamp(2rem, 9vw, 4rem); line-height: 1.01 }
-  .hero .sample { grid-area: auto; width: min(80%, 17rem); margin-top: .9rem }
+  .hero h1 { grid-row: auto; font-size: clamp(2rem, 9vw, 4rem); line-height: 1.01 }
+  .hero h1 .l2 { max-width: none }
+  .hero .sample { grid-area: auto; justify-self: start; margin-bottom: 0; width: min(80%, 17rem); margin-top: .9rem }
   .cta { gap: .55rem 1rem }
   .hero .cta .systems { padding-block: .35rem; font-size: clamp(.85rem, 3.8vw, .94rem) }
   .lede { margin: .85rem 0; font-size: 1rem; line-height: 1.45 }
