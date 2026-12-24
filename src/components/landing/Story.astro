@@ -2,7 +2,8 @@
 import { doc } from '../../lib/routes';
 import { layoutCount } from './inventory';
 import { t, type Locale, type MessageKey } from '../../i18n';
-import { boxes, CYCLE, PLATFORMS } from './story-layouts';
+import Monitor from './Monitor.astro';
+import { CYCLE, PLATFORMS } from './story-layouts';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -27,36 +28,17 @@ const copy = {
     hud: m('pro.layouts'),
   },
 };
-// Without JavaScript the stage shows the tiled state, worked out here with the same math the script uses.
-const a = boxes('tall', 5, 'plain', 5);
-const b = boxes('column', 3, 'plain', 3);
-const pos = (box: ReturnType<typeof boxes>[number]) => box ? `left:${box.left};top:${box.top};width:${box.width};height:${box.height}` : '';
-const tile = (n: number) => `--c:var(--color-tile-${n})`;
 ---
 <div class="story" id="story" tabindex="-1" data-story={JSON.stringify(copy)}>
   <div class="stage" aria-hidden="true">
     <div class="rigs">
       <div class="rig a">
-        <div class="monitor"><div class="screen" data-platform="plain" data-screen="a">
-          <div class="panel"><span class="dot"></span><span class="menu"><b class="ln"></b><i class="ln"></i><i class="ln"></i><i class="ln"></i></span><span class="apps"><i></i><i></i><i></i><i></i><i></i></span><span class="clock">09:41</span></div>
-          <div class="win term focus" style={`${tile(1)};${pos(a[0])}`}><div class="bar"></div><div class="body"><div class="ln g" style="width:40%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:58%"></div><div class="ln g" style="width:30%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:46%"></div></div></div>
-          <div class="win code" style={`${tile(2)};${pos(a[1])}`}><div class="bar"></div><div class="body"><div class="ln a" style="width:30%"></div><div class="ln" style="width:62%;margin-left:8%"></div><div class="ln b" style="width:44%;margin-left:8%"></div><div class="ln c" style="width:52%;margin-left:16%"></div><div class="ln" style="width:38%;margin-left:8%"></div><div class="ln a" style="width:20%"></div></div></div>
-          <div class="win" style={`${tile(3)};${pos(a[2])}`}><div class="bar"></div><div class="body"><div class="img"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div></div></div>
-          <div class="win mail" style={`${tile(4)};${pos(a[3])}`}><div class="bar"></div><div class="body"><div class="row"><b></b><div class="ln"></div></div><div class="row"><b></b><div class="ln" style="opacity:.7"></div></div><div class="row"><b></b><div class="ln"></div></div><div class="row"><b></b><div class="ln" style="opacity:.6"></div></div></div></div>
-          <div class="win" style={`${tile(1)};${pos(a[4])}`}><div class="bar"></div><div class="body files">{Array.from({ length: 12 }, () => <i></i>)}</div></div>
-          <div class="win dialog" style={`${tile(2)};left:36%;top:32%;width:28%;height:30%`}><div class="bar"></div><div class="body"><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div><div class="btns"><i></i><i></i></div></div></div>
-          <div class="hud"></div>
-        </div></div>
+        <Monitor screen="a" />
         <svg class="stand" viewBox="0 0 300 70"><path d="M120 0 L112 56 L188 56 L180 0" /><rect x="40" y="56" width="220" height="10" rx="5" /></svg>
         <div class="ground"></div>
       </div>
       <div class="rig b">
-        <div class="monitor"><div class="screen" data-platform="plain" data-screen="b">
-          <div class="panel"><span class="dot"></span><span class="clock">09:41</span></div>
-          <div class="win code" style={`${tile(2)};${pos(b[0])}`}><div class="bar"></div><div class="body"><div class="ln a" style="width:30%"></div><div class="ln" style="width:60%;margin-left:8%"></div><div class="ln b" style="width:46%;margin-left:8%"></div><div class="ln c" style="width:52%;margin-left:16%"></div></div></div>
-          <div class="win" style={`${tile(3)};${pos(b[1])}`}><div class="bar"></div><div class="body"><div class="img"></div><div class="ln" style="width:60%"></div></div></div>
-          <div class="win term" style={`${tile(1)};${pos(b[2])}`}><div class="bar"></div><div class="body"><div class="ln g" style="width:40%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div></div></div>
-        </div></div>
+        <Monitor screen="b" layout="column" count={3} />
         <svg class="stand" viewBox="0 0 300 70"><path d="M120 0 L112 56 L188 56 L180 0" /><rect x="40" y="56" width="220" height="10" rx="5" /></svg>
         <div class="ground"></div>
       </div>
@@ -68,44 +50,63 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
     <section class="chapter" data-ch="problem" aria-labelledby="c1"><div class="inner">
       <h2 id="c1">{m('problem.before.title')}</h2>
       <p>{copy.cap.problem}</p>
-    </div></section>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor layout="pile" focus={-1} /></div>
+    </section>
 
     <section class="chapter" data-ch="tiling" aria-labelledby="c2"><div class="inner">
       <h2 id="c2">{m('problem.after.title')}</h2>
       <p>{m('problem.after.body')}</p>
-    </div></section>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor /></div>
+    </section>
 
     <section class="chapter long" id="layouts" tabindex="-1" data-ch="layouts" aria-labelledby="c3"><div class="inner">
       <h2 id="c3"><a href={doc(locale, 'layouts')}>{m('nav.layouts')}</a></h2>
       <p>{m('landing.story.layouts')}</p>
-      <p>{CYCLE.map(layoutName).join(' · ')}</p>
-    </div></section>
+      <ul class="cycle">{CYCLE.map(k => <li>{layoutName(k)}</li>)}</ul>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor layout="wide" /></div>
+    </section>
 
     <section class="chapter long" data-ch="shortcuts" aria-labelledby="c4"><div class="inner">
       <h2 id="c4">{m('landing.feature2.title')}</h2>
       <p>{m('landing.story.focus')}</p>
-    </div></section>
+      <div class="keys" aria-hidden="true"><kbd>mod1</kbd><kbd>mod2</kbd><kbd>mod3</kbd><kbd>mod4</kbd></div>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor focus={2} /></div>
+    </section>
 
     <section class="chapter" data-ch="rules" aria-labelledby="c5"><div class="inner">
       <h2 id="c5">{m('landing.feature7.title')}</h2>
       <p>{m('landing.story.float')}</p>
-    </div></section>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor count={4} dialog /></div>
+    </section>
 
     <section class="chapter" data-ch="multi" aria-labelledby="c6"><div class="inner">
       <h2 id="c6">{m('landing.story.multi.title')}</h2>
       <p>{m('landing.story.multi.body')}</p>
-    </div></section>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor /><Monitor layout="column" count={3} /></div>
+    </section>
 
     <section class="chapter long" data-ch="platforms" aria-labelledby="c7"><div class="inner">
       <h2 id="c7">{m('landing.story.platforms.title')}</h2>
       <p>{m('landing.story.platforms.body')}</p>
-      <p>{plats.join(' · ')}</p>
-    </div></section>
+      <ul class="plats">{PLATFORMS.map((p, i) => (
+        <li><b>{plats[i]}</b><span>{m(`platform.profile.${profile[p]}.integration`)}</span></li>
+      ))}</ul>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor layout="grid" platform="gnome" count={4} /></div>
+    </section>
 
     <section class="chapter" data-ch="pro" aria-labelledby="c8"><div class="inner">
       <h2 id="c8">{m('landing.feature3.title')}</h2>
       <p><a href="#pro">{m('nav.pro')}</a></p>
-    </div></section>
+      </div>
+      <div class="still" aria-hidden="true"><Monitor layout="spiral" focus={1} /></div>
+    </section>
   </div>
 </div>
 
@@ -115,11 +116,11 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
   const story = document.querySelector<HTMLElement>('[data-story]')!;
   const copy = JSON.parse(story.dataset.story!);
   const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k]));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const easing = getComputedStyle(document.documentElement).getPropertyValue('--ease-expo-in-out').trim() || 'ease-in-out';
   const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = story) => [...r.querySelectorAll<T>(s)];
   const screen = (k: string) => story.querySelector<HTMLElement>(`[data-screen=${k}]`)!;
-  const A = { screen: screen('a'), wins: $$('[data-screen=a] .win:not(.dialog)'), dialog: story.querySelector<HTMLElement>('.dialog')!, hud: story.querySelector<HTMLElement>('.hud')! };
+  const A = { screen: screen('a'), wins: $$('[data-screen=a] .win:not(.dialog)'), dialog: story.querySelector<HTMLElement>('.stage .dialog')!, hud: story.querySelector<HTMLElement>('.stage .hud')! };
   const B = { screen: screen('b'), wins: $$('[data-screen=b] .win') };
   const caption = story.querySelector<HTMLElement>('[data-caption]')!;
 
@@ -186,29 +187,38 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
   };
   // Long chapters scrub through steps as they scroll; `step` remembers the last one shown.
   const step: Record<string, number> = {};
+  const keys = $$('.keys kbd'), cycle = $$('.cycle li'), plats = $$('.plats li');
   const SCRUB: Record<string, (i: number) => void> = {
     layouts: (i) => {
       const k = CYCLE[i];
+      cycle.forEach((li, j) => li.classList.toggle('on', j === i));
       go({ layout: k, n: 5, focus: 0 }, fill(copy.cap.layout, { name: copy.names[k], i: i + 1, n: copy.count }), copy.names[k]);
     },
     shortcuts: (i) => {
+      const key = keys[i % 4];
+      keys.forEach((x) => x.classList.toggle('on', x === key));
+      setTimeout(() => key.classList.remove('on'), 260);
       go({ focus: i });
     },
     platforms: (i) => {
+      plats.forEach((li, j) => li.classList.toggle('on', j === i));
       go({ platform: PLATFORMS[i] }, fill(copy.cap.platforms, { name: copy.plats[i] }));
     },
   };
   const steps: Record<string, number> = { layouts: CYCLE.length, shortcuts: 5, platforms: PLATFORMS.length };
 
   const chapters = $$('.chapter');
+  const rigs = story.querySelector<HTMLElement>('.rigs')!;
   let active: HTMLElement | undefined;
   function tick() {
+    if (reduce.matches) return;
     const line = innerHeight * .55;
     const hit = chapters.find((ch) => { const r = ch.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
     if (hit !== active) {
       active = hit;
       for (const k in step) delete step[k];
-      if (hit) CH[hit.dataset.ch!]();
+      // A chapter, once reached, stays revealed: faded text would fail contrast.
+      if (hit) { hit.classList.add('on'); CH[hit.dataset.ch!](); }
     }
     const k = hit?.dataset.ch;
     if (hit && k && SCRUB[k]) {
@@ -216,12 +226,26 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
       const i = Math.min(steps[k] - 1, Math.floor(((line - r.top) / r.height) * steps[k]));
       if (step[k] !== i) { step[k] = i; SCRUB[k](i); }
     }
+    // The stage eases in from the hero as the story arrives.
+    const p = Math.min(1, Math.max(0, (innerHeight - story.getBoundingClientRect().top) / (innerHeight * .85)));
+    rigs.style.transform = `translateY(${60 * (1 - p)}px) scale(${.86 + .14 * p})`;
+    rigs.style.opacity = String(.2 + .8 * p);
   }
   let queued = false;
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
-  if (!reduce) {
+  function setMotion() {
+    story.classList.toggle('motion', !reduce.matches);
+    if (reduce.matches) {
+      removeEventListener('scroll', onScroll);
+      removeEventListener('resize', onScroll);
+      story.getAnimations({ subtree: true }).forEach(a => a.cancel());
+      active = undefined;
+      return;
+    }
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
     tick();
   }
+  reduce.addEventListener('change', setMotion);
+  setMotion();
 </script>

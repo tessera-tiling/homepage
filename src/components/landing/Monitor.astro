@@ -1,0 +1,73 @@
+---
+import { boxes } from './story-layouts';
+
+interface Props {
+  layout?: string;
+  count?: number;
+  platform?: string;
+  focus?: number;
+  screen?: 'a' | 'b';
+  dialog?: boolean;
+  sample?: boolean;
+}
+const { layout = 'tall', count = 5, platform = 'plain', focus = 0, screen, dialog, sample } = Astro.props;
+const secondary = screen === 'b' || layout === 'column';
+const slots = boxes(layout, count, platform, count);
+const pos = (index: number, color: number) => ({
+  '--c': `var(--color-tile-${color})`,
+  ...slots[index],
+});
+---
+<div class:list={['monitor', { sample }]} aria-hidden="true">
+  <div class="screen" data-platform={platform} data-screen={screen}>
+    {secondary ? (
+      <>
+        <div class="panel"><span class="dot"></span><span class="clock">09:41</span></div>
+        <div class="win code" style={pos(0, 2)}><div class="bar"></div><div class="body"><div class="ln a" style="width:30%"></div><div class="ln" style="width:60%;margin-left:8%"></div><div class="ln b" style="width:46%;margin-left:8%"></div><div class="ln c" style="width:52%;margin-left:16%"></div></div></div>
+        <div class="win" style={pos(1, 3)}><div class="bar"></div><div class="body"><div class="img"></div><div class="ln" style="width:60%"></div></div></div>
+        <div class="win term" style={pos(2, 1)}><div class="bar"></div><div class="body"><div class="ln g" style="width:40%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div></div></div>
+      </>
+    ) : (
+      <>
+        <div class="panel"><span class="dot"></span><span class="menu"><b class="ln"></b><i class="ln"></i><i class="ln"></i><i class="ln"></i></span><span class="apps"><i></i><i></i><i></i><i></i><i></i></span><span class="clock">09:41</span></div>
+        {count > 0 && (
+          <div class:list={['win term', { focus: focus === 0 }]} style={pos(0, 1)}>
+            <div class="bar"></div>
+            <div class="body"><div class="ln g" style="width:40%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:58%"></div><div class="ln g" style="width:30%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:46%"></div></div>
+          </div>
+        )}
+        {count > 1 && (
+          <div class:list={['win code', { focus: focus === 1 }]} style={pos(1, 2)}>
+            <div class="bar"></div>
+            <div class="body"><div class="ln a" style="width:30%"></div><div class="ln" style="width:62%;margin-left:8%"></div><div class="ln b" style="width:44%;margin-left:8%"></div><div class="ln c" style="width:52%;margin-left:16%"></div><div class="ln" style="width:38%;margin-left:8%"></div><div class="ln a" style="width:20%"></div></div>
+          </div>
+        )}
+        {count > 2 && (
+          <div class:list={['win', { focus: focus === 2 }]} style={pos(2, 3)}>
+            <div class="bar"></div>
+            <div class="body"><div class="img"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div></div>
+          </div>
+        )}
+        {count > 3 && (
+          <div class:list={['win mail', { focus: focus === 3 }]} style={pos(3, 4)}>
+            <div class="bar"></div>
+            <div class="body"><div class="row"><b></b><div class="ln"></div></div><div class="row"><b></b><div class="ln" style="opacity:.7"></div></div><div class="row"><b></b><div class="ln"></div></div><div class="row"><b></b><div class="ln" style="opacity:.6"></div></div></div>
+          </div>
+        )}
+        {count > 4 && (
+          <div class:list={['win', { focus: focus === 4 }]} style={pos(4, 1)}>
+            <div class="bar"></div>
+            <div class="body files">{Array.from({ length: 12 }, () => <i></i>)}</div>
+          </div>
+        )}
+        {(screen || dialog) && (
+          <div class:list={['win dialog', { on: dialog }]} style="--c:var(--color-tile-2);left:36%;top:32%;width:28%;height:30%">
+            <div class="bar"></div>
+            <div class="body"><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div><div class="btns"><i></i><i></i></div></div>
+          </div>
+        )}
+        {screen && <div class="hud"></div>}
+      </>
+    )}
+  </div>
+</div>
