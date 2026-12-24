@@ -7,7 +7,7 @@ import { locales } from '../src/lib/wiki-links.mjs';
 const root = resolve(import.meta.dirname, '..');
 const read = (...path) => readFileSync(join(...path), 'utf8');
 const count = readdirSync(join(root, 'src/assets/app/layouts')).filter(f => f.endsWith('.svg')).length;
-const minimum = [1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(i => 'landing.feature' + i);
+const minimum = [1,2,3,4,5,6,7,8,10,11,12,13,14,15,17,18,19,20,21,22,23,24].map(i => 'landing.feature' + i);
 const access = ['keyboard','contrast','motion','order','names'].map(id => 'access.' + id);
 const normalize = text => text.replace(/\s+/gu, ' ').trim();
 const escape = text => normalize(text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;').replaceAll('"','&quot;'));

@@ -4,7 +4,6 @@ const { id } = Astro.props;
 type Tile = [number, number, number, number];
 const drawings: Partial<Record<number, Tile[]>> = {
   1: [[7, 7, 43, 46], [54, 7, 35, 21], [54, 32, 35, 21]],
-  16: [[7, 7, 39, 46], [50, 7, 39, 46]],
   4: [[5, 11, 41, 32], [50, 11, 41, 32]],
   7: [[7, 7, 41, 46], [52, 7, 37, 46], [25, 17, 46, 28]],
   15: [[7, 7, 82, 46]],
@@ -20,7 +19,6 @@ const tiles = drawings[id];
         <rect x={x + 4} y={y + 4} width="5" height="5" rx="1" style={`fill:var(--color-tile-${i + 1})`} />
       </g>
     ))}
-    {id === 16 && <path d="M48 9v42 M31 30h34 m-6 -6 6 6 -6 6 M37 24l-6 6 6 6" />}
     {id === 4 && <path d="M25 43v6m-9 0h18m37-6v6m-9 0h18" />}
     {id === 7 && <path d="M43 31l4 4 8-9" />}
     {id === 15 && [19, 39, 59].map(x => <rect class="key" x={x} y="24" width="17" height="15" rx="3" />)}

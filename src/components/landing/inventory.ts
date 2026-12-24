@@ -2,7 +2,7 @@ export const layoutCount = Object.keys(import.meta.glob('../../assets/app/layout
 
 export const groups = [
   ['group.arrange', [1, 8, 13, 14, 3]],
-  ['group.input', [2, 15, 10, 16]],
+  ['group.input', [2, 15, 10]],
   ['group.monitors', [4, 17, 18, 19]],
   ['group.rules', [7, 20]],
   ['group.settings', [5, 6, 21, 22]],
@@ -13,7 +13,6 @@ export const limits: Partial<Record<number, string>> = {
   3: 'Pro',
   10: 'KDE Plasma · Xfce · macOS',
   14: 'KDE Plasma · Xfce',
-  16: 'Xfce · macOS',
   19: 'GNOME · KDE Plasma · Xfce',
 };
 
