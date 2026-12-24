@@ -1,4 +1,5 @@
 ---
+import Monitor from './Monitor.astro';
 import iconSvg from '../../assets/app/icons/app.tesseratiling.Tessera.svg?raw';
 import animated from '../../assets/app/icons/tessera-animated.svg?url';
 import channels from '../../data/channels.json';
@@ -33,16 +34,7 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
       <span class:list={[{ l2: i > 0 }]} aria-hidden="true">{words.map((w, j) => <>{j > 0 && ' '}<span class="w">{w}</span></>)}</span>
     ))}
   </h1>
-  <div class="monitor sample" aria-hidden="true">
-    <div class="screen">
-      <div class="win code focus" style="--c:var(--color-tile-1);left:3%">
-        <div class="bar"></div><div class="body"><div class="ln a"></div><div class="ln"></div><div class="ln b"></div><div class="ln"></div></div>
-      </div>
-      <div class="win" style="--c:var(--color-tile-3);right:3%">
-        <div class="bar"></div><div class="body"><div class="img"></div><div class="ln"></div></div>
-      </div>
-    </div>
-  </div>
+  <Monitor sample />
   <p class="lede">{m('landing.intro')}</p>
   <div class="cta">
     <a class="btn" href="#install" data-packages={JSON.stringify(packages)}>{m('landing.download')}</a>
@@ -53,6 +45,7 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
 </header>
 
 <script>
+  import { boxes } from './story-layouts';
   import { desktopPackage } from '../../lib/download.mjs';
 
   const action = document.querySelector<HTMLAnchorElement>('[data-packages]');
@@ -90,12 +83,26 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
       box.replaceChildren(svg);
       document.querySelector('.hero')?.getAnimations({ subtree: true }).forEach(a => a.cancel());
     });
-  }
-  if (!motion.matches) {
+
     // One load moment: the headline words fall out of a pile into tidy rows.
-    document.querySelectorAll<HTMLElement>('.hero .w').forEach((w, i) => w.animate(
+    const words = [...document.querySelectorAll<HTMLElement>('.hero .w')].map((w, i) => w.animate(
       [{ transform: `translate(${rand(-90, 90)}px, ${rand(40, 140)}px) rotate(${rand(-9, 9)}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
       { duration: 1100, delay: 150 + i * 50, easing: ease('--ease-expo-out'), fill: 'backwards' },
     ));
+
+    // The final tall layout is the server-rendered state, including without scripts.
+    const end = (a: Animation) => Number(a.effect!.getComputedTiming().endTime);
+    const start = Math.max(...falls.map(a => end(a) + 500), ...words.map(end));
+    const windows = document.querySelectorAll<HTMLElement>('.sample .win');
+    const pile = boxes('pile', 5, 'plain', 5);
+    const tall = boxes('tall', 5, 'plain', 5);
+    windows.forEach((win, i) => {
+      win.animate([
+        { ...pile[i], opacity: 0, transform: 'scale(.9)' },
+        { ...pile[i], opacity: 1, transform: 'none', offset: .14 },
+        { ...pile[i], opacity: 1, offset: .5, easing: ease('--ease-expo-in-out') },
+        { ...tall[i], opacity: 1 },
+      ], { delay: start + i * 120, duration: 1700, fill: 'backwards' });
+    });
   }
 </script>
