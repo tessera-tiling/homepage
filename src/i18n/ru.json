@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "Пять окон, сваленных там, где они открылись.",
   "landing.story.cap.tiling": "Те же пять окон в раскладке «{layout}».",
   "landing.story.cap.layout": "{name}. {i} из {n} встроенных раскладок.",
-  "landing.story.cap.shortcuts": "Фокус переходит от окна к окну с клавиатуры.",
+  "landing.story.cap.shortcuts": "Выделенные клавиши меняют раскладку или перемещают фокус.",
   "landing.story.cap.rules": "Небольшой диалог плавает. Плитки остаются на месте.",
   "landing.story.cap.multi": "«{a}» на одном мониторе, «{b}» на другом.",
   "landing.story.cap.platforms": "Та же раскладка под панелью {name}.",
@@ -316,8 +316,11 @@
   "help.faq": "Частые вопросы",
   "help.issue": "Сообщить о проблеме на GitHub",
   "landing.story.layouts": "Посмотрите, как те же окна меняют положение.",
-  "landing.story.focus": "Проследите, как переходит фокус.",
+  "landing.story.focus": "Посмотрите, как работают сочетания клавиш.",
   "landing.story.float": "Плавающее окно может остаться вне раскладки.",
   "landing.story.multi.body": "Сравните два экрана.",
-  "landing.play": "Воспроизвести анимацию"
+  "landing.play": "Воспроизвести анимацию",
+  "landing.shortcut.left": "Разместить главное окно слева",
+  "landing.shortcut.focus": "Перейти к следующему окну",
+  "landing.shortcut.top": "Разместить главное окно сверху"
 }

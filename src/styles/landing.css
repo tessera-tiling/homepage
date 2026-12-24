@@ -104,8 +104,10 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .plats li b { font-weight: 600 }
 .plats li.on { color: var(--color-text) }
 .plats li.on b { box-shadow: inset 0 -.35em 0 color-mix(in srgb, var(--color-tile-1) 16%, var(--color-surface)) }
-.keys { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem }
-.keys kbd { flex: 0 1 auto; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; min-width: min(4.2rem, 19vw); text-align: center; padding: .9rem .6rem .7rem; border-radius: 12px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-hair); box-shadow: 0 3px 0 var(--color-hair); transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-base), color var(--dur-base) }
+.keys { display: grid; gap: .9rem; list-style: none; margin: .65rem 0 0; padding: 0 }
+.keys li { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: center; line-height: 1.35 }
+.keys li > :first-child { display: flex; gap: .2rem }
+.keys kbd { flex: 0 1 auto; font-family: var(--font-sans); font-size: .9rem; font-weight: 600; min-width: 1.8rem; text-align: center; padding: .36rem; border-radius: 6px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-hair); box-shadow: 0 3px 0 var(--color-hair); transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-base), color var(--dur-base) }
 .keys kbd.on { transform: translateY(3px); box-shadow: none; background: var(--color-button); color: var(--color-on-button) }
 
 .live .chapter .inner:focus-within { opacity: 1; transform: none; transition: none }
@@ -240,6 +242,7 @@ section.compare { padding-top: 0 }
   .chapter .inner::before { margin-bottom: .8rem }
   .live .chapter.long { min-height: 200svh }
   .live .chapter.long .inner { top: 52svh }
+  .keys { font-size: .9rem; gap: .65rem }
   .plats li { grid-template-columns: 6rem 1fr; font-size: .92rem }
   .chapter h2 { font-size: calc(clamp(2.2rem, 11vw, 3.4rem) * .84); max-width: none }
   .chapter p { font-size: 1rem }

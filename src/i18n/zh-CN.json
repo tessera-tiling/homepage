@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "五个窗口，堆在它们打开的位置。",
   "landing.story.cap.tiling": "同样的五个窗口，使用{layout}布局。",
   "landing.story.cap.layout": "{name}。{n} 种内置布局中的第 {i} 种。",
-  "landing.story.cap.shortcuts": "用键盘让焦点在窗口之间移动。",
+  "landing.story.cap.shortcuts": "您可以用高亮显示的按键切换布局或移动焦点。",
   "landing.story.cap.rules": "小对话框浮动显示，平铺窗口保持不动。",
   "landing.story.cap.multi": "一台显示器用{a}，另一台用{b}。",
   "landing.story.cap.platforms": "同样的布局，在 {name} 面板下。",
@@ -316,8 +316,11 @@
   "help.faq": "常见问题",
   "help.issue": "在 GitHub 上报告问题",
   "landing.story.layouts": "看看同一组窗口如何变换位置。",
-  "landing.story.focus": "观察焦点如何在窗口间移动。",
+  "landing.story.focus": "请看每组快捷键的作用。",
   "landing.story.float": "浮动窗口可以留在布局之外。",
   "landing.story.multi.body": "对比两个屏幕。",
-  "landing.play": "播放动画"
+  "landing.play": "播放动画",
+  "landing.shortcut.left": "将主窗口放在左侧",
+  "landing.shortcut.focus": "将焦点移到下一个窗口",
+  "landing.shortcut.top": "将主窗口放在顶部"
 }

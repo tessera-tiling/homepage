@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "Five windows, piled where they opened.",
   "landing.story.cap.tiling": "The same five windows in the {layout} layout.",
   "landing.story.cap.layout": "{name}. {i} of the {n} built-in layouts.",
-  "landing.story.cap.shortcuts": "Focus moves from window to window, from the keyboard.",
+  "landing.story.cap.shortcuts": "The highlighted keys change the layout or move the focus.",
   "landing.story.cap.rules": "A small dialog floats. The tiles stay put.",
   "landing.story.cap.multi": "{a} on one monitor, {b} on the other.",
   "landing.story.cap.platforms": "The same layout, under the {name} panel.",
@@ -316,8 +316,11 @@
   "help.faq": "Frequently asked questions",
   "help.issue": "Report a problem on GitHub",
   "landing.story.layouts": "Watch the same windows change places.",
-  "landing.story.focus": "Watch the focus move.",
+  "landing.story.focus": "Watch what each shortcut does.",
   "landing.story.float": "A floating window can stay outside the layout.",
   "landing.story.multi.body": "Compare the two screens.",
-  "landing.play": "Play animation"
+  "landing.play": "Play animation",
+  "landing.shortcut.left": "Put the main window on the left",
+  "landing.shortcut.focus": "Focus the next window",
+  "landing.shortcut.top": "Put the main window at the top"
 }

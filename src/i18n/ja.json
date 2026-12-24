@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "開いた場所に重なった5つのウィンドウ。",
   "landing.story.cap.tiling": "同じ5つのウィンドウを{layout}レイアウトで。",
   "landing.story.cap.layout": "{name}。{n} 種類の組み込みレイアウトのうち {i} 番目。",
-  "landing.story.cap.shortcuts": "キーボードで、フォーカスがウィンドウからウィンドウへ移ります。",
+  "landing.story.cap.shortcuts": "強調されたキーで配置やフォーカスが変わります。",
   "landing.story.cap.rules": "小さなダイアログはフローティング。タイルはそのまま。",
   "landing.story.cap.multi": "一方のモニターは{a}、もう一方は{b}。",
   "landing.story.cap.platforms": "同じレイアウトを {name} のパネルの下で。",
@@ -316,8 +316,11 @@
   "help.faq": "よくある質問",
   "help.issue": "GitHub で問題を報告",
   "landing.story.layouts": "同じウィンドウの配置が変わる様子をご覧ください。",
-  "landing.story.focus": "フォーカスの移動を追ってみましょう。",
+  "landing.story.focus": "各ショートカットの動きをご覧ください。",
   "landing.story.float": "フローティングウィンドウは配置から外せます。",
   "landing.story.multi.body": "2 つの画面を比べてみましょう。",
-  "landing.play": "アニメーションを再生"
+  "landing.play": "アニメーションを再生",
+  "landing.shortcut.left": "メインウィンドウを左に配置",
+  "landing.shortcut.focus": "次のウィンドウにフォーカスを移動",
+  "landing.shortcut.top": "メインウィンドウを上に配置"
 }

@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "Cinco ventanas, apiladas donde se abrieron.",
   "landing.story.cap.tiling": "Las mismas cinco ventanas con la disposición {layout}.",
   "landing.story.cap.layout": "{name}. {i} de las {n} disposiciones incluidas.",
-  "landing.story.cap.shortcuts": "El foco pasa de ventana en ventana, desde el teclado.",
+  "landing.story.cap.shortcuts": "Las teclas resaltadas cambian la distribución o el foco.",
   "landing.story.cap.rules": "Un pequeño diálogo flota. Los mosaicos se quedan en su sitio.",
   "landing.story.cap.multi": "{a} en un monitor, {b} en el otro.",
   "landing.story.cap.platforms": "La misma disposición, bajo el panel de {name}.",
@@ -316,8 +316,11 @@
   "help.faq": "Preguntas frecuentes",
   "help.issue": "Informar de un problema en GitHub",
   "landing.story.layouts": "Observa cómo cambian de sitio las mismas ventanas.",
-  "landing.story.focus": "Sigue el foco de una ventana a otra.",
+  "landing.story.focus": "Mira qué hace cada atajo.",
   "landing.story.float": "Una ventana flotante puede quedar fuera de la disposición.",
   "landing.story.multi.body": "Compara las dos pantallas.",
-  "landing.play": "Reproducir animación"
+  "landing.play": "Reproducir animación",
+  "landing.shortcut.left": "Colocar la ventana principal a la izquierda",
+  "landing.shortcut.focus": "Pasar a la siguiente ventana",
+  "landing.shortcut.top": "Colocar la ventana principal arriba"
 }

@@ -9,6 +9,11 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const m = (key: string, vars?: Record<string, string | number>) => t(locale, key as MessageKey, vars);
 const layoutName = (k: string) => m(`gallery.layout.${k}`);
+const shortcuts = [
+  { key: 'A', action: 'left', layout: 'tall', focus: 0 },
+  { key: 'K', action: 'focus', layout: 'tall', focus: 1 },
+  { key: 'S', action: 'top', layout: 'wide', focus: 1 },
+];
 const profile = { gnome: 'gnome-wayland', kde: 'plasma-wayland', xfce: 'xfce-x11', macos: 'macos', windows: 'windows-11' };
 const plats = PLATFORMS.map(p => m(`platform.profile.${profile[p]}.name`));
 // Copy the script needs while it drives the stage; {markers} are filled in there.
@@ -16,6 +21,7 @@ const copy = {
   names: Object.fromEntries(CYCLE.map((k) => [k, layoutName(k)])),
   plats,
   count: layoutCount,
+  shortcuts,
   cap: {
     problem: m('landing.story.cap.problem'),
     tiling: m('landing.story.cap.tiling', { layout: layoutName('tall') }),
@@ -72,9 +78,18 @@ const copy = {
     <section class="chapter long" data-ch="shortcuts" aria-labelledby="c4"><div class="inner">
       <h2 id="c4">{m('landing.feature2.title')}</h2>
       <p>{m('landing.story.focus')}</p>
-      <div class="keys" aria-hidden="true"><kbd>mod1</kbd><kbd>mod2</kbd><kbd>mod3</kbd><kbd>mod4</kbd></div>
+      <b data-system>Linux</b>
+      <ul class="keys">
+        {shortcuts.map(({ key, action }) => (
+          <li>
+            <span aria-hidden="true"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>{key}</kbd></span>
+            <span class="sr-only">Alt + Shift + {key}</span>
+            <span>{m(`landing.shortcut.${action}`)}</span>
+          </li>
+        ))}
+      </ul>
       </div>
-      <div class="still" aria-hidden="true"><Monitor focus={2} /></div>
+      <div class="still" aria-hidden="true"><Monitor focus={1} /></div>
     </section>
 
     <section class="chapter" data-ch="rules" aria-labelledby="c5"><div class="inner">
@@ -111,6 +126,7 @@ const copy = {
 </div>
 
 <script>
+  import { desktopSystem } from '../../lib/download.mjs';
   import { boxes, CYCLE, PLATFORMS } from './story-layouts';
 
   const story = document.querySelector<HTMLElement>('[data-story]')!;
@@ -180,15 +196,25 @@ const copy = {
     problem: () => go({ ...solo, layout: 'pile', n: 5, focus: 4 }, copy.cap.problem),
     tiling: () => go({ ...solo, layout: 'tall', n: 5, focus: 0 }, copy.cap.tiling),
     layouts: () => go(solo),
-    shortcuts: () => go({ ...solo, layout: 'tall', n: 5 }, copy.cap.shortcuts),
     rules: () => go({ ...solo, layout: 'tall', n: 4, dialog: true, focus: 0 }, copy.cap.rules),
     multi: () => go({ ...solo, layout: 'tall', n: 5, multi: true, focus: 0 }, copy.cap.multi),
-    platforms: () => go({ layout: 'grid', n: 4, dialog: false, multi: false }),
+    platforms: () => go({ layout: 'grid', n: 4, dialog: false, multi: false, focus: 0 }),
     pro: () => go({ ...solo, layout: 'spiral', n: 5, focus: 1 }, copy.cap.pro, copy.cap.hud),
   };
   // Long chapters scrub through steps as they scroll; `step` remembers the last one shown.
   const step: Record<string, number> = {};
-  const keys = $$('.keys kbd'), cycle = $$('.cycle li'), plats = $$('.plats li');
+  const keys = $$('.keys li');
+  const system = desktopSystem(navigator) ?? 'Linux';
+  story.querySelector('[data-system]')!.textContent = system;
+  if (system === 'macOS') {
+    keys.forEach(row => {
+      const [alt, shift, letter] = $$('kbd', row);
+      alt.textContent = '⌥';
+      shift.textContent = '⇧';
+      row.querySelector('.sr-only')!.textContent = `Option + Shift + ${letter.textContent}`;
+    });
+  }
+  const cycle = $$('.cycle li'), plats = $$('.plats li');
   const SCRUB: Record<string, (i: number) => void> = {
     layouts: (i) => {
       const k = CYCLE[i];
@@ -196,17 +222,16 @@ const copy = {
       go({ layout: k, n: 5, focus: 0 }, fill(copy.cap.layout, { name: copy.names[k], i: i + 1, n: copy.count }), copy.names[k]);
     },
     shortcuts: (i) => {
-      const key = keys[i % 4];
-      keys.forEach((x) => x.classList.toggle('on', x === key));
-      setTimeout(() => key.classList.remove('on'), 260);
-      go({ focus: i });
+      const { layout, focus } = copy.shortcuts[i];
+      keys.forEach((row, j) => $$('kbd', row).forEach(cap => cap.classList.toggle('on', i === j)));
+      go({ ...solo, layout, focus, n: 5 }, copy.cap.shortcuts);
     },
     platforms: (i) => {
       plats.forEach((li, j) => li.classList.toggle('on', j === i));
       go({ platform: PLATFORMS[i] }, fill(copy.cap.platforms, { name: copy.plats[i] }));
     },
   };
-  const steps: Record<string, number> = { layouts: CYCLE.length, shortcuts: 5, platforms: PLATFORMS.length };
+  const steps: Record<string, number> = { layouts: CYCLE.length, shortcuts: keys.length, platforms: PLATFORMS.length };
 
   const chapters = $$('.chapter');
   const rigs = story.querySelector<HTMLElement>('.rigs')!;
@@ -215,10 +240,11 @@ const copy = {
     const line = innerHeight * .55;
     const hit = chapters.find((ch) => { const r = ch.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
     if (hit !== active) {
+      if (active?.dataset.ch === 'shortcuts') $$('.keys kbd.on').forEach(cap => cap.classList.remove('on'));
       active = hit;
       for (const k in step) delete step[k];
       // A chapter, once reached, stays revealed: faded text would fail contrast.
-      if (hit) { hit.classList.add('on'); CH[hit.dataset.ch!](); }
+      if (hit) { hit.classList.add('on'); CH[hit.dataset.ch!]?.(); }
     }
     const k = hit?.dataset.ch;
     if (hit && k && SCRUB[k]) {

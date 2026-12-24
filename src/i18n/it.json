@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "Cinque finestre, ammucchiate dove si sono aperte.",
   "landing.story.cap.tiling": "Le stesse cinque finestre nel layout {layout}.",
   "landing.story.cap.layout": "{name}. {i} dei {n} layout integrati.",
-  "landing.story.cap.shortcuts": "Il focus passa da una finestra all'altra, dalla tastiera.",
+  "landing.story.cap.shortcuts": "I tasti evidenziati cambiano la disposizione o la finestra attiva.",
   "landing.story.cap.rules": "Una piccola finestra di dialogo resta mobile. Le tessere restano al loro posto.",
   "landing.story.cap.multi": "{a} su un monitor, {b} sull'altro.",
   "landing.story.cap.platforms": "Lo stesso layout, sotto il pannello di {name}.",
@@ -316,8 +316,11 @@
   "help.faq": "Domande frequenti",
   "help.issue": "Segnala un problema su GitHub",
   "landing.story.layouts": "Guarda come cambiano posto le stesse finestre.",
-  "landing.story.focus": "Segui il passaggio del focus.",
+  "landing.story.focus": "Guarda cosa fa ogni scorciatoia.",
   "landing.story.float": "Una finestra mobile può restare fuori dal layout.",
   "landing.story.multi.body": "Confronta i due schermi.",
-  "landing.play": "Riproduci animazione"
+  "landing.play": "Riproduci animazione",
+  "landing.shortcut.left": "Disponi la finestra principale a sinistra",
+  "landing.shortcut.focus": "Passa alla finestra successiva",
+  "landing.shortcut.top": "Disponi la finestra principale in alto"
 }

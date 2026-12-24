@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "Fünf Fenster, gestapelt, wo sie sich geöffnet haben.",
   "landing.story.cap.tiling": "Dieselben fünf Fenster im Layout {layout}.",
   "landing.story.cap.layout": "{name}. {i} von {n} integrierten Layouts.",
-  "landing.story.cap.shortcuts": "Der Fokus wandert per Tastatur von Fenster zu Fenster.",
+  "landing.story.cap.shortcuts": "Die markierten Tasten ändern das Layout oder verschieben den Fokus.",
   "landing.story.cap.rules": "Ein kleiner Dialog schwebt. Die Kacheln bleiben, wo sie sind.",
   "landing.story.cap.multi": "{a} auf einem Monitor, {b} auf dem anderen.",
   "landing.story.cap.platforms": "Dasselbe Layout, unter der Leiste von {name}.",
@@ -316,8 +316,11 @@
   "help.faq": "Häufige Fragen",
   "help.issue": "Problem auf GitHub melden",
   "landing.story.layouts": "Beobachten Sie, wie dieselben Fenster die Plätze tauschen.",
-  "landing.story.focus": "Verfolgen Sie, wie der Fokus wechselt.",
+  "landing.story.focus": "Sehen Sie, was die Tastenkürzel bewirken.",
   "landing.story.float": "Ein schwebendes Fenster kann außerhalb der Anordnung bleiben.",
   "landing.story.multi.body": "Vergleichen Sie die beiden Bildschirme.",
-  "landing.play": "Animation abspielen"
+  "landing.play": "Animation abspielen",
+  "landing.shortcut.left": "Hauptfenster links anordnen",
+  "landing.shortcut.focus": "Zum nächsten Fenster wechseln",
+  "landing.shortcut.top": "Hauptfenster oben anordnen"
 }

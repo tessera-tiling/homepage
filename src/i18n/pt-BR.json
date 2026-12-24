@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "Cinco janelas, empilhadas onde abriram.",
   "landing.story.cap.tiling": "As mesmas cinco janelas no layout {layout}.",
   "landing.story.cap.layout": "{name}. {i} dos {n} layouts incluídos.",
-  "landing.story.cap.shortcuts": "O foco passa de janela em janela, pelo teclado.",
+  "landing.story.cap.shortcuts": "As teclas destacadas mudam a disposição ou o foco.",
   "landing.story.cap.rules": "Uma pequena caixa de diálogo flutua. Os blocos ficam no lugar.",
   "landing.story.cap.multi": "{a} em um monitor, {b} no outro.",
   "landing.story.cap.platforms": "O mesmo layout, sob o painel do {name}.",
@@ -316,8 +316,11 @@
   "help.faq": "Perguntas frequentes",
   "help.issue": "Relatar um problema no GitHub",
   "landing.story.layouts": "Veja as mesmas janelas mudarem de lugar.",
-  "landing.story.focus": "Acompanhe a mudança de foco.",
+  "landing.story.focus": "Veja o que cada atalho faz.",
   "landing.story.float": "Uma janela flutuante pode ficar fora do layout.",
   "landing.story.multi.body": "Compare as duas telas.",
-  "landing.play": "Reproduzir animação"
+  "landing.play": "Reproduzir animação",
+  "landing.shortcut.left": "Colocar a janela principal à esquerda",
+  "landing.shortcut.focus": "Passar para a próxima janela",
+  "landing.shortcut.top": "Colocar a janela principal no topo"
 }

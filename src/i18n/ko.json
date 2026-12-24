@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "열린 자리에 쌓인 창 다섯 개.",
   "landing.story.cap.tiling": "같은 창 다섯 개를 {layout} 레이아웃으로.",
   "landing.story.cap.layout": "{name}. 기본 제공 레이아웃 {n}개 중 {i}번째.",
-  "landing.story.cap.shortcuts": "키보드로 포커스가 창에서 창으로 옮겨 갑니다.",
+  "landing.story.cap.shortcuts": "강조된 키로 배치를 바꾸거나 초점을 옮깁니다.",
   "landing.story.cap.rules": "작은 대화 상자는 떠 있고, 타일은 그대로 있습니다.",
   "landing.story.cap.multi": "한 모니터에는 {a}, 다른 모니터에는 {b}.",
   "landing.story.cap.platforms": "같은 레이아웃, {name} 패널 아래에서.",
@@ -316,8 +316,11 @@
   "help.faq": "자주 묻는 질문",
   "help.issue": "GitHub에 문제 신고",
   "landing.story.layouts": "같은 창이 어떻게 자리를 바꾸는지 보세요.",
-  "landing.story.focus": "초점이 옮겨 가는 모습을 살펴보세요.",
+  "landing.story.focus": "각 단축키의 동작을 확인하세요.",
   "landing.story.float": "떠 있는 창은 레이아웃 밖에 둘 수 있습니다.",
   "landing.story.multi.body": "두 화면을 비교해 보세요.",
-  "landing.play": "애니메이션 재생"
+  "landing.play": "애니메이션 재생",
+  "landing.shortcut.left": "주 창을 왼쪽에 배치",
+  "landing.shortcut.focus": "다음 창으로 초점 이동",
+  "landing.shortcut.top": "주 창을 위쪽에 배치"
 }

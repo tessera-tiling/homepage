@@ -245,7 +245,7 @@
   "landing.story.cap.problem": "Cinq fenêtres, empilées là où elles se sont ouvertes.",
   "landing.story.cap.tiling": "Les mêmes cinq fenêtres dans la disposition {layout}.",
   "landing.story.cap.layout": "{name}. {i} des {n} dispositions intégrées.",
-  "landing.story.cap.shortcuts": "Le focus passe d'une fenêtre à l'autre, au clavier.",
+  "landing.story.cap.shortcuts": "Les touches en surbrillance changent la disposition ou la fenêtre active.",
   "landing.story.cap.rules": "Une petite boîte de dialogue flotte. Les tuiles restent en place.",
   "landing.story.cap.multi": "{a} sur un écran, {b} sur l'autre.",
   "landing.story.cap.platforms": "La même disposition, sous le panneau de {name}.",
@@ -316,8 +316,11 @@
   "help.faq": "Questions fréquentes",
   "help.issue": "Signaler un problème sur GitHub",
   "landing.story.layouts": "Observez les mêmes fenêtres changer de place.",
-  "landing.story.focus": "Suivez le passage du focus d’une fenêtre à l’autre.",
+  "landing.story.focus": "Découvrez l’effet de chaque raccourci.",
   "landing.story.float": "Une fenêtre flottante peut rester à part.",
   "landing.story.multi.body": "Comparez les deux écrans.",
-  "landing.play": "Lancer l’animation"
+  "landing.play": "Lancer l’animation",
+  "landing.shortcut.left": "Placer la fenêtre principale à gauche",
+  "landing.shortcut.focus": "Activer la fenêtre suivante",
+  "landing.shortcut.top": "Placer la fenêtre principale en haut"
 }
