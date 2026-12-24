@@ -329,5 +329,6 @@
   "landing.desktop.macos": "Permita que o Tessera mova as janelas.",
   "landing.desktop.windows": "O Tessera organiza as janelas abertas.",
   "landing.assistant": "Permita que um assistente compatível controle o Tessera no Linux, macOS ou Windows.",
-  "landing.session": "Antes de instalar, siga o link do seu ambiente de trabalho para conferir qual sessão usar."
+  "landing.session": "Antes de instalar, siga o link do seu ambiente de trabalho para conferir qual sessão usar.",
+  "landing.compare.scroll": "Role para os lados para ver todas as colunas"
 }

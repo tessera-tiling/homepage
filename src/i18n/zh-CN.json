@@ -329,5 +329,6 @@
   "landing.desktop.macos": "请允许 Tessera 移动窗口。",
   "landing.desktop.windows": "Tessera 会排列您打开的窗口。",
   "landing.assistant": "您可以让兼容的助手在 Linux、macOS 或 Windows 上控制 Tessera。",
-  "landing.session": "安装前，请点击您所用桌面的链接，确认需要哪种会话。"
+  "landing.session": "安装前，请点击您所用桌面的链接，确认需要哪种会话。",
+  "landing.compare.scroll": "请左右滚动以查看所有列"
 }

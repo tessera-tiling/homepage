@@ -329,5 +329,6 @@
   "landing.desktop.macos": "Tessera にウィンドウの移動を許可してください。",
   "landing.desktop.windows": "Tessera が開いているウィンドウを整列します。",
   "landing.assistant": "Linux、macOS、Windows で対応するアシスタントに Tessera の操作を任せられます。",
-  "landing.session": "インストール前に、お使いのデスクトップのリンクから必要なセッションを確認してください。"
+  "landing.session": "インストール前に、お使いのデスクトップのリンクから必要なセッションを確認してください。",
+  "landing.compare.scroll": "左右にスクロールしてすべての列を表示"
 }

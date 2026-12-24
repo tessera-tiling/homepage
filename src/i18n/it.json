@@ -329,5 +329,6 @@
   "landing.desktop.macos": "Consenti a Tessera di spostare le finestre.",
   "landing.desktop.windows": "Tessera dispone le finestre aperte.",
   "landing.assistant": "Consenti a un assistente compatibile di controllare Tessera su Linux, macOS o Windows.",
-  "landing.session": "Prima di installare, segui il collegamento del tuo desktop per verificare quale sessione usare."
+  "landing.session": "Prima di installare, segui il collegamento del tuo desktop per verificare quale sessione usare.",
+  "landing.compare.scroll": "Scorri in orizzontale per vedere tutte le colonne"
 }

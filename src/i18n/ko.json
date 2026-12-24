@@ -290,7 +290,7 @@
   "landing.feature23.title": "스크래치패드",
   "landing.feature23.body": "창을 숨겼다가 필요할 때 다시 불러오세요.",
   "landing.feature24.title": "프레젠테이션 모드",
-  "landing.feature24.body": "발표 모드에서는 화면 알림 카드를 끄고 스크래치패드 창을 숨기며 스마트 간격을 사용합니다.",
+  "landing.feature24.body": "프레젠테이션 모드에서는 화면 알림 카드를 끄고 스크래치패드 창을 숨기며 스마트 간격을 사용합니다.",
   "access.heading": "접근성",
   "access.gap": "GNOME과 Xfce에서는 현재 레이아웃을 보여 주는 카드를 화면 읽기 프로그램이 읽지 않을 수 있습니다.",
   "access.keyboard.title": "키보드",
@@ -329,5 +329,6 @@
   "landing.desktop.macos": "Tessera가 창을 옮길 수 있도록 허용하세요.",
   "landing.desktop.windows": "Tessera가 열려 있는 창을 정렬합니다.",
   "landing.assistant": "Linux, macOS, Windows에서 호환되는 도우미가 Tessera를 제어하도록 허용하세요.",
-  "landing.session": "설치하기 전에 데스크톱 링크에서 필요한 세션을 확인하세요."
+  "landing.session": "설치하기 전에 데스크톱 링크에서 필요한 세션을 확인하세요.",
+  "landing.compare.scroll": "좌우로 스크롤하여 모든 열 보기"
 }

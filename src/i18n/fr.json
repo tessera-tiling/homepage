@@ -329,5 +329,6 @@
   "landing.desktop.macos": "Autorisez Tessera à déplacer les fenêtres.",
   "landing.desktop.windows": "Tessera organise vos fenêtres ouvertes.",
   "landing.assistant": "Confiez le contrôle de Tessera à un assistant compatible sous Linux, macOS ou Windows.",
-  "landing.session": "Avant l’installation, suivez le lien de votre bureau pour vérifier la session requise."
+  "landing.session": "Avant l’installation, suivez le lien de votre bureau pour vérifier la session requise.",
+  "landing.compare.scroll": "Faites défiler horizontalement pour voir toutes les colonnes"
 }

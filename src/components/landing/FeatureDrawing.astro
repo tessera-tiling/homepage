@@ -28,8 +28,8 @@ const tiles = drawings[id];
   </svg>
 )}
 <style>
-  .drawing { width: 100%; background: var(--monitor); border: 1px solid var(--ink); border-radius: 8px }
-  g rect:first-child { fill: var(--gray-0); stroke: var(--hair-strong) }
-  path, .key { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none }
-  .key { fill: var(--tile-mist-1); stroke-width: 1 }
+  .drawing { width: 100%; background: light-dark(var(--monitor), var(--gray-dk-800)); border: 1px solid var(--color-border-control); border-radius: 8px }
+  g rect:first-child { fill: var(--color-surface); stroke: var(--color-border-control) }
+  path, .key { stroke: var(--color-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none }
+  .key { fill: light-dark(var(--tile-mist-1), var(--gray-dk-700)); stroke-width: 1 }
 </style>

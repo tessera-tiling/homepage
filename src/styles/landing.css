@@ -206,18 +206,22 @@ section.plain { max-width: 1500px; margin: 0 auto; padding: clamp(2rem, 5vh, 4re
 .steps li:nth-child(3)::before { color: var(--color-tile-4) }
 .steps h3 { margin: 0 0 .5rem; font-size: 1.45rem; letter-spacing: -.015em }
 .steps p { margin: 0; color: var(--color-text-muted); max-width: 30ch }
-.mini { grid-row: 4; margin-top: 1.8rem; aspect-ratio: 16 / 10; border-radius: 12px; border: 1.5px solid var(--ink); background: var(--monitor); position: relative; overflow: hidden }
-.mini i { position: absolute; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: var(--gray-0); box-shadow: 0 8px 14px -10px var(--shadow-ink) }
+.mini { grid-row: 4; margin-top: 1.8rem; aspect-ratio: 16 / 10; border-radius: 12px; border: 1.5px solid light-dark(var(--ink), var(--gray-dk-500)); background: light-dark(var(--monitor), var(--gray-dk-800)); position: relative; overflow: hidden }
+.mini i { position: absolute; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: var(--color-surface); box-shadow: 0 8px 14px -10px var(--shadow-ink) }
 .mini i::before { content: ""; position: absolute; left: 6px; top: 6px; width: 8px; height: 8px; border-radius: 2px; background: var(--c) }
-.mini.grid i { border: 1.5px dashed var(--hair-strong); background: none; box-shadow: none }
+.mini.grid i { border: 1.5px dashed light-dark(var(--hair-strong), var(--gray-dk-500)); background: none; box-shadow: none }
 .mini.grid i::before { display: none }
-.mini.grid b { position: absolute; inset: auto 8% 9% auto; font: 400 .78rem var(--font-mono); color: var(--graphite) }
+.mini.grid b { position: absolute; inset: auto 8% 9% auto; font: 400 .78rem var(--font-mono); color: var(--color-text-muted) }
 .note { margin: clamp(3rem, 7vh, 5rem) 0 0; font-size: clamp(1.6rem, 3.4vw, 3rem); font-weight: 550; line-height: 1.05; letter-spacing: -.03em; max-width: 22ch; padding-top: 1.4rem; text-wrap: balance;
   background: linear-gradient(90deg, var(--color-tile-1) 0 25%, var(--color-tile-2) 25% 50%, var(--color-tile-3) 50% 75%, var(--color-tile-4) 75%) top left / 7rem 6px no-repeat }
 section.compare { padding-top: 0 }
 .compare h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: var(--tracking-serif); margin: 0 0 .6rem }
 .compare > p { color: var(--color-text-muted); max-width: 60ch; margin: 0 0 2rem }
-.tablewrap { overflow-x: auto; border-top: 1.5px solid var(--color-text) }
+#compare-scroll { display: none }
+@media screen and (max-width: 45.5rem) {
+  #compare-scroll { display: block; margin: 0 0 .65rem; font-size: .9rem }
+}
+.tablewrap { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border-top: 1.5px solid var(--color-text) }
 .compare table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .98rem }
 .compare th, .compare td { text-align: start; vertical-align: top; padding: 1rem 1.2rem 1rem 0; border-bottom: 1px solid var(--color-hair) }
 .compare thead th { font-weight: 600; color: var(--color-text-muted); font-size: .9rem }

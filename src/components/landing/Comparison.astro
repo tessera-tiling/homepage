@@ -14,7 +14,8 @@ type Cell = { value: string; source_url?: string; claim?: string };
 <section class="plain compare" aria-labelledby="compare-title">
   <h2 id="compare-title">{m('landing.compare.title')}</h2>
   <p>{m('landing.compare.intro')}</p>
-  <div class="tablewrap" role="region" aria-labelledby="compare-caption" tabindex="0">
+  <p id="compare-scroll"><span aria-hidden="true">↔</span> {m('landing.compare.scroll')}</p>
+  <div class="tablewrap" role="region" aria-describedby="compare-scroll" aria-labelledby="compare-caption" tabindex="0">
     <table>
       <caption id="compare-caption" class="sr-only">{m('landing.compare.caption')}</caption>
       <thead>
