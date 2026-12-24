@@ -6,8 +6,8 @@ const here = dirname(import.meta.filename);
 const CHECKS = [
   ['check-tokens.mjs', ['--self-test']],
   ['check-tokens.mjs', []],
-  ['render-og.mjs', ['--self-test']],
-  ['render-og.mjs', ['--check']],
+  ['render-touch-icon.mjs', ['--self-test']],
+  ['render-touch-icon.mjs', ['--check']],
   ['check-i18n.mjs', []],
   ['check-features.mjs', ['dist']],
   ['check-head.mjs', ['--self-test']],

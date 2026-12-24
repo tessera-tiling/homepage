@@ -58,6 +58,14 @@ that repo; to refresh them, copy the files again.
 | `crates/tessera-ui/assets/layouts/*.svg` | `src/assets/app/layouts/` |
 | `crates/tessera-pro/EULA.txt` | `src/data/EULA.txt` (change the digest in `scripts/check-agreement.mjs` in the same commit) |
 
+## Cards for shared links
+
+`public/og/home-<language>.png` (light, for the site) and `docs-<language>.png` (dark, for the documentation) are drawn by
+`scripts/og/render.mjs` and committed. The build does not draw them, because some languages use fonts of the computer that
+drew them. After a change of the page title, run `npm run build`, then
+`NOTO_SERIF_KR=<path of NotoSerifKR[wght].ttf> npm run render-og`, look at the pictures and commit them. The Korean font is
+Noto Serif KR (SIL Open Font License 1.1); it is not part of this repository.
+
 ## License
 
 `LICENSE` (MIT) covers only this website. It does not cover Tessera, whose

@@ -27,7 +27,7 @@ const intro = m('landing.intro');
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Tessera', applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Linux, macOS, Windows 11', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-  downloadUrl: PKG_URL, url: new URL(`/${locale}/`, Astro.site).href, image: 'https://tesseratiling.app/og-card.png', description: intro,
+  downloadUrl: PKG_URL, url: new URL(`/${locale}/`, Astro.site).href, image: new URL(`/og/home-${locale}.png`, Astro.site).href, description: intro,
 };
 ---
 <BaseLayout locale={locale} title={`Tessera — ${m('landing.title').replaceAll('\u2060', '')}`} description={intro} skip={m('landing.skip')} jsonLd={jsonLd}>
