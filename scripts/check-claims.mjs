@@ -85,6 +85,10 @@ export function check(root, now = Date.now()) {
 export function onlineUrls(c, release) {
   const urls = [];
   if (c.package_url) urls.push(c.package_url);
+  // The evidence can name the release that has the file: the macOS files can be one version behind.
+  if (c.evidence?.includes('/releases/download/')) {
+    release = { url: c.evidence, version: c.evidence.split('/').pop().replace(/^v/, '') };
+  }
   if (release.url && release.version && c.artifact) {
     const version = /\.(deb|rpm)$/.test(c.artifact) ? packageVersion(release.version) : release.version;
     const artifact = c.artifact.replaceAll('{version}', version);
@@ -209,6 +213,12 @@ async function selfTest() {
     if (dmgUrl[0] !== 'https://example.org/r/tessera-1.0.0-alpha.1-macos-universal.dmg') {
       return fail('non-package pre-release asset was rewritten', dmgUrl);
     }
+    const [behind] = onlineUrls({ artifact: 'tessera-{version}-macos-universal.dmg', evidence: 'https://example.org/releases/download/0.9.0' }, pre);
+    if (behind !== 'https://example.org/releases/download/0.9.0/tessera-0.9.0-macos-universal.dmg') {
+      return fail('the version before was not used', [behind]);
+    }
+    const [page] = onlineUrls({ artifact: 'a-{version}.tar.gz', evidence: 'https://example.org/packages/a' }, pre);
+    if (page !== 'https://example.org/r/a-1.0.0-alpha.1.tar.gz') return fail('a package page was read as a release', [page]);
     console.log(`self-test ok: valid fixture passes, ${Object.keys(defects).length} seeded defects + ${Object.keys(onlineDefects).length} online defects rejected`);
     return 0;
   } finally {

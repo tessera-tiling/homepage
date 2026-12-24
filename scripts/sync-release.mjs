@@ -76,6 +76,8 @@ export function computeReleaseSync(release, currentRelease, currentChannels, rep
     if (matchesChannelArtifact(channel, version, assetNames)) {
       return { ...channel, released: true, evidence: url };
     }
+    // The macOS files can join a release later: until then the last version that has them stays.
+    if (channel.system === 'macos' && channel.released) return channel;
     return { ...channel, released: false, evidence: '' };
   });
 
@@ -194,6 +196,17 @@ function runSelftest() {
   assert.equal(alphaById['tarball-x86_64'].released, true);
   assert.equal(alphaById['dmg'].released, true);
   assert.equal(alphaById['deb-arm64'].released, false);
+
+  // 2c. The macOS files follow the others: the download of the version before stays until they are there
+  const later = { ...sampleRelease, tag_name: '0.2.0', assets: [{ name: 'tessera-0.2.0-linux-x86_64.tar.gz' }] };
+  const early = computeReleaseSync(later, first.release, first.channels);
+  const dmg = (sync) => sync.channels.find((c) => c.id === 'dmg');
+  assert.equal(early.release.version, '0.2.0');
+  assert.deepEqual(dmg(early), byId['dmg']);
+  const complete = computeReleaseSync(
+    { ...later, assets: [...later.assets, { name: 'tessera-0.2.0-macos-universal.dmg' }] }, early.release, early.channels,
+  );
+  assert.equal(dmg(complete).evidence, complete.release.url);
 
   // 3. Re-running with identical data is idempotent
   const second = computeReleaseSync(sampleRelease, first.release, first.channels);

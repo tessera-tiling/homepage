@@ -3,7 +3,6 @@ import Monitor from './Monitor.astro';
 import iconSvg from '../../assets/app/icons/app.tesseratiling.Tessera.svg?raw';
 import animated from '../../assets/app/icons/tessera-animated.svg?url';
 import channels from '../../data/channels.json';
-import release from '../../data/release.json';
 import { t, type Locale, type MessageKey } from '../../i18n';
 
 interface Props { locale: Locale }
@@ -19,10 +18,12 @@ const plain = title.replaceAll('\u2060', '');
 const cut = plain.search(/(?<=[.!?。！？])\s*/);
 const lines = (cut > 0 ? [plain.slice(0, cut), plain.slice(cut)] : [plain]).map((line) => line.trim().split(/\s+/));
 const packages = Object.fromEntries(channels.flatMap(channel => {
-  if (!['dmg', 'msi-x64', 'msi-arm64'].includes(channel.id) || !channel.released || !channel.artifact || !release.url || !release.version) return [];
+  if (!['dmg', 'msi-x64', 'msi-arm64'].includes(channel.id) || !channel.released || !channel.artifact) return [];
+  // The evidence is the address of the release that has the file; the macOS file can be one version behind.
+  const version = channel.evidence.split('/').pop()!.replace(/^v/, '');
   const name = channel.system === 'macos' ? 'macOS' : 'Windows 11';
   return [[channel.id, {
-    url: release.url + '/' + channel.artifact.replace('{version}', release.version),
+    url: channel.evidence + '/' + channel.artifact.replace('{version}', version),
     label: [m('landing.download'), name, channel.label].join(' '),
   }]];
 }));
