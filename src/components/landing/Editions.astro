@@ -1,4 +1,5 @@
 ---
+import ProHighlights from './ProHighlights.astro';
 import product from '../../data/product.json';
 import { t, type Locale, type MessageKey } from '../../i18n';
 import { pro } from '../../lib/routes';
@@ -6,7 +7,7 @@ import { pro } from '../../lib/routes';
 interface Props { locale: Locale; home?: boolean }
 const { locale, home } = Astro.props;
 const m = (key: MessageKey) => t(locale, key, { price: product.price_usd });
-const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profiles', 'pro.sessions', home ? 'landing.assistant' : 'pro.mcp'] as const;
+const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profiles', 'pro.sessions', 'pro.mcp'] as const;
 ---
 <section class:list={['editions', { plain: home }]} aria-labelledby={home ? 'pro' : undefined}>
   {home && <h2 class="big" id="pro" tabindex="-1">{m('nav.editions')}</h2>}
@@ -21,14 +22,17 @@ const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profi
     <div>
       {home && <h3>{m('nav.pro')}</h3>}
       <p>{m('pro.intro')}{!home && ' '}{!home && <span>{m('pro.free')}</span>}</p>
-      <ul>{benefits.map(key => <li>{m(key)}</li>)}</ul>
-      <p>{m('landing.pro.key')}</p>
-      <p>{m('pro.flatpak')}</p>
-      <div class="purchase">
-        <strong>{m('pro.price')}</strong>
-        <a class={home ? 'btn' : 'pill'} href={product.payment_link ?? '/buy/'}>{m('pro.buy')}</a>
-        {home && <a href={pro(locale)}>{m('nav.pro')}</a>}
-      </div>
+      {!home && <ul>{benefits.map(key => <li>{m(key)}</li>)}</ul>}
+    </div>
+  </div>
+  {home && <ProHighlights locale={locale} />}
+  <div class:list={[{ terms: home }]}>
+    <p>{m('landing.pro.key')}</p>
+    <p>{m('pro.flatpak')}</p>
+    <div class="purchase">
+      <strong>{m('pro.price')}</strong>
+      <a class={home ? 'btn' : 'pill'} href={product.payment_link ?? '/buy/'}>{m('pro.buy')}</a>
+      {home && <a href={pro(locale)}>{m('nav.pro')}</a>}
     </div>
   </div>
 </section>
@@ -36,6 +40,8 @@ const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profi
 <style>
   .offers { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 2rem }
   .offers > div + div { border-inline-start: 1px solid var(--color-hair); padding-inline-start: 2rem }
+  .offers > div + div h3 { color: var(--color-link) }
+  .terms { border-top: 1px solid var(--color-hair); padding-block-start: 1rem }
   h3 { margin: 0; font: var(--weight-serif) 1.8rem/1.15 var(--font-serif) }
   ul { padding-inline-start: 1.2rem }
   .purchase { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1rem }

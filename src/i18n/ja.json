@@ -328,5 +328,11 @@
   "landing.desktop.windows": "Tessera が開いているウィンドウを整列します。",
   "landing.assistant": "Linux、macOS、Windows で対応するアシスタントに Tessera の操作を任せられます。",
   "landing.session": "インストール前に、お使いのデスクトップのリンクから必要なセッションを確認してください。",
-  "landing.compare.scroll": "左右にスクロールしてすべての列を表示"
+  "landing.compare.scroll": "左右にスクロールしてすべての列を表示",
+  "highlight.agents": "AI エージェントにウィンドウの配置を伝える",
+  "highlight.sessions": "前回の続きから作業を再開",
+  "highlight.profiles": "接続したモニターに合わせて設定を自動で切り替える",
+  "highlight.layouts": "作業にぴったりのレイアウトを作る",
+  "highlight.presets": "いつものウィンドウの比率を再利用",
+  "highlight.sync": "別のパソコンでも同じ設定を使う"
 }

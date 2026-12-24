@@ -328,5 +328,11 @@
   "landing.desktop.windows": "Tessera dispone le finestre aperte.",
   "landing.assistant": "Consenti a un assistente compatibile di controllare Tessera su Linux, macOS o Windows.",
   "landing.session": "Prima di installare, segui il collegamento del tuo desktop per verificare quale sessione usare.",
-  "landing.compare.scroll": "Scorri in orizzontale per vedere tutte le colonne"
+  "landing.compare.scroll": "Scorri in orizzontale per vedere tutte le colonne",
+  "highlight.agents": "Indica a un agente IA dove mettere le finestre",
+  "highlight.sessions": "Riprendi il lavoro da dove l’avevi lasciato",
+  "highlight.profiles": "Lascia che i monitor collegati determinino il profilo",
+  "highlight.layouts": "Crea un layout su misura per il tuo lavoro",
+  "highlight.presets": "Riutilizza le stesse proporzioni delle finestre",
+  "highlight.sync": "Porta le impostazioni su un altro computer"
 }

@@ -328,5 +328,11 @@
   "landing.desktop.windows": "Tessera organise vos fenêtres ouvertes.",
   "landing.assistant": "Confiez le contrôle de Tessera à un assistant compatible sous Linux, macOS ou Windows.",
   "landing.session": "Avant l’installation, suivez le lien de votre bureau pour vérifier la session requise.",
-  "landing.compare.scroll": "Faites défiler horizontalement pour voir toutes les colonnes"
+  "landing.compare.scroll": "Faites défiler horizontalement pour voir toutes les colonnes",
+  "highlight.agents": "Dites à un agent IA où placer vos fenêtres",
+  "highlight.sessions": "Reprenez votre travail là où vous l’avez laissé",
+  "highlight.profiles": "Laissez vos écrans déterminer le profil à utiliser",
+  "highlight.layouts": "Créez une disposition sur mesure",
+  "highlight.presets": "Retrouvez les mêmes proportions de fenêtres",
+  "highlight.sync": "Emportez vos réglages sur un autre ordinateur"
 }

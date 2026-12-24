@@ -41,11 +41,15 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
   <p class="lede">{m('landing.intro')}</p>
   <div class="cta">
     <a class="btn" href="#install" data-packages={JSON.stringify(packages)}>{m('landing.download')}</a>
+    <a class="editions-link" href="#pro">{m('nav.editions')} <span aria-hidden="true">↓</span></a>
     <a class="systems" href="#install"><span>{m('landing.systems')}</span> · <span>Linux (GNOME, KDE Plasma, Xfce)</span> · <span>macOS</span> · <span>Windows 11</span></a>
     <a class="btn ghost" href="#story">{m('landing.demo')}</a>
-    <a href="#pro">{m('nav.editions')}</a>
   </div>
 </header>
+
+<style>
+  .editions-link { font-weight: 600; padding-block: .55rem }
+</style>
 
 <script>
   import { boxes } from './story-layouts';

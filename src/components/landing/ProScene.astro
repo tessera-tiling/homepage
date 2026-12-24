@@ -1,0 +1,61 @@
+---
+import Monitor from './Monitor.astro';
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  from: string;
+  to: string;
+  count?: number;
+  companion?: string;
+}
+const { locale, from, to, count = 5, companion } = Astro.props;
+---
+<div data-scene data-from={from} data-to={to}>
+  <div class:list={['screens', { pair: companion }]}>
+    {companion && <Monitor layout={companion} count={3} />}
+    <div data-result><Monitor layout={to} count={count} /></div>
+  </div>
+  <button hidden type="button" data-replay>{t(locale, 'landing.play')}</button>
+</div>
+
+<script>
+  import { boxes } from './story-layouts';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const scene of document.querySelectorAll<HTMLElement>('[data-scene]')) {
+    const windows = scene.querySelectorAll<HTMLElement>('[data-result] .win');
+    const start = boxes(scene.dataset.from!, windows.length, 'plain', windows.length);
+    const button = scene.querySelector<HTMLButtonElement>('[data-replay]')!;
+    // The rendered boxes are always the destination, even if motion is interrupted.
+    const stop = () => windows.forEach(win => win.getAnimations().forEach(a => a.cancel()));
+    function play() {
+      stop();
+      windows.forEach((win, i) => {
+        win.animate([{ ...start[i], offset: 0 }, { ...start[i], offset: .22 }, { offset: 1 }],
+          { duration: 1250, easing: 'ease-in-out' });
+      });
+    }
+    button.hidden = false;
+    button.addEventListener('click', play);
+    reduced.addEventListener('change', stop);
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (!reduced.matches) play();
+    }, { threshold: .5 });
+    observer.observe(scene);
+  }
+</script>
+
+<style>
+  [data-scene] { min-width: 0; text-align: center }
+  .pair { display: grid; grid-template-columns: 1fr 1.35fr; gap: 3%; align-items: end }
+  button {
+    margin-top: 1rem; min-height: 44px; font: inherit; font-size: .9rem; cursor: pointer;
+    background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border-control);
+    border-radius: 999px; padding: .4rem 1rem;
+  }
+  button:hover { text-decoration: underline }
+  @media print { button { display: none } }
+</style>

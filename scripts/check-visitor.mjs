@@ -66,6 +66,12 @@ async function checkLanding(page, label, expect, scripts = true) {
         }
       }
     }
+    for (const id of ['agents', 'sessions', 'profiles', 'layouts', 'presets', 'sync']) {
+      const block = document.querySelector('[data-pro="' + id + '"]');
+      for (const selector of ['h4', 'p', '[data-scene] .win']) {
+        if (!visible(block?.querySelector(selector))) issues.push('missing Pro ' + id + ' ' + selector);
+      }
+    }
     const story = document.querySelector('#story');
     const features = document.querySelector('#features');
     if (!story || !features || !(story.compareDocumentPosition(features) & Node.DOCUMENT_POSITION_FOLLOWING)) {

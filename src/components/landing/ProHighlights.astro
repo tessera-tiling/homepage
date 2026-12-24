@@ -1,0 +1,56 @@
+---
+import ProScene from './ProScene.astro';
+import { t, type Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const highlights = [
+  { id: 'agents', body: 'landing.assistant', scene: { from: 'row', to: 'column', count: 3 } },
+  { id: 'sessions', body: 'pro.sessions', scene: { from: 'pile', to: 'tall' } },
+  { id: 'profiles', body: 'pro.profiles', scene: { from: 'tall', to: 'grid', count: 4, companion: 'column' } },
+  { id: 'layouts', body: 'landing.feature3.body', scene: { from: 'grid', to: 'spiral' } },
+  { id: 'presets', body: 'pro.presets', scene: { from: 'row', to: 'wide', count: 3 } },
+  { id: 'sync', body: 'pro.sync', scene: { from: 'column', to: 'tall', count: 3, companion: 'tall' } },
+] as const;
+---
+<div class="highlights">
+  {highlights.map(({ id, body, scene }, index) => (
+    <article data-pro={id}>
+      <div class="copy">
+        <span aria-hidden="true">0{index + 1}</span>
+        <h4>{t(locale, `highlight.${id}`)}</h4>
+        <p>{t(locale, body)}</p>
+      </div>
+      <ProScene locale={locale} {...scene} />
+    </article>
+  ))}
+</div>
+
+<style>
+  .highlights { margin-block: 2rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 4% }
+  article {
+    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--color-hair); overflow-wrap: anywhere;
+  }
+  .copy span { font: 500 .9rem/1 var(--font-mono); color: var(--color-link); letter-spacing: .08em }
+  h4 { font: var(--weight-serif) clamp(1.8rem, 3.4vw, 3.25rem)/1.08 var(--font-serif); letter-spacing: var(--tracking-serif); margin: .75rem 0; text-wrap: balance }
+  p { margin: 0; max-width: 40ch; color: var(--color-text-muted); text-wrap: pretty }
+  [data-pro="agents"] {
+    background: var(--color-surface-2); border-top: 3px solid var(--color-link);
+    padding: clamp(1rem, 4vw, 3.5rem);
+  }
+  [data-pro="agents"] h4 { font-size: clamp(2rem, 4.6vw, 4rem) }
+  [data-pro="sessions"] { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); border: none }
+  [data-pro="sessions"] .copy { grid-area: 1 / 2 }
+  [data-pro="layouts"], [data-pro="presets"], [data-pro="sync"] {
+    grid-column: span 4; grid-template-columns: 1fr; gap: 1.5rem; align-content: start;
+    grid-row: span 2; grid-template-rows: subgrid;
+  }
+  [data-pro="layouts"] h4, [data-pro="presets"] h4, [data-pro="sync"] h4 { font-size: clamp(1.65rem, 2.4vw, 2.3rem) }
+  @media (max-width: 48rem) {
+    .highlights { display: block }
+    .highlights article { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 1.5rem }
+    [data-pro="sessions"] .copy { grid-area: auto }
+  }
+</style>

@@ -328,5 +328,11 @@
   "landing.desktop.windows": "Tessera arranges your open windows.",
   "landing.assistant": "Let a compatible assistant control Tessera on Linux, macOS or Windows.",
   "landing.session": "Before you install, follow your desktop’s link to check which session you need.",
-  "landing.compare.scroll": "Scroll sideways to see all columns"
+  "landing.compare.scroll": "Scroll sideways to see all columns",
+  "highlight.agents": "Tell an AI agent where you want your windows",
+  "highlight.sessions": "Pick up where you left off",
+  "highlight.profiles": "Let your desk setup choose your settings",
+  "highlight.layouts": "Give your work a layout of its own",
+  "highlight.presets": "Reuse the same window proportions",
+  "highlight.sync": "Take your settings to another computer"
 }

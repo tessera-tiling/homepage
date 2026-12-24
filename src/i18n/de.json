@@ -328,5 +328,11 @@
   "landing.desktop.windows": "Tessera ordnet Ihre geöffneten Fenster an.",
   "landing.assistant": "Lassen Sie Tessera unter Linux, macOS oder Windows von einem kompatiblen Assistenten steuern.",
   "landing.session": "Prüfen Sie vor der Installation über den Link zu Ihrer Arbeitsumgebung, welche Sitzung Sie benötigen.",
-  "landing.compare.scroll": "Scrollen Sie seitwärts, um alle Spalten zu sehen"
+  "landing.compare.scroll": "Scrollen Sie seitwärts, um alle Spalten zu sehen",
+  "highlight.agents": "Sagen Sie einem KI-Agenten, wohin Ihre Fenster sollen",
+  "highlight.sessions": "Arbeiten Sie dort weiter, wo Sie aufgehört haben",
+  "highlight.profiles": "Lassen Sie Ihre Monitore das passende Profil bestimmen",
+  "highlight.layouts": "Gestalten Sie eine Anordnung für Ihre Arbeit",
+  "highlight.presets": "Verwenden Sie dieselben Größenverhältnisse erneut",
+  "highlight.sync": "Nehmen Sie Ihre Einstellungen auf einen anderen Rechner mit"
 }

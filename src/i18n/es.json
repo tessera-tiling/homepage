@@ -328,5 +328,11 @@
   "landing.desktop.windows": "Tessera organiza tus ventanas abiertas.",
   "landing.assistant": "Deja que un asistente compatible controle Tessera en Linux, macOS o Windows.",
   "landing.session": "Antes de instalar, consulta el enlace de tu escritorio para ver qué sesión necesitas.",
-  "landing.compare.scroll": "Desplázate hacia los lados para ver todas las columnas"
+  "landing.compare.scroll": "Desplázate hacia los lados para ver todas las columnas",
+  "highlight.agents": "Dile a un agente de IA dónde colocar las ventanas",
+  "highlight.sessions": "Retoma el trabajo donde lo dejaste",
+  "highlight.profiles": "Deja que los monitores conectados determinen tu perfil",
+  "highlight.layouts": "Crea una disposición a tu medida",
+  "highlight.presets": "Vuelve a usar las mismas proporciones",
+  "highlight.sync": "Lleva tus ajustes a otro equipo"
 }

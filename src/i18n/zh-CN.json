@@ -328,5 +328,11 @@
   "landing.desktop.windows": "Tessera 会排列您打开的窗口。",
   "landing.assistant": "您可以让兼容的助手在 Linux、macOS 或 Windows 上控制 Tessera。",
   "landing.session": "安装前，请点击您所用桌面的链接，确认需要哪种会话。",
-  "landing.compare.scroll": "请左右滚动以查看所有列"
+  "landing.compare.scroll": "请左右滚动以查看所有列",
+  "highlight.agents": "告诉 AI 代理您想把窗口放在哪里",
+  "highlight.sessions": "接着上次的进度继续工作",
+  "highlight.profiles": "根据您接入的显示器自动选择情境配置文件",
+  "highlight.layouts": "为您的工作量身定制布局",
+  "highlight.presets": "沿用您习惯的窗口比例",
+  "highlight.sync": "在另一台电脑上使用您的设置"
 }

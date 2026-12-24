@@ -60,6 +60,26 @@ for (const name of ['column', 'row']) {
   }
 }
 
+// Independent inventory of the six licensed features, in reading order.
+const proItems = ['agents', 'sessions', 'profiles', 'layouts', 'presets', 'sync'];
+function checkPro(locale, catalog, html) {
+  const errors = [];
+  const blocks = [...html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .matchAll(/<article\b[^>]*data-pro="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
+  if (!/<header\b[^>]*class="hero"[^>]*>[\s\S]*?href="#pro"[\s\S]*?<\/header>/.test(html))
+    errors.push(locale + ': missing hero link to Pro');
+  if (blocks.map(m => m[1]).join() !== proItems.join()) errors.push(locale + ': incomplete or reordered Pro highlights');
+  for (const id of proItems) {
+    const block = blocks.find(m => m[1] === id)?.[0] ?? '';
+    const title = catalog['highlight.' + id];
+    const body = catalog[id === 'agents' ? 'landing.assistant' : id === 'layouts' ? 'landing.feature3.body' : 'pro.' + id];
+    if (!title || !block.includes('>' + escape(title) + '</h4>') || !block.includes('>' + escape(body) + '</p>') ||
+        !block.includes('data-scene') || !block.includes('class="win ') || hidden.test(block.split('>')[0]))
+      errors.push(locale + ': missing Pro highlight, action or illustration for ' + id);
+  }
+  return errors;
+}
+
 async function selfTest() {
   const mac = { platform: 'MacIntel', userAgent: 'Macintosh', maxTouchPoints: 0 };
   assert.equal(await desktopPackage(mac), 'dmg');
@@ -102,7 +122,7 @@ else {
   for (const locale of locales) {
     const catalog = catalogs[locale];
     const html = read(dir, locale, 'index.html');
-    errors.push(...check(locale, catalog, html, keys));
+    errors.push(...check(locale, catalog, html, keys), ...checkPro(locale, catalog, html));
     for (const key of ['landing.featuresTitle','access.heading']) {
       if (!catalog[key] || !html.includes('>'+escape(catalog[key])+'</h2>')) errors.push(locale+': '+key);
     }
