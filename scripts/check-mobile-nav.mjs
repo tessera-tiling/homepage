@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { capture, checkVisitor } from './check-visitor.mjs';
 import { chromium } from 'playwright-core';
 import { AxeBuilder } from '@axe-core/playwright';
 
@@ -39,7 +40,14 @@ async function main() {
   if (!existsSync(join(dist, 'en', 'index.html'))) { console.error('FAIL: dist/en/index.html missing: run astro build first'); return 1; }
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  } catch (error) {
+    server.close();
+    console.error('UNRUN: ' + error.message.split('\n')[0]);
+    return 2;
+  }
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage();
@@ -74,13 +82,19 @@ async function main() {
     const stacked = boxes.every((b, i) => i === 0 || !b || !boxes[i - 1] || b.y >= boxes[i - 1].y);
     expect(boxes.every(Boolean), 'no-JS: nav links not rendered');
     expect(stacked, 'no-JS: nav links not stacked in order');
+    const sample = await plain.locator('.sample').boundingBox();
+    expect(sample && sample.y + sample.height <= 844, 'no-JS example below fold');
+    expect(await plain.locator('[data-packages]').getAttribute('href') === '#install', 'no-JS chooser');
     await noJs.close();
+    await checkVisitor(browser, base, expect);
+    const index = process.argv.indexOf('--capture');
+    if (index >= 0) await capture(browser, base, process.argv[index + 1]);
   } finally {
     await browser.close();
     server.close();
   }
   if (fail.length) { for (const f of fail) console.error(`FAIL ${f}`); return 1; }
-  console.log('mobile nav ok at 390px: toggle, Escape focus return, axe clean on open panel, no-JS stacked list');
+  console.log('mobile nav ok at 390px: toggle, Escape focus return, axe clean on open panel, no-JS list and ten visitor locales');
   return 0;
 }
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { desktopPackage } from '../src/lib/download.mjs';
 import { locales } from '../src/lib/wiki-links.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -9,7 +10,7 @@ const count = readdirSync(join(root, 'src/assets/app/layouts')).filter(f => f.en
 const minimum = [1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(i => 'landing.feature' + i);
 const access = ['keyboard','contrast','motion','order','names'].map(id => 'access.' + id);
 const normalize = text => text.replace(/\s+/gu, ' ').trim();
-const escape = text => normalize(text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'));
+const escape = text => normalize(text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;').replaceAll('"','&quot;'));
 const hidden = /\s(?:hidden|inert|aria-hidden="true")|(?:display:\s*none|opacity:\s*0\b|visibility:\s*hidden)/i;
 
 // Derive the contract from the catalogs, independently of the display order.
@@ -42,12 +43,27 @@ function check(locale, catalog, html, keys) {
   return errors;
 }
 
-function selfTest() {
+async function selfTest() {
+  const mac = { platform: 'MacIntel', userAgent: 'Macintosh', maxTouchPoints: 0 };
+  assert.equal(await desktopPackage(mac), 'dmg');
+  assert.equal(await desktopPackage({ ...mac, maxTouchPoints: 5 }), undefined);
+  for (const platform of ['Linux', 'Android', 'Unknown']) {
+    assert.equal(await desktopPackage({ userAgentData: { platform } }), undefined);
+  }
+  const windows = (architecture, platformVersion = '13.0.0', bitness = '64') => ({
+    userAgentData: { platform: 'Windows', getHighEntropyValues: async () => ({ architecture, platformVersion, bitness }) },
+  });
+  assert.equal(await desktopPackage(windows('x86')), 'msi-x64');
+  assert.equal(await desktopPackage(windows('arm')), 'msi-arm64');
+  assert.equal(await desktopPackage(windows('arm', '10.0.0')), undefined);
+  assert.equal(await desktopPackage(windows('x86', '13.0.0', '32')), undefined);
+  assert.equal(await desktopPackage(windows('')), undefined);
   const key = 'landing.feature1';
   const messages = { [key+'.title']: '{n} layouts', [key+'.body']: 'Arrange windows' };
   const good = '<article data-feature="'+key+'"><h4>'+count+' layouts</h4><p>Arrange windows</p></article>';
   const test = html => check('en', messages, html, [key]);
   assert.deepEqual(test(good), []);
+  assert.equal(escape("l'accès"), 'l&#39;accès');
   for (const bad of ['', good.replace('h4','span'), good.replace('<p>','<i>'), good.replace('<p>', '<p hidden>'),
     good.replace(String(count),'{n}'), '<script>'+good+'</script>', good.replace('Arrange windows','Fenster anordnen')]) {
     assert.match(test(bad)[0], /en: landing\.feature1\.(title|body)/);
@@ -57,7 +73,7 @@ function selfTest() {
   console.log('Feature fixtures passed');
 }
 
-if (process.argv.includes('--self-test')) selfTest();
+if (process.argv.includes('--self-test')) await selfTest();
 else {
   const dir = process.argv[2] || 'dist';
   const catalogs = Object.fromEntries(locales.map(l => [l, JSON.parse(read(root, 'src/i18n', l+'.json'))]));
@@ -73,7 +89,7 @@ else {
     }
     for (const page of [html, read(dir,locale,'pro/index.html')]) {
       const before = page.split('href="'+payment+'"');
-      for (const key of ['landing.feature3.body','pro.presets','pro.sync','pro.profiles','pro.sessions','pro.mcp','pro.flatpak','pro.free']) {
+      for (const key of ['landing.feature3.body','pro.presets','pro.sync','pro.profiles','pro.sessions','pro.mcp','pro.flatpak','pro.free','landing.pro.key']) {
         if (before.length !== 2 || !before[0].includes('>'+escape(catalog[key])+'<')) errors.push(locale+': '+key+' before purchase');
       }
     }
@@ -81,5 +97,5 @@ else {
   if (errors.length) {
     for (const error of errors) console.error(error);
     process.exitCode = 1;
-  } else console.log(locales.length+' locales, '+keys.size+' visible pairs each, both offers checked');
+  } else console.log(locales.length+' locales, '+keys.size+' static pairs each, both offers checked');
 }
