@@ -63,6 +63,11 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 main { overflow-wrap: anywhere }
 main a:not(.btn) { color: var(--color-link); text-decoration: underline; text-underline-offset: .18em }
 main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-height: 2.75rem }
+@media (min-width: 801px) {
+  .hero:is(:lang(ja), :lang(zh)) h1 { grid-column: 1; line-height: 1.1 }
+  .hero:is(:lang(ja), :lang(zh)) h1 .l2 { max-width: none }
+}
+
 @media (max-width: 800px) {
   .hero { grid-template-columns: minmax(0,1fr); padding-block: 1rem }
   .hero-intro { margin-bottom: .65rem }
