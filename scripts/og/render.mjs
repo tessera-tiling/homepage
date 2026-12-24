@@ -46,7 +46,7 @@ try {
         const range = document.createRange();
         const el = document.querySelector(s);
         range.selectNodeContents(el);
-        const r = s === 'h1' ? range.getBoundingClientRect() : el.getBoundingClientRect();
+        const r = s === '.logo.window' ? el.getBoundingClientRect() : range.getBoundingClientRect();
         return r.left < 60 || r.right > 1140 || r.top < 31 || r.bottom > 599 ? [`${s} ${[r.left, r.top, r.right, r.bottom].map(Math.round)}`] : [];
       }));
       if (bad.length) { console.error(`${d}-${l}: outside the safe area: ${bad.join('; ')}`); process.exitCode = 1; }

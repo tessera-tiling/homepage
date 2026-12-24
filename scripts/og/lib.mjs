@@ -50,6 +50,7 @@ function setTitle() {
   }
   h1.innerHTML = best.html;
   h1.style.fontSize = `${best.size}px`;
+  h1.style.height = 'auto';
 }
 
 export function page(lang, theme, css, body, { lines, max }) {
@@ -59,13 +60,16 @@ ${face('Bricolage Grotesque', 'edec2482749ec167', 'normal', '200 800')}
 ${read('src/styles/tokens.css')}
 *{box-sizing:border-box}
 body{margin:0;position:relative;width:1200px;height:630px;overflow:hidden;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
-h1{position:absolute;margin:0;font:400 100px/.96 var(--font-serif);letter-spacing:-.025em}
+/* One rule for all: title, a fixed gap, name, systems; the block is centred in its space. */
+.text{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:34px}
+h1{margin:0;width:100%;font:400 100px/.96 var(--font-serif);letter-spacing:-.025em}
 h1 span{display:block;width:max-content;white-space:nowrap}
 :lang(ru) h1{line-height:1.08}
 :lang(ja) h1{line-height:1.24;letter-spacing:-.04em;font-weight:600} /* the regular Mincho is too thin at 300 px */
 .logo{display:block;position:absolute}
-.name{position:absolute;font-size:30px;line-height:1;white-space:nowrap;color:var(--color-text-muted)}
-.name b{font-weight:700;color:var(--color-text);letter-spacing:-.015em}
-${css}</style><body>${body.replace('<h1>', `<h1 data-lines="${lines}" data-max="${max}" data-words='${JSON.stringify(phrases(lang))}'>`)}
+.name{display:flex;flex-direction:column;gap:12px;font-size:41px;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--color-text-muted)}
+.name b{font-size:50px;font-weight:700;color:var(--color-text);letter-spacing:-.015em}
+${css}</style><body>${body}
+<div class="text"><h1 data-lines="${lines}" data-max="${max}" data-words='${JSON.stringify(phrases(lang))}'></h1><div class="name"><b>Tessera</b><span>Linux · macOS · Windows 11</span></div></div>
 <script>document.fonts.load('10px "Instrument Serif"').then(() => document.fonts.ready).then(() => { (${setTitle})(); document.documentElement.dataset.set = ''; })</script>`;
 }
