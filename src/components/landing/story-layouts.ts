@@ -26,8 +26,8 @@ export const LAYOUTS: Record<string, (n: number) => Rect[]> = {
     const left = Math.ceil((n - 1) / 2), right = n - 1 - left;
     return [[.25, 0, .5, 1], ...range(left).map((i): Rect => [0, i / left, .25, 1 / left]), ...range(right).map((i): Rect => [.75, i / right, .25, 1 / right])];
   },
-  column: (n) => range(n).map((i): Rect => [i / n, 0, 1 / n, 1]),
-  row: (n) => range(n).map((i): Rect => [0, i / n, 1, 1 / n]),
+  column: (n) => n < 2 ? [[0, 0, 1, 1]] : [[0, 0, .5, 1], ...range(n - 1).map((i): Rect => [.5 + i * .5 / (n - 1), 0, .5 / (n - 1), 1])],
+  row: (n) => n < 2 ? [[0, 0, 1, 1]] : [[0, 0, 1, .5], ...range(n - 1).map((i): Rect => [0, .5 + i * .5 / (n - 1), 1, .5 / (n - 1)])],
   // An illustrative custom layout: a golden spiral.
   spiral: (n) => {
     let x = 0, y = 0, w = 1, h = 1;

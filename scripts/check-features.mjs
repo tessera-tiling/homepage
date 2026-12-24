@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { LAYOUTS } from '../src/components/landing/story-layouts.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { desktopPackage } from '../src/lib/download.mjs';
@@ -42,6 +43,21 @@ function check(locale, catalog, html, keys) {
     }
   }
   return errors;
+}
+
+// A single main pane gets half the screen. The rest share the other half.
+for (const name of ['column', 'row']) {
+  assert.deepEqual(LAYOUTS[name](1), [[0, 0, 1, 1]]);
+  for (const n of [2, 3, 5]) {
+    const panes = LAYOUTS[name](n);
+    assert.equal(panes.length, n);
+    let offset = 0;
+    for (const [i, rect] of panes.entries()) {
+      const size = i === 0 ? .5 : .5 / (n - 1);
+      assert.deepEqual(rect, name === 'column' ? [offset, 0, size, 1] : [0, offset, 1, size], name);
+      offset += size;
+    }
+  }
 }
 
 async function selfTest() {
