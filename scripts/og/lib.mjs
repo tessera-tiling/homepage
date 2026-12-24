@@ -18,6 +18,8 @@ const polygons = [...icon.matchAll(/<polygon (?:class="(g)" )?points="([^"]+)" f
 export const shards = polygons.slice(0, 16).map(([, , points, fill], i) => ({
   points: points.split(' ').map((p) => p.split(',').map(Number)), fill, glow: polygons[i + 16][3], piece: Math.floor(i / 4),
 }));
+/** Where each glow of the animated logo is in its own cycle when the file starts (0 to 1). */
+export const phases = [...icon.matchAll(/animation-duration:([\d.]+)s;animation-delay:-([\d.]+)s/g)].map(([, duration, delay]) => delay / duration);
 export const defs = icon.match(/<defs>[\s\S]*?<\/defs>/)[0];
 
 /** First sentence of the page title, as phrases that a line may end after. */

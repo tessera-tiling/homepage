@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Renders the social card designs: node scripts/og/render.mjs <out-dir> [designs=abc] [languages=en,de,ru,ja]
+// Renders the social card designs: node scripts/og/render.mjs <out-dir> [designs=a,b,c] [languages=en,de,ru,ja]
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 
-const [out, designs = 'abc', languages = 'en,de,ru,ja'] = process.argv.slice(2);
+const [out, designs = 'a,b,c', languages = 'en,de,ru,ja'] = process.argv.slice(2);
 if (!out) throw new Error('usage: render.mjs <out-dir> [designs] [languages]');
 const LANGS = languages.split(',');
 const file = (d, l) => join(resolve(out), `${d}-${l}.png`);
@@ -36,7 +36,7 @@ async function contrast(tab) {
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 try {
   const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  for (const d of designs) {
+  for (const d of designs.split(',')) {
     const { default: card } = await import(`./${d}.mjs`);
     for (const l of LANGS) {
       await tab.setContent(card(l));
@@ -58,26 +58,26 @@ try {
 
 const text = (t, size, x, y, fill = '#1b2430') => `<text x="${x}" y="${y}" font-family="Helvetica" font-size="${size}" fill="${fill}">${t}</text>`;
 async function sheet(name, rows, width, height, labels, grounds = '') {
-  const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#d9dee3"/>${grounds}${labels}</svg>`);
+  const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#b9c4cd"/>${grounds}${labels}</svg>`);
   const layers = await Promise.all(rows.map(async ({ src, w, left, top }) => ({ input: await sharp(src).resize({ width: w }).png().toBuffer(), left, top })));
   await sharp(base).composite(layers).png().toFile(join(resolve(out), name));
 }
-const all = [...designs];
-const H = 690;
+const all = designs.split(',');
+const H = 720;
 await sheet('sheet.png', all.flatMap((d, i) => [
-  { src: file(d, LANGS[0]), w: 1200, left: 90, top: 30 + i * H },
-  { src: file(d, LANGS[0]), w: 300, left: 1360, top: 30 + i * H + 72 },
-  { src: file(d, LANGS[0]), w: 300, left: 1360, top: 30 + i * H + 400 },
+  { src: file(d, LANGS[0]), w: 1200, left: 90, top: 60 + i * H },
+  { src: file(d, LANGS[0]), w: 300, left: 1360, top: 60 + i * H + 72 },
+  { src: file(d, LANGS[0]), w: 300, left: 1360, top: 60 + i * H + 400 },
 ]), 1730, all.length * H + 30,
-all.map((d, i) => text(d.toUpperCase(), 48, 28, 78 + i * H)).join(''),
-all.map((_, i) => `<rect x="1320" y="${30 + i * H}" width="380" height="302" fill="#fff"/><rect x="1320" y="${358 + i * H}" width="380" height="302" fill="#17212b"/>`).join(''));
+all.map((d, i) => text(d.toUpperCase().replaceAll('-', ' '), 30, 90, 46 + i * H)).join(''),
+all.map((_, i) => `<rect x="1320" y="${60 + i * H}" width="380" height="302" fill="#fff"/><rect x="1320" y="${388 + i * H}" width="380" height="302" fill="#17212b"/>`).join(''));
 const rest = LANGS.slice(1);
 if (rest.length) {
   await sheet('languages.png', all.flatMap((d, i) => rest.flatMap((l, j) => [
-    { src: file(d, l), w: 800, left: 80 + j * 830, top: 30 + i * 640 },
-    { src: file(d, l), w: 300, left: 80 + j * 830 + 60, top: 480 + i * 640 },
-    { src: file(d, l), w: 300, left: 80 + j * 830 + 440, top: 480 + i * 640 },
-  ])), 80 + rest.length * 830, all.length * 640 + 20,
-  all.map((d, i) => text(d.toUpperCase(), 40, 24, 70 + i * 640)).join(''),
-  all.flatMap((_, i) => rest.map((_, j) => `<rect x="${80 + j * 830}" y="${460 + i * 640}" width="400" height="198" fill="#fff"/><rect x="${480 + j * 830}" y="${460 + i * 640}" width="400" height="198" fill="#17212b"/>`)).join(''));
+    { src: file(d, l), w: 800, left: 80 + j * 830, top: 30 + i * 670 },
+    { src: file(d, l), w: 300, left: 80 + j * 830 + 60, top: 480 + i * 670 },
+    { src: file(d, l), w: 300, left: 80 + j * 830 + 440, top: 480 + i * 670 },
+  ])), 80 + rest.length * 830, all.length * 670 + 20,
+  all.map((d, i) => text(d.toUpperCase().replaceAll('-', ' '), 22, 80, 23 + i * 670)).join(''),
+  all.flatMap((_, i) => rest.map((_, j) => `<rect x="${80 + j * 830}" y="${460 + i * 670}" width="400" height="198" fill="#fff"/><rect x="${480 + j * 830}" y="${460 + i * 670}" width="400" height="198" fill="#17212b"/>`)).join(''));
 }
