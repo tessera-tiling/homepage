@@ -64,7 +64,7 @@ main { overflow-wrap: anywhere }
 main a:not(.btn) { color: var(--color-link); text-decoration: underline; text-underline-offset: .18em }
 main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-height: 2.75rem }
 @media (min-width: 801px) {
-  .hero:lang(zh) { --title: .57 }
+  .hero:is(:lang(ja), :lang(zh)) { --title: .57 }
   .hero:is(:lang(ja), :lang(zh)) h1 { grid-column: 1; line-height: 1.1 }
   .hero:is(:lang(ja), :lang(zh)) h1 .l2 { max-width: none }
 }
@@ -273,7 +273,7 @@ section.compare { padding-top: 0 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   .live .chapter .inner, .live .chapter .inner::after { opacity: 1; transform: none }
-  .hero *, .story *, .story *::before, .story *::after { transition: none !important }
+  .hero *, .story *, .story *::before, .story *::after, [data-scene] * { transition: none !important }
 }
 
 @media print {
