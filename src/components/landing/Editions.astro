@@ -1,0 +1,44 @@
+---
+import product from '../../data/product.json';
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { landing, pro } from '../../lib/routes';
+
+interface Props { locale: Locale; home?: boolean }
+const { locale, home } = Astro.props;
+const m = (key: MessageKey) => t(locale, key, { price: product.price_usd });
+const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profiles', 'pro.sessions', 'pro.mcp'] as const;
+---
+<section class:list={['editions', { plain: home }]} aria-labelledby="pro">
+  <h2 class:list={[{ big: home }]} id="pro" tabindex="-1">{m('nav.editions')}</h2>
+  <div class="offers">
+    <div>
+      <h3>{m('landing.free')}</h3>
+      <p>{m('pro.free')}</p>
+      <a href={home ? '#features' : landing(locale) + '#features'}>{m('nav.features')}</a>
+    </div>
+    <div>
+      <h3>{m('nav.pro')}</h3>
+      <p>{m('pro.intro')}</p>
+      <ul>{benefits.map(key => <li>{m(key)}</li>)}</ul>
+      <p>{m('landing.pro.key')}</p>
+      <p>{m('pro.flatpak')}</p>
+      <strong>{m('pro.price')}</strong>
+      <div class="purchase">
+        <a class={home ? 'btn' : 'pill'} href={product.payment_link ?? '/buy/'}>{m('pro.buy')}</a>
+        {home && <a href={pro(locale)}>{m('nav.pro')}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 2rem }
+  .offers > div + div { border-inline-start: 1px solid var(--color-hair); padding-inline-start: 2rem }
+  h3 { margin: 0; font: var(--weight-serif) 1.8rem/1.15 var(--font-serif) }
+  ul { padding-inline-start: 1.2rem }
+  .purchase { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1rem }
+  @media (max-width: 44rem) {
+    .offers { grid-template-columns: 1fr }
+    .offers > div + div { border: 0; border-top: 1px solid var(--color-hair); padding: 1rem 0 0 }
+  }
+</style>

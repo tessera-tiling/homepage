@@ -8,9 +8,12 @@ import Comparison from '../../components/landing/Comparison.astro';
 import Header from '../../components/shell/Header.astro';
 import Footer from '../../components/shell/Footer.astro';
 import { locales, t, type Locale, type MessageKey } from '../../i18n';
-import { ISSUES_URL, PKG_URL } from '../../lib/links';
-import { landing, pro, type NavLink } from '../../lib/routes';
-import { docPath } from '../../lib/wiki-pages';
+import { PKG_URL } from '../../lib/links';
+import { landing, navigation } from '../../lib/routes';
+import Editions from '../../components/landing/Editions.astro';
+import Help from '../../components/landing/Help.astro';
+import Features from '../../components/landing/Features.astro';
+import Install from '../../components/landing/Install.astro';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: {} }));
@@ -19,33 +22,25 @@ export function getStaticPaths() {
 // The site root (/) renders this same page without a locale param: English is the default.
 const locale = (Astro.params.locale ?? 'en') as Locale;
 const m = (key: MessageKey) => t(locale, key);
-const text = {
-  nav: m('nav.main'), docs: m('nav.docs'), install: m('nav.install'), config: m('nav.config'), layouts: m('nav.layouts'), support: m('nav.support'), pro: m('nav.pro'),
-  language: m('nav.language'), skip: m('landing.skip'), title: m('landing.title'), intro: m('landing.intro'),
-  download: m('landing.download'), getPro: m('landing.pro'), demo: m('landing.demo'), hint: m('landing.hint'),
-  footer: m('landing.footer'),
-};
-// Docs a locale has not translated are linked in English instead of being copied into every language.
-const docs = Object.fromEntries(await Promise.all(['Home', 'install', 'configuration', 'layouts'].map(async (page) => [page, await docPath(locale, page)])));
-const doc = (page: string) => docs[page];
-const navLinks: NavLink[] = [
-  { href: doc('Home'), label: text.docs }, { href: doc('install'), label: text.install }, { href: doc('configuration'), label: text.config }, { href: doc('layouts'), label: text.layouts },
-  { href: pro(locale), label: text.pro },
-  { href: ISSUES_URL, label: text.support, external: true },
-];
+const navLinks = navigation(locale, true);
+const intro = m('landing.intro');
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Tessera', applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Linux, macOS, Windows 11', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-  downloadUrl: PKG_URL, url: new URL(`/${locale}/`, Astro.site).href, image: 'https://tesseratiling.app/og-card.png', description: text.intro,
+  downloadUrl: PKG_URL, url: new URL(`/${locale}/`, Astro.site).href, image: 'https://tesseratiling.app/og-card.png', description: intro,
 };
 ---
-<BaseLayout locale={locale} title={`Tessera — ${text.title.replaceAll('\u2060', '')}`} description={text.intro} skip={text.skip} jsonLd={jsonLd}>
-    <Header locale={locale} links={navLinks} nav={text.nav} languageLabel={text.language} hrefFor={landing} />
+<BaseLayout locale={locale} title={`Tessera — ${m('landing.title').replaceAll('\u2060', '')}`} description={intro} skip={m('landing.skip')} jsonLd={jsonLd}>
+    <Header locale={locale} links={navLinks} nav={m('nav.main')} languageLabel={m('nav.language')} hrefFor={landing} />
     <main id="content" tabindex="-1">
-      <Hero title={text.title} intro={text.intro} download={text.download} demo={text.demo} pro={text.getPro} hint={text.hint} />
-      <Story locale={locale} />
+      <Hero locale={locale} />
       <HowItWorks locale={locale} />
+      <Features locale={locale} />
+      <Editions locale={locale} home />
+      <Install locale={locale} />
+      <Story locale={locale} />
       <Comparison locale={locale} />
+      <Help locale={locale} home />
     </main>
-    <Footer locale={locale} links={navLinks} nav={text.nav} tagline={text.footer} />
+    <Footer locale={locale} links={navLinks} nav={m('nav.main')} tagline={m('landing.footer')} />
   </BaseLayout>

@@ -1,61 +1,53 @@
 ---
-import iconSvg from '../../assets/app/icons/app.tesseratiling.Tessera.svg?raw';
-import animated from '../../assets/app/icons/tessera-animated.svg?url';
-import { PKG_URL } from '../../lib/links';
+import channels from '../../data/channels.json';
+import release from '../../data/release.json';
+import { t, type Locale, type MessageKey } from '../../i18n';
 
-interface Props { title: string; intro: string; download: string; demo: string; pro: string; hint: string }
-const { title, intro, download, demo, pro, hint } = Astro.props;
-// The icon is inlined so its shards can fall into place; the copy beside it names the product.
-const mark = iconSvg
-  .replace(/<title[\s\S]*?<\/title>|<desc[\s\S]*?<\/desc>/g, '')
-  .replace(/\s(width|height|role|aria-labelledby)="[^"]*"/g, '');
-// Two lines: the first sentence, then the rest. Latin words animate one by one; CJK lines move as a whole.
-const plain = title.replaceAll('\u2060', '');
-const cut = plain.search(/(?<=[.!?。！？])\s*/);
-const lines = (cut > 0 ? [plain.slice(0, cut), plain.slice(cut)] : [plain]).map((line) => line.trim().split(/\s+/));
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: MessageKey) => t(locale, key);
+const title = m('landing.title').replaceAll('\u2060', '');
+const cut = title.search(/(?<=[.!?。！？])\s*/);
+const packages = Object.fromEntries(channels.flatMap(channel => {
+  if (!['dmg', 'msi-x64', 'msi-arm64'].includes(channel.id) || !channel.released || !channel.artifact || !release.url || !release.version) return [];
+  const name = channel.system === 'macos' ? 'macOS' : 'Windows 11';
+  return [[channel.id, {
+    url: release.url + '/' + channel.artifact.replace('{version}', release.version),
+    label: [m('landing.download'), name, channel.label].join(' '),
+  }]];
+}));
 ---
 <header class="hero" id="top">
-  <div class="hero-mark" data-hero-mark data-glow={animated} aria-hidden="true" set:html={mark} />
-  <h1 id="hero-title" aria-label={plain}>
-    {lines.map((words, i) => (
-      <span class:list={[{ l2: i > 0 }]} aria-hidden="true">{words.map((w, j) => <>{j > 0 && ' '}<span class="w">{w}</span></>)}</span>
-    ))}
-  </h1>
-  <p class="lede">{intro}</p>
-  <div class="cta">
-    <a class="btn" href={PKG_URL}>{download}</a>
-    <a class="btn ghost" href="#story">{demo}</a>
-    <a class="btn ghost" href="#pro">{pro}</a>
+  <h1 id="hero-title">{cut > 0 ? <>{title.slice(0,cut)} <span class="l2">{title.slice(cut).trim()}</span></> : title}</h1>
+  <div class="monitor sample" aria-hidden="true">
+    <div class="screen">
+      <div class="win code focus" style="--c:var(--color-tile-1);left:3%">
+        <div class="bar"></div><div class="body"><div class="ln a"></div><div class="ln"></div><div class="ln b"></div><div class="ln"></div></div>
+      </div>
+      <div class="win" style="--c:var(--color-tile-3);right:3%">
+        <div class="bar"></div><div class="body"><div class="img"></div><div class="ln"></div></div>
+      </div>
+    </div>
   </div>
-  <p class="scrollhint" aria-hidden="true"><i></i>{hint}</p>
+  <p class="lede">{m('landing.intro')}</p>
+  <div class="cta">
+    <a class="btn" href="#install" data-packages={JSON.stringify(packages)}>{m('landing.download')}</a>
+    <a class="systems" href="#install">{m('landing.systems')} · Linux (GNOME, KDE Plasma, Xfce) · macOS · Windows 11</a>
+    <a class="btn ghost" href="#story">{m('landing.demo')}</a>
+    <a href="#pro">{m('nav.editions')}</a>
+  </div>
 </header>
 
 <script>
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ease = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'ease-out';
-  const rand = (a: number, b: number) => a + Math.random() * (b - a);
-  const box = document.querySelector<HTMLElement>('[data-hero-mark]');
-  if (box && !reduce) {
-    // The shards of the icon fall into place, then the icon glows (its animated form).
-    const svg = box.querySelector('svg')!;
-    const shards = [...svg.querySelectorAll('g[clip-path="url(#tile)"] > polygon')];
-    const rest = [...svg.children].filter((el) => el.matches('path, g[clip-path="url(#t)"]'));
-    const order = shards.map((_, i) => i).sort(() => Math.random() - .5);
-    const falls = shards.map((el, i) => el.animate(
-      [{ transform: `scale(0) rotate(${rand(-40, 40)}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-      { duration: 700, delay: 250 + order[i] * 45, easing: ease('--ease-back'), fill: 'backwards' },
-    ));
-    const last = 250 + shards.length * 45 + 700;
-    rest.forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: last - 250, easing: 'ease-out', fill: 'backwards' }));
-    Promise.all(falls.map((a) => a.finished)).then(() => setTimeout(() => {
-      box.innerHTML = `<img src="${box.dataset.glow}" alt="" width="128" height="128">`;
-    }, 500));
-  }
-  if (!reduce) {
-    // One load moment: the headline words fall out of a pile into tidy rows.
-    document.querySelectorAll<HTMLElement>('.hero .w').forEach((w, i) => w.animate(
-      [{ transform: `translate(${rand(-90, 90)}px, ${rand(40, 140)}px) rotate(${rand(-9, 9)}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-      { duration: 1100, delay: 150 + i * 50, easing: ease('--ease-expo-out'), fill: 'backwards' },
-    ));
-  }
+  import { desktopPackage } from '../../lib/download.mjs';
+
+  const action = document.querySelector<HTMLAnchorElement>('[data-packages]');
+  desktopPackage(navigator).then(id => {
+    if (!action || !id || action.matches(':focus, :hover')) return;
+    const offer = JSON.parse(action.dataset.packages!)[id];
+    if (offer) {
+      action.href = offer.url;
+      action.textContent = offer.label;
+    }
+  }).catch(() => { /* Keep the chooser if the browser withholds hints. */ });
 </script>

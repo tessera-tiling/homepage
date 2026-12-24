@@ -1,0 +1,23 @@
+---
+import { t, type Locale } from '../../i18n';
+import product from '../../data/product.json';
+import { ISSUES_URL } from '../../lib/links';
+import { doc, pro } from '../../lib/routes';
+
+interface Props { locale: Locale; home?: boolean }
+const { locale, home } = Astro.props;
+---
+<section class:list={[{ plain: home }]} aria-labelledby="help">
+  <h2 class:list={[{ big: home }]} id="help" tabindex="-1">{t(locale, 'nav.help')}</h2>
+  <div class="help-links">
+    <a href={doc(locale,'faq')}>{t(locale,'help.faq')}</a>
+    <a href={ISSUES_URL}>{t(locale,'help.issue')}</a>
+    {product.recover_url && <a href={home ? pro(locale) + '#recover' : '#recover'}>{t(locale,'pro.recover')}</a>}
+    <a href={doc(locale,'install')}>{t(locale,'nav.install')}</a>
+  </div>
+</section>
+
+<style>
+  .help-links { display: flex; flex-wrap: wrap; gap: .25rem 2rem }
+  a { display: inline-flex; align-items: center; min-height: 2.75rem }
+</style>

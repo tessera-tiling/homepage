@@ -1,22 +1,19 @@
 ---
-import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
-import product from '../../data/product.json';
+import { doc } from '../../lib/routes';
+import { layoutCount } from './inventory';
 import { t, type Locale, type MessageKey } from '../../i18n';
 import { boxes, CYCLE, PLATFORMS } from './story-layouts';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const m = (key: string, vars?: Record<string, string | number>) => t(locale, key as MessageKey, vars);
-const layoutCount = readdirSync(resolve(process.cwd(), 'src/assets/app/layouts')).filter((f) => f.endsWith('.svg')).length;
 const layoutName = (k: string) => m(`gallery.layout.${k}`);
 const profile = { gnome: 'gnome-wayland', kde: 'plasma-wayland', xfce: 'xfce-x11', macos: 'macos', windows: 'windows-11' };
-const plats = PLATFORMS.map((p) => ({ p, name: m(`platform.profile.${profile[p]}.name`), body: m(`platform.profile.${profile[p]}.integration`) }));
-const price = new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(Number(product.price_usd));
+const plats = PLATFORMS.map(p => m(`platform.profile.${profile[p]}.name`));
 // Copy the script needs while it drives the stage; {markers} are filled in there.
 const copy = {
   names: Object.fromEntries(CYCLE.map((k) => [k, layoutName(k)])),
-  plats: plats.map((x) => x.name),
+  plats,
   count: layoutCount,
   cap: {
     problem: m('landing.story.cap.problem'),
@@ -36,7 +33,7 @@ const b = boxes('column', 3, 'plain', 3);
 const pos = (box: ReturnType<typeof boxes>[number]) => box ? `left:${box.left};top:${box.top};width:${box.width};height:${box.height}` : '';
 const tile = (n: number) => `--c:var(--color-tile-${n})`;
 ---
-<div class="story" id="story" data-story={JSON.stringify(copy)}>
+<div class="story" id="story" tabindex="-1" data-story={JSON.stringify(copy)}>
   <div class="stage" aria-hidden="true">
     <div class="rigs">
       <div class="rig a">
@@ -70,7 +67,7 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
   <div class="chapters">
     <section class="chapter" data-ch="problem" aria-labelledby="c1"><div class="inner">
       <h2 id="c1">{m('problem.before.title')}</h2>
-      <p>{m('problem.before.body')}</p>
+      <p>{copy.cap.problem}</p>
     </div></section>
 
     <section class="chapter" data-ch="tiling" aria-labelledby="c2"><div class="inner">
@@ -78,41 +75,36 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
       <p>{m('problem.after.body')}</p>
     </div></section>
 
-    <section class="chapter long" id="layouts" data-ch="layouts" aria-labelledby="c3"><div class="inner">
-      <h2 id="c3" data-claim="A-02">{m('landing.feature1.title', { n: layoutCount })}</h2>
-      <p>{m('landing.feature1.body')}</p>
-      <ul class="cycle">{CYCLE.map((k) => <li>{layoutName(k)}</li>)}</ul>
+    <section class="chapter long" id="layouts" tabindex="-1" data-ch="layouts" aria-labelledby="c3"><div class="inner">
+      <h2 id="c3"><a href={doc(locale, 'layouts')}>{m('nav.layouts')}</a></h2>
+      <p>{m('landing.story.layouts')}</p>
+      <p>{CYCLE.map(layoutName).join(' · ')}</p>
     </div></section>
 
     <section class="chapter long" data-ch="shortcuts" aria-labelledby="c4"><div class="inner">
-      <h2 id="c4" data-claim="A-11">{m('landing.feature2.title')}</h2>
-      <p>{m('landing.feature2.body')}</p>
-      <div class="keys"><kbd>mod1</kbd><kbd>mod2</kbd><kbd>mod3</kbd><kbd>mod4</kbd></div>
+      <h2 id="c4">{m('landing.feature2.title')}</h2>
+      <p>{m('landing.story.focus')}</p>
     </div></section>
 
     <section class="chapter" data-ch="rules" aria-labelledby="c5"><div class="inner">
       <h2 id="c5">{m('landing.feature7.title')}</h2>
-      <p>{m('landing.feature7.body')}</p>
+      <p>{m('landing.story.float')}</p>
     </div></section>
 
     <section class="chapter" data-ch="multi" aria-labelledby="c6"><div class="inner">
       <h2 id="c6">{m('landing.story.multi.title')}</h2>
-      <p>{m('landing.feature4.body')}</p>
+      <p>{m('landing.story.multi.body')}</p>
     </div></section>
 
     <section class="chapter long" data-ch="platforms" aria-labelledby="c7"><div class="inner">
       <h2 id="c7">{m('landing.story.platforms.title')}</h2>
-      <p>{m('landing.story.platforms.body')} {m('platform.intro')}</p>
-      <ul class="plats">{plats.map((x) => <li><b>{x.name}</b><span>{x.body}</span></li>)}</ul>
+      <p>{m('landing.story.platforms.body')}</p>
+      <p>{plats.join(' · ')}</p>
     </div></section>
 
-    <section class="chapter" id="pro" data-ch="pro" aria-labelledby="c8"><div class="inner">
-      <h2 id="c8">{m('nav.pro')}</h2>
-      <p class="strong">{m('pro.intro')}</p>
-      <ul class="prolist"><li>{m('pro.layouts')}</li><li>{m('pro.presets')}</li><li>{m('pro.sync')}</li><li>{m('pro.profiles')}</li><li>{m('pro.sessions')}</li><li>{m('pro.mcp')}</li></ul>
-      <div class="price"><strong>{price}</strong><span>{m('landing.pro.once')}</span></div>
-      <p>{m('landing.pro.key')}</p>
-      <p><a class="btn" href={product.payment_link}>{m('pro.buy')}</a></p>
+    <section class="chapter" data-ch="pro" aria-labelledby="c8"><div class="inner">
+      <h2 id="c8">{m('landing.feature3.title')}</h2>
+      <p><a href="#pro">{m('nav.pro')}</a></p>
     </div></section>
   </div>
 </div>
@@ -146,7 +138,6 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
       el.style.opacity = next[i] ? '1' : '0';
       if (next[i]) Object.assign(el.style, next[i]);
     });
-    if (reduce) return;
     m.wins.forEach((el, i) => {
       const a = first[i], z = el.getBoundingClientRect();
       if (!next[i]) {
@@ -195,28 +186,21 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
   };
   // Long chapters scrub through steps as they scroll; `step` remembers the last one shown.
   const step: Record<string, number> = {};
-  const keys = $$('.keys kbd'), cycle = $$('.cycle li'), plats = $$('.plats li');
   const SCRUB: Record<string, (i: number) => void> = {
     layouts: (i) => {
       const k = CYCLE[i];
-      cycle.forEach((li, j) => li.classList.toggle('on', j === i));
       go({ layout: k, n: 5, focus: 0 }, fill(copy.cap.layout, { name: copy.names[k], i: i + 1, n: copy.count }), copy.names[k]);
     },
     shortcuts: (i) => {
-      const key = keys[i % 4];
-      keys.forEach((x) => x.classList.toggle('on', x === key));
-      setTimeout(() => key.classList.remove('on'), 260);
       go({ focus: i });
     },
     platforms: (i) => {
-      plats.forEach((li, j) => li.classList.toggle('on', j === i));
       go({ platform: PLATFORMS[i] }, fill(copy.cap.platforms, { name: copy.plats[i] }));
     },
   };
   const steps: Record<string, number> = { layouts: CYCLE.length, shortcuts: 5, platforms: PLATFORMS.length };
 
   const chapters = $$('.chapter');
-  const rigs = story.querySelector<HTMLElement>('.rigs')!;
   let active: HTMLElement | undefined;
   function tick() {
     const line = innerHeight * .55;
@@ -224,8 +208,7 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
     if (hit !== active) {
       active = hit;
       for (const k in step) delete step[k];
-      // A chapter, once reached, stays revealed: faded text would fail contrast.
-      if (hit) { hit.classList.add('on'); CH[hit.dataset.ch!](); }
+      if (hit) CH[hit.dataset.ch!]();
     }
     const k = hit?.dataset.ch;
     if (hit && k && SCRUB[k]) {
@@ -233,16 +216,12 @@ const tile = (n: number) => `--c:var(--color-tile-${n})`;
       const i = Math.min(steps[k] - 1, Math.floor(((line - r.top) / r.height) * steps[k]));
       if (step[k] !== i) { step[k] = i; SCRUB[k](i); }
     }
-    // The stage eases in from the hero as the story arrives.
-    if (!reduce) {
-      const p = Math.min(1, Math.max(0, (innerHeight - story.getBoundingClientRect().top) / (innerHeight * .85)));
-      rigs.style.transform = `translateY(${60 * (1 - p)}px) scale(${.86 + .14 * p})`;
-      rigs.style.opacity = String(.2 + .8 * p);
-    }
   }
   let queued = false;
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  tick();
+  if (!reduce) {
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    tick();
+  }
 </script>

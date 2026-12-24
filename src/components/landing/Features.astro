@@ -1,0 +1,54 @@
+---
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { doc } from '../../lib/routes';
+import { accessibility, groups, layoutCount, limits } from './inventory';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: MessageKey) => t(locale, key, { n: layoutCount });
+---
+<section class="plain inventory" aria-labelledby="features">
+  <h2 class="big" id="features" tabindex="-1">{m('landing.featuresTitle')}</h2>
+  <p>{m('landing.all')}</p>
+  {groups.map(([heading, ids]) => (
+    <div class="group">
+      <h3>{m(heading)}</h3>
+      <div class="pairs">
+        {ids.map(id => (
+          <article data-feature={`landing.feature${id}`} data-claim={id === 1 ? 'A-02' : undefined}>
+            <h4>{m(`landing.feature${id}.title`)}</h4>
+            {limits[id] && <small>{limits[id]}</small>}
+            <p>{m(`landing.feature${id}.body`)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+<section class="plain inventory" aria-labelledby="accessibility">
+  <h2 class="big" id="accessibility" tabindex="-1">{m('access.heading')}</h2>
+  <div class="pairs">
+    {accessibility.map(([key, systems]) => (
+      <article data-feature={`access.${key}`}>
+        <h3>{m(`access.${key}.title`)}</h3>
+        <small>{systems}</small>
+        <p>{m(`access.${key}.body`)}</p>
+      </article>
+    ))}
+  </div>
+  <p>{m('access.gap')} <a href={doc(locale, 'Support')}>{m('install.support')}</a></p>
+</section>
+
+<style>
+  .group { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding: 1.6rem 0; border-top: 1px solid var(--color-hair) }
+  .group > h3 { margin: 0; font-size: clamp(1.6rem, 2.5vw, 2.6rem); line-height: 1.1 }
+  .pairs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.35rem 2rem }
+  article :is(h3,h4) { margin: 0; font: 650 1.05rem/1.4 var(--font-sans) }
+  article p { margin: .15rem 0 0; color: var(--color-text-muted) }
+  small { display: block; color: var(--color-link); font-weight: 600 }
+  @media (max-width: 48rem) {
+    .group, .pairs { grid-template-columns: 1fr; gap: 1rem }
+    .group { padding: 1.25rem 0 }
+    article { font-size: 1rem; line-height: 1.4 }
+  }
+</style>

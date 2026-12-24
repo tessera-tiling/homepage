@@ -1,0 +1,38 @@
+---
+import { t, type Locale, type MessageKey } from '../../i18n';
+import { PKG_URL } from '../../lib/links';
+import { doc } from '../../lib/routes';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const m = (key: MessageKey) => t(locale, key);
+const systems = [
+  ['GNOME · Wayland', 'gnome-wayland', 'install.gnome', 'tessera gnome-extension install'],
+  ['KDE Plasma · Wayland', 'kde-plasma-wayland', 'install.kde', 'tessera kwin-script install'],
+  ['Xfce · X11', 'xfce-x11', 'install.xfce', ''],
+  ['macOS', 'macos', 'install.mac', ''],
+  ['Windows 11', 'windows', 'install.win', ''],
+] as const;
+---
+<section class="plain" aria-labelledby="install">
+  <h2 class="big" id="install" tabindex="-1">{m('install.title')}</h2>
+  <h3>Linux</h3>
+  <p>{m('install.rpm')} {m('install.flatpak')}</p>
+  {systems.map(([name, profile, key, command], i) => (
+    <div class="system">
+      <h3><a href={doc(locale, 'profile-' + profile)}>{name}</a></h3>
+      <div>{m(key)} {command && <code>{command}</code>}
+      </div>
+      <a href={doc(locale, 'install') + '#' + (i < 3 ? 'linux' : profile)}>{m('nav.install')} · {i < 3 ? 'Linux' : name}</a>
+    </div>
+  ))}
+  <p><a class="btn" href={PKG_URL}>{m('install.packages')} ↗</a></p>
+  <a href={doc(locale, 'Support')}>{m('install.support')}</a>
+</section>
+
+<style>
+  .system { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--color-hair) }
+  h3 { margin: 0; font-size: 1.4rem }
+  code { display: block; font: .92rem/1.6 var(--font-mono) }
+  @media (max-width: 48rem) { .system { grid-template-columns: 1fr; gap: .4rem } }
+</style>

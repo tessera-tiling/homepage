@@ -6,9 +6,10 @@ import Header from '../../components/shell/Header.astro';
 import Footer from '../../components/shell/Footer.astro';
 import product from '../../data/product.json';
 import { locales, t, type Locale, type MessageKey } from '../../i18n';
-import { COFFEE_URL, ISSUES_URL, SPONSORS_URL } from '../../lib/links';
-import { pro, type NavLink } from '../../lib/routes';
-import { docPath } from '../../lib/wiki-pages';
+import { COFFEE_URL, SPONSORS_URL } from '../../lib/links';
+import { navigation, pro } from '../../lib/routes';
+import Editions from '../../components/landing/Editions.astro';
+import Help from '../../components/landing/Help.astro';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -16,39 +17,20 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const m = (key: MessageKey, vars?: Record<string, string>) => t(locale, key, vars);
-const docs = Object.fromEntries(await Promise.all(['Home', 'install', 'configuration', 'layouts'].map(async (page) => [page, await docPath(locale, page)])));
-const links: NavLink[] = [
-  { href: docs.Home, label: m('nav.docs') }, { href: docs.install, label: m('nav.install') },
-  { href: docs.configuration, label: m('nav.config') }, { href: docs.layouts, label: m('nav.layouts') },
-  { href: pro(locale), label: m('nav.pro'), current: true },
-  { href: ISSUES_URL, label: m('nav.support'), external: true },
-];
+const links = navigation(locale);
 ---
 <BaseLayout locale={locale} title="Tessera Pro" description={m('pro.description')} skip={m('landing.skip')}>
-  <Header locale={locale} links={links} nav={m('nav.main')} languageLabel={m('nav.language')} hrefFor={(l) => `/${l}/pro/`} />
+  <Header locale={locale} links={links} nav={m('nav.main')} languageLabel={m('nav.language')} hrefFor={pro} />
   <main id="content" tabindex="-1">
     <h1>Tessera Pro</h1>
-    <p>{m('pro.intro')}</p>
-    <h2>{m('pro.includesTitle')}</h2>
-    <ul>
-      <li>{m('pro.layouts')}</li>
-      <li>{m('pro.mcp')}</li>
-      <li>{m('pro.presets')}</li>
-      <li>{m('pro.sync')}</li>
-      <li>{m('pro.profiles')}</li>
-      <li>{m('pro.sessions')}</li>
-    </ul>
-    <p>{m('pro.free')}</p>
-    <p><strong>{m('pro.platforms')}</strong></p>
-    <p>{m('pro.flatpak')}</p>
-    <p>{m('pro.price', { price: product.price_usd })}</p>
-    <p><a class="pill" href={product.payment_link ?? '/buy/'}>{m('pro.buy')}</a></p>
+    <a href="#help">{m('nav.help')}</a>
+    <Editions locale={locale} />
     <h2>{m('pro.keyTitle')}</h2>
     <p>{m('pro.perpetual')}</p>
     <p>{m('pro.refund')}</p>
     {product.recover_url && (
       <>
-        <h2>{m('pro.lostTitle')}</h2>
+        <h2 id="recover" tabindex="-1">{m('pro.lostTitle')}</h2>
         <p>{m('pro.lost')} <a href={product.recover_url}>{m('pro.recover')}</a></p>
       </>
     )}
@@ -60,7 +42,8 @@ const links: NavLink[] = [
     </ul>
     <h2>{m('pro.privacyTitle')}</h2>
     <p>{m('pro.privacy')}</p>
+    <Help locale={locale} />
   </main>
-  <Footer locale={locale} links={links} nav={m('nav.main')} />
+  <Footer hrefFor={pro} locale={locale} links={links} nav={m('nav.main')} />
 </BaseLayout>
 
