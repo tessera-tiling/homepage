@@ -318,5 +318,6 @@
   "landing.story.layouts": "看看同一组窗口如何变换位置。",
   "landing.story.focus": "观察焦点如何在窗口间移动。",
   "landing.story.float": "浮动窗口可以留在布局之外。",
-  "landing.story.multi.body": "对比两个屏幕。"
+  "landing.story.multi.body": "对比两个屏幕。",
+  "landing.play": "播放动画"
 }

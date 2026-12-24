@@ -318,5 +318,6 @@
   "landing.story.layouts": "Observez les mêmes fenêtres changer de place.",
   "landing.story.focus": "Suivez le passage du focus d’une fenêtre à l’autre.",
   "landing.story.float": "Une fenêtre flottante peut rester à part.",
-  "landing.story.multi.body": "Comparez les deux écrans."
+  "landing.story.multi.body": "Comparez les deux écrans.",
+  "landing.play": "Lancer l’animation"
 }

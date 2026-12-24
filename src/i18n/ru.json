@@ -318,5 +318,6 @@
   "landing.story.layouts": "Посмотрите, как те же окна меняют положение.",
   "landing.story.focus": "Проследите, как переходит фокус.",
   "landing.story.float": "Плавающее окно может остаться вне раскладки.",
-  "landing.story.multi.body": "Сравните два экрана."
+  "landing.story.multi.body": "Сравните два экрана.",
+  "landing.play": "Воспроизвести анимацию"
 }

@@ -28,7 +28,10 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
 }));
 ---
 <header class="hero" id="top">
-  <div class="hero-mark" data-hero-mark data-glow={animated} aria-hidden="true" set:html={mark} />
+  <div class="hero-intro">
+    <div class="hero-mark" data-hero-mark data-glow={animated} aria-hidden="true" set:html={mark} />
+    <button type="button" hidden>{m('landing.play')}</button>
+  </div>
   <h1 id="hero-title" aria-label={plain}>
     {lines.map((words, i) => (
       <span class:list={[{ l2: i > 0 }]} aria-hidden="true">{words.map((w, j) => <>{j > 0 && ' '}<span class="w">{w}</span></>)}</span>
@@ -61,10 +64,16 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const ease = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'ease-out';
   const rand = (a: number, b: number) => a + Math.random() * (b - a);
-  const box = document.querySelector<HTMLElement>('[data-hero-mark]');
-  if (box && !motion.matches) {
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const box = hero.querySelector<HTMLElement>('[data-hero-mark]')!;
+  const button = hero.querySelector('button')!;
+  const svg = box.querySelector('svg')!;
+  let glowTimer = 0;
+
+  function play() {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    if (motion.matches) button.setAttribute('aria-disabled', 'true');
     // The shards of the icon fall into place, then the icon glows (its animated form).
-    const svg = box.querySelector('svg')!;
     const shards = [...svg.querySelectorAll('g[clip-path="url(#tile)"] > polygon')];
     const rest = [...svg.children].filter((el) => el.matches('path, g[clip-path="url(#t)"]'));
     const order = shards.map((_, i) => i).sort(() => Math.random() - .5);
@@ -74,18 +83,14 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
     ));
     const last = 250 + shards.length * 45 + 700;
     rest.forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: last - 250, easing: 'ease-out', fill: 'backwards' }));
-    Promise.all(falls.map((a) => a.finished)).then(() => setTimeout(() => {
-      if (motion.matches) return;
-      box.innerHTML = `<img src="${box.dataset.glow}" alt="" width="128" height="128">`;
-    }, 500), () => {});
-    motion.addEventListener('change', () => {
-      if (!motion.matches) return;
-      box.replaceChildren(svg);
-      document.querySelector('.hero')?.getAnimations({ subtree: true }).forEach(a => a.cancel());
-    });
+    Promise.all(falls.map(a => a.finished)).then(() => {
+      glowTimer = window.setTimeout(() => {
+        box.innerHTML = `<img src="${box.dataset.glow}" alt="" width="128" height="128">`;
+      }, 500);
+    }, () => {});
 
     // One load moment: the headline words fall out of a pile into tidy rows.
-    const words = [...document.querySelectorAll<HTMLElement>('.hero .w')].map((w, i) => w.animate(
+    const words = motion.matches ? [] : [...document.querySelectorAll<HTMLElement>('.hero .w')].map((w, i) => w.animate(
       [{ transform: `translate(${rand(-90, 90)}px, ${rand(40, 140)}px) rotate(${rand(-9, 9)}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
       { duration: 1100, delay: 150 + i * 50, easing: ease('--ease-expo-out'), fill: 'backwards' },
     ));
@@ -93,16 +98,30 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
     // The final tall layout is the server-rendered state, including without scripts.
     const end = (a: Animation) => Number(a.effect!.getComputedTiming().endTime);
     const start = Math.max(...falls.map(a => end(a) + 500), ...words.map(end));
-    const windows = document.querySelectorAll<HTMLElement>('.sample .win');
+    const windows = hero.querySelectorAll<HTMLElement>('.sample .win');
     const pile = boxes('pile', 5, 'plain', 5);
     const tall = boxes('tall', 5, 'plain', 5);
     windows.forEach((win, i) => {
-      win.animate([
+      const animation = win.animate([
         { ...pile[i], opacity: 0, transform: 'scale(.9)' },
         { ...pile[i], opacity: 1, transform: 'none', offset: .14 },
         { ...pile[i], opacity: 1, offset: .5, easing: ease('--ease-expo-in-out') },
         { ...tall[i], opacity: 1 },
       ], { delay: start + i * 120, duration: 1700, fill: 'backwards' });
+      if (motion.matches && i === windows.length - 1) animation.onfinish = reset;
     });
   }
+
+  function reset() {
+    clearTimeout(glowTimer);
+    hero.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    box.replaceChildren(svg);
+    button.hidden = !motion.matches;
+    button.removeAttribute('aria-disabled');
+  }
+
+  button.addEventListener('click', play);
+  motion.addEventListener('change', reset);
+  if (motion.matches) reset();
+  else play();
 </script>

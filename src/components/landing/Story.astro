@@ -129,8 +129,8 @@ const copy = {
 
   // FLIP: set each final box once, then animate only transform and opacity from the old box.
   function place(m: { screen: HTMLElement; wins: HTMLElement[] }, layout: string, n: number, platform: string) {
-    const k = m.screen.getBoundingClientRect().width / m.screen.offsetWidth || 1;
-    const first = m.wins.map((el) => el.getBoundingClientRect());
+    const k = reduce.matches ? 1 : m.screen.getBoundingClientRect().width / m.screen.offsetWidth || 1;
+    const first = reduce.matches ? [] : m.wins.map((el) => el.getBoundingClientRect());
     const shown = m.wins.map((el) => el.style.opacity !== '0');
     const next = boxes(layout, n, platform, m.wins.length);
     m.wins.forEach((el, i) => {
@@ -139,6 +139,7 @@ const copy = {
       el.style.opacity = next[i] ? '1' : '0';
       if (next[i]) Object.assign(el.style, next[i]);
     });
+    if (reduce.matches) return;
     m.wins.forEach((el, i) => {
       const a = first[i], z = el.getBoundingClientRect();
       if (!next[i]) {
@@ -211,7 +212,6 @@ const copy = {
   const rigs = story.querySelector<HTMLElement>('.rigs')!;
   let active: HTMLElement | undefined;
   function tick() {
-    if (reduce.matches) return;
     const line = innerHeight * .55;
     const hit = chapters.find((ch) => { const r = ch.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
     if (hit !== active) {
@@ -226,6 +226,7 @@ const copy = {
       const i = Math.min(steps[k] - 1, Math.floor(((line - r.top) / r.height) * steps[k]));
       if (step[k] !== i) { step[k] = i; SCRUB[k](i); }
     }
+    if (reduce.matches) return;
     // The stage eases in from the hero as the story arrives.
     const p = Math.min(1, Math.max(0, (innerHeight - story.getBoundingClientRect().top) / (innerHeight * .85)));
     rigs.style.transform = `translateY(${60 * (1 - p)}px) scale(${.86 + .14 * p})`;
@@ -234,18 +235,16 @@ const copy = {
   let queued = false;
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
   function setMotion() {
-    story.classList.toggle('motion', !reduce.matches);
     if (reduce.matches) {
-      removeEventListener('scroll', onScroll);
-      removeEventListener('resize', onScroll);
       story.getAnimations({ subtree: true }).forEach(a => a.cancel());
-      active = undefined;
-      return;
+      rigs.style.removeProperty('transform');
+      rigs.style.removeProperty('opacity');
     }
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
     tick();
   }
+  story.classList.add('live');
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
   reduce.addEventListener('change', setMotion);
   setMotion();
 </script>

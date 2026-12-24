@@ -318,5 +318,6 @@
   "landing.story.layouts": "Beobachten Sie, wie dieselben Fenster die Plätze tauschen.",
   "landing.story.focus": "Verfolgen Sie, wie der Fokus wechselt.",
   "landing.story.float": "Ein schwebendes Fenster kann außerhalb der Anordnung bleiben.",
-  "landing.story.multi.body": "Vergleichen Sie die beiden Bildschirme."
+  "landing.story.multi.body": "Vergleichen Sie die beiden Bildschirme.",
+  "landing.play": "Animation abspielen"
 }

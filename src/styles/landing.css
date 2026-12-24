@@ -35,7 +35,10 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
   overflow: clip; column-gap: 5%; padding: clamp(2rem, 7vh, 5rem) clamp(1.2rem, 6vw, 6rem);
   max-width: 1500px; margin: auto;
 }
-.hero-mark { width: clamp(60px, 6vw, 92px); aspect-ratio: 1; margin: 0 0 clamp(1rem, 2vw, 1.6rem) -.4%; display: block }
+.hero-intro { display: flex; align-items: center; gap: 1rem; margin: 0 0 clamp(1rem, 2vw, 1.6rem) -.4% }
+.hero-intro button { font: inherit; font-size: .9rem; min-height: 32px; padding: .35rem .9rem; border: 1px solid var(--color-border-control); border-radius: 999px; color: var(--color-text); background: var(--color-surface); cursor: pointer }
+.hero-intro button[aria-disabled] { cursor: default; color: var(--color-text-muted) }
+.hero-mark { flex: none; width: clamp(60px, 6vw, 92px); aspect-ratio: 1; display: block }
 .hero-mark svg, .hero-mark img { width: 100%; height: 100%; display: block; overflow: visible }
 .hero-mark polygon { transform-box: fill-box; transform-origin: 50% 50% }
 .hero h1 { margin: 0; font-size: calc(clamp(3.3rem, 10.4vw, 10.5rem) * var(--title, .84)); line-height: .92; letter-spacing: -.025em }
@@ -44,7 +47,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 /* Longer titles are smaller, so that the download stays in the first screen. */
 .hero:lang(de), .hero:lang(fr), .hero:lang(ja), .hero:lang(ko), .hero:lang(ru) { --title: .66; --sample: 80% }
 /* The title keeps its full width. The example stands in the space that its second sentence and the text leave free. */
-.hero-mark, .hero h1, .hero .lede { grid-column: 1 }
+.hero-intro, .hero h1, .hero .lede { grid-column: 1 }
 .hero h1 { grid-column: 1 / -1; grid-row: 2 }
 .hero h1 .l2 { max-width: 59% }
 .hero .sample { grid-column: 2; grid-row: 2 / 4; align-self: end; justify-self: end; width: var(--sample, 100%); margin-bottom: 1.4rem }
@@ -62,7 +65,9 @@ main a:not(.btn) { color: var(--color-link); text-decoration: underline; text-un
 main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-height: 2.75rem }
 @media (max-width: 800px) {
   .hero { grid-template-columns: minmax(0,1fr); padding-block: 1rem }
-  .hero-mark { width: clamp(38px, 12vw, 60px); margin-bottom: .65rem }
+  .hero-intro { margin-bottom: .65rem }
+  .hero-intro button { min-height: 44px }
+  .hero-mark { width: clamp(38px, 12vw, 60px) }
   .hero h1 { grid-row: auto; font-size: clamp(2rem, 9vw, 4rem); line-height: 1.01 }
   .hero h1 .l2 { max-width: none }
   .hero .sample { grid-area: auto; justify-self: start; margin-bottom: 0; width: min(80%, 17rem); margin-top: .9rem }
@@ -79,17 +84,17 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .chapter:nth-child(4n+2) { --c: var(--color-tile-2) }
 .chapter:nth-child(4n+3) { --c: var(--color-tile-3) }
 .chapter:nth-child(4n+4) { --c: var(--color-tile-4) }
-.motion .chapter.long { min-height: 240vh; justify-content: flex-start }
-.motion .chapter.long .inner { position: sticky; top: 26vh }
+.live .chapter.long { min-height: 240vh; justify-content: flex-start }
+.live .chapter.long .inner { position: sticky; top: 26vh }
 .chapter h2 { margin: 0 0 1.3rem; font-size: calc(clamp(2.6rem, 5.2vw, 5.4rem) * .84); line-height: 1; letter-spacing: var(--tracking-serif); max-width: 13ch; hyphens: manual }
 .chapter p { max-width: 36ch; color: var(--color-text-muted); margin: 0 0 .9rem; font-size: 1.1rem; line-height: 1.6; text-wrap: pretty }
 .chapter p.strong { color: var(--color-text) }
 .chapter .inner { position: relative }
 .chapter .inner::before { counter-increment: ch; content: counter(ch, decimal-leading-zero) " / 08"; display: flex; margin-bottom: 1.1rem; padding-left: 1.05rem; font: 400 .8rem/1 var(--font-mono); letter-spacing: .06em; color: var(--color-text-muted) }
 .chapter .inner::after { content: ""; position: absolute; left: 0; top: .1rem; width: .6rem; height: .6rem; border-radius: 2px; background: var(--c) }
-.motion .chapter .inner { opacity: 0; transform: translateY(1.2rem); transition: opacity .6s, transform .8s var(--ease) }
-.motion .chapter .inner::after { transform: scale(.4); opacity: 0; transition: transform .5s .15s, opacity .5s .15s }
-.motion .chapter.on .inner, .motion .chapter.on .inner::after { opacity: 1; transform: none }
+.live .chapter .inner { opacity: 0; transform: translateY(1.2rem); transition: opacity .6s, transform .8s var(--ease) }
+.live .chapter .inner::after { transform: scale(.4); opacity: 0; transition: transform .5s .15s, opacity .5s .15s }
+.live .chapter.on .inner, .live .chapter.on .inner::after { opacity: 1; transform: none }
 
 .cycle { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .5rem; max-width: 30rem }
 .cycle li { font-size: .92rem; padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--color-hair); color: var(--color-text-muted); transition: background .3s, color .3s, border-color .3s }
@@ -103,13 +108,13 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .keys kbd { flex: 0 1 auto; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; min-width: min(4.2rem, 19vw); text-align: center; padding: .9rem .6rem .7rem; border-radius: 12px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-hair); box-shadow: 0 3px 0 var(--color-hair); transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-base), color var(--dur-base) }
 .keys kbd.on { transform: translateY(3px); box-shadow: none; background: var(--color-button); color: var(--color-on-button) }
 
-.motion .chapter .inner:focus-within { opacity: 1; transform: none; transition: none }
+.live .chapter .inner:focus-within { opacity: 1; transform: none; transition: none }
 .still { display: flex; gap: .75rem; align-items: center; width: min(100%, 28rem) }
 .still .monitor { flex: 1; min-width: 0 }
-.motion .still, .story:not(.motion) .stage { display: none }
-.story:not(.motion) { display: block; padding-inline: clamp(1.2rem, 6vw, 6rem) }
-.story:not(.motion) .chapters { padding: 0 }
-.story:not(.motion) .chapter {
+.live .still, .story:not(.live) .stage { display: none }
+.story:not(.live) { display: block; padding-inline: clamp(1.2rem, 6vw, 6rem) }
+.story:not(.live) .chapters { padding: 0 }
+.story:not(.live) .chapter {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
   gap: 2rem; min-height: 0; padding: 2rem 0; border-top: 1px solid var(--color-hair);
 }
@@ -227,14 +232,14 @@ section.compare { padding-top: 0 }
   .story { grid-template-columns: minmax(0, 1fr); padding: 0 }
   .stage { grid-column: 1; grid-row: 1; height: auto; top: var(--header-h, 3.75rem); padding: .8rem 1.2rem 1.4rem; z-index: 5; background: var(--color-bg) }
   .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2.5rem; background: linear-gradient(var(--color-bg), transparent); pointer-events: none }
-  .story:not(.motion) .chapter { grid-template-columns: minmax(0, 1fr); gap: 1rem }
+  .story:not(.live) .chapter { grid-template-columns: minmax(0, 1fr); gap: 1rem }
   .rigs { width: min(100%, 48svh) }
   .caption { margin-top: .5rem; font-size: .85rem }
   .chapters { grid-column: 1; grid-row: 2; padding: 0 1.2rem }
   .chapter { min-height: 85svh; padding: 2.4rem 0 4rem; justify-content: flex-start }
   .chapter .inner::before { margin-bottom: .8rem }
-  .motion .chapter.long { min-height: 200svh }
-  .motion .chapter.long .inner { top: 52svh }
+  .live .chapter.long { min-height: 200svh }
+  .live .chapter.long .inner { top: 52svh }
   .plats li { grid-template-columns: 6rem 1fr; font-size: .92rem }
   .chapter h2 { font-size: calc(clamp(2.2rem, 11vw, 3.4rem) * .84); max-width: none }
   .chapter p { font-size: 1rem }
@@ -246,13 +251,22 @@ section.compare { padding-top: 0 }
   .mini.grid b { display: none }
   .note { margin-top: 1.5rem }
   section.plain { padding-block: 2rem }
-  .motion .chapter:focus-within { scroll-margin-top: 48svh }
-  .motion .chapter a { scroll-margin-top: 48svh }
+  .live .chapter:focus-within { scroll-margin-top: 48svh }
+  .live .chapter a { scroll-margin-top: 48svh }
 }
 @media (max-width: 420px) {
   .hero .cta .btn { flex: 1 1 100%; justify-content: center }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
+  .live .chapter .inner, .live .chapter .inner::after { opacity: 1; transform: none }
   .hero *, .story *, .story *::before, .story *::after { transition: none !important }
+}
+
+@media print {
+  .hero-intro button, .story .stage { display: none }
+  .story, .story .chapters { display: block; padding: 0 }
+  .story .chapter, .story.live .chapter.long { min-height: 0; padding: 1rem 0; break-inside: avoid }
+  .story.live .chapter .inner, .story.live .chapter .inner::after { position: relative; opacity: 1; transform: none; top: auto }
+  .live .still { display: flex }
 }

@@ -318,5 +318,6 @@
   "landing.story.layouts": "Guarda come cambiano posto le stesse finestre.",
   "landing.story.focus": "Segui il passaggio del focus.",
   "landing.story.float": "Una finestra mobile può restare fuori dal layout.",
-  "landing.story.multi.body": "Confronta i due schermi."
+  "landing.story.multi.body": "Confronta i due schermi.",
+  "landing.play": "Riproduci animazione"
 }

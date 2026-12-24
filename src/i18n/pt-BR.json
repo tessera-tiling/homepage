@@ -318,5 +318,6 @@
   "landing.story.layouts": "Veja as mesmas janelas mudarem de lugar.",
   "landing.story.focus": "Acompanhe a mudança de foco.",
   "landing.story.float": "Uma janela flutuante pode ficar fora do layout.",
-  "landing.story.multi.body": "Compare as duas telas."
+  "landing.story.multi.body": "Compare as duas telas.",
+  "landing.play": "Reproduzir animação"
 }

@@ -318,5 +318,6 @@
   "landing.story.layouts": "Observa cómo cambian de sitio las mismas ventanas.",
   "landing.story.focus": "Sigue el foco de una ventana a otra.",
   "landing.story.float": "Una ventana flotante puede quedar fuera de la disposición.",
-  "landing.story.multi.body": "Compara las dos pantallas."
+  "landing.story.multi.body": "Compara las dos pantallas.",
+  "landing.play": "Reproducir animación"
 }

@@ -318,5 +318,6 @@
   "landing.story.layouts": "同じウィンドウの配置が変わる様子をご覧ください。",
   "landing.story.focus": "フォーカスの移動を追ってみましょう。",
   "landing.story.float": "フローティングウィンドウは配置から外せます。",
-  "landing.story.multi.body": "2 つの画面を比べてみましょう。"
+  "landing.story.multi.body": "2 つの画面を比べてみましょう。",
+  "landing.play": "アニメーションを再生"
 }

@@ -318,5 +318,6 @@
   "landing.story.layouts": "Watch the same windows change places.",
   "landing.story.focus": "Watch the focus move.",
   "landing.story.float": "A floating window can stay outside the layout.",
-  "landing.story.multi.body": "Compare the two screens."
+  "landing.story.multi.body": "Compare the two screens.",
+  "landing.play": "Play animation"
 }
