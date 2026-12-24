@@ -28,6 +28,7 @@ function pairs(catalogs) {
 function check(locale, catalog, html, keys) {
   const errors = [];
   const source = html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, '');
+  if (/mod[1-4]/i.test(source)) errors.push(locale + ': internal modifier name on the landing page');
   const articles = [...source.matchAll(/<article\b[^>]*data-feature="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
   for (const key of keys) {
     const matches = articles.filter(m => m[1] === key);
@@ -63,6 +64,8 @@ async function selfTest() {
   const good = '<article data-feature="'+key+'"><h4>'+count+' layouts</h4><p>Arrange windows</p></article>';
   const test = html => check('en', messages, html, [key]);
   assert.deepEqual(test(good), []);
+  for (const name of ['mod1', 'mod2', 'Mod3', 'MOD4'])
+    assert.match(test(good + '<kbd>' + name + '</kbd>')[0], /internal modifier/);
   assert.equal(escape("l'accès"), 'l&#39;accès');
   for (const bad of ['', good.replace('h4','span'), good.replace('<p>','<i>'), good.replace('<p>', '<p hidden>'),
     good.replace(String(count),'{n}'), '<script>'+good+'</script>', good.replace('Arrange windows','Fenster anordnen')]) {

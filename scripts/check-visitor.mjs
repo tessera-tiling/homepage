@@ -22,8 +22,8 @@ async function checkBounds(page, label, expect) {
   for (const problem of problems) expect(false, label + ' ' + problem);
 }
 
-async function checkLanding(page, label, expect) {
-  const problems = await page.evaluate(async () => {
+async function checkLanding(page, label, expect, scripts = true) {
+  const problems = await page.evaluate(async scripts => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     await document.fonts.ready;
     const issues = [];
@@ -74,12 +74,27 @@ async function checkLanding(page, label, expect) {
     const chapters = document.querySelectorAll('#story [data-ch]');
     if (chapters.length !== 8) issues.push('expected eight story chapters');
     for (const chapter of chapters) {
-      if (![...chapter.querySelectorAll('.monitor .win')].some(visible)) {
-        issues.push('missing still picture for ' + chapter.dataset.ch);
-      }
+      if ([...chapter.querySelectorAll('.still .win')].some(visible) === scripts)
+        issues.push('wrong still picture visibility for ' + chapter.dataset.ch);
+    }
+    const play = document.querySelector('.hero button');
+    if (scripts) {
+      const box = play?.getBoundingClientRect();
+      if (!visible(play) || !play.textContent.trim() || box.height < (innerWidth === 390 ? 44 : 24) ||
+          box.left < 0 || box.right > innerWidth || box.bottom > innerHeight) issues.push('missing or clipped play button');
+      if (!visible(story.querySelector('.stage'))) issues.push('hidden stage');
+    } else if (visible(play) || visible(story.querySelector('.stage'))) issues.push('script control without scripts');
+    const wrap = document.querySelector('.compare .tablewrap');
+    if (innerWidth === 390) {
+      if (!visible(document.querySelector('#compare-scroll'))) issues.push('missing table scroll hint');
+      wrap.scrollLeft = wrap.scrollWidth;
+      if (!wrap.scrollLeft || wrap.getBoundingClientRect().right > innerWidth + 1 ||
+          wrap.querySelector('table').getBoundingClientRect().right > wrap.getBoundingClientRect().right + 1)
+        issues.push('cannot scroll to the last comparison column');
+      wrap.scrollLeft = 0;
     }
     return issues;
-  });
+  }, scripts);
   for (const problem of problems) expect(false, label + ' ' + problem);
 }
 
@@ -105,10 +120,20 @@ async function checkPaint(page, label, expect) {
   for (const key of hidden) expect(false, label + ' hidden or clipped ' + key);
 }
 
-async function checkMotion(browser, base, expect) {
-  const context = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
+async function checkMotion(browser, base, expect, reducedMotion, viewport) {
+  const reduced = reducedMotion === 'reduce';
+  const context = await browser.newContext({ reducedMotion, viewport });
   const page = await context.newPage();
   await page.goto(base + '/en/', { waitUntil: 'domcontentloaded' });
+  const button = page.getByRole('button', { name: 'Play animation', exact: true });
+  expect(await button.isVisible() === reduced, 'wrong play button visibility');
+  if (reduced) {
+    expect(await page.evaluate(() => !document.getAnimations().length && !document.querySelector('.hero-mark img')),
+      'unexpected animation before pressing play');
+    await button.press('Enter');
+    expect(await page.evaluate(() => document.getAnimations().length > 0), 'no animation after pressing play');
+    expect(await button.evaluate(el => el.matches(':focus-visible')), 'play lost keyboard focus');
+  }
   const intro = await page.evaluate(() => {
     const moving = selector => [...document.querySelectorAll(selector)].flatMap(el =>
       el.getAnimations().filter(a => a.playState === 'running' &&
@@ -119,7 +144,7 @@ async function checkMotion(browser, base, expect) {
     };
   });
   expect(intro.shards > 1, 'no falling icon shards on load');
-  expect(intro.words > 1, 'headline words do not move in sequence');
+  expect(reduced ? intro.words === 0 : intro.words > 1, 'headline words do not move in sequence');
   await page.waitForFunction(() => {
     const img = document.querySelector('.hero-mark img');
     return img?.naturalWidth && img.getAttribute('src') === img.parentElement.dataset.glow &&
@@ -132,40 +157,91 @@ async function checkMotion(browser, base, expect) {
   }, null, { timeout: 3000 });
   await page.evaluate(() => Promise.all(document.querySelector('.sample').getAnimations({ subtree: true }).map(a => a.finished)));
 
-  const stage = page.locator('#story .stage');
-  expect(await stage.evaluate(el => getComputedStyle(el).position === 'sticky'), 'stage does not stick');
-  const state = () => stage.evaluate(el => JSON.stringify([...el.querySelectorAll('.win')].map(win => {
-    const { x, y, width, height } = win.getBoundingClientRect();
-    const screen = win.closest('.screen').getBoundingClientRect();
-    return [Math.round(x - screen.x), Math.round(y - screen.y), Math.round(width), Math.round(height),
-      win.classList.contains('focus'), getComputedStyle(win).opacity];
-  })));
-  let previous = await state();
-  for (const name of ['problem', 'tiling', 'layouts', 'shortcuts', 'rules', 'multi', 'platforms', 'pro']) {
+  if (reduced) await page.waitForFunction(() => !document.getAnimations().length && !document.querySelector('.hero-mark img'));
+
+  const states = [];
+  const counts = { problem: 1, tiling: 1, layouts: 8, shortcuts: 3, rules: 1, multi: 1, platforms: 5, pro: 1 };
+  for (const [name, count] of Object.entries(counts)) {
     const chapter = page.locator('[data-ch=' + name + ']');
-    const marked = await chapter.evaluate(async el => {
-      el.scrollIntoView({ block: 'center', behavior: 'instant' });
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      return !!el.querySelector('.cycle li.on, .keys kbd.on, .plats li.on');
-    });
-    if (['layouts', 'shortcuts', 'platforms'].includes(name)) expect(marked, name + ' has no active entry');
-    await page.evaluate(() => Promise.allSettled(document.querySelector('#story')
-      .getAnimations({ subtree: true }).map(a => a.finished)));
-    const current = await state();
-    expect(current !== previous, name + ' did not change the window arrangement or focus');
-    expect(await chapter.locator('.inner').evaluate(el => getComputedStyle(el).opacity === '1'), name + ' did not appear');
-    if (name === 'multi') expect(await stage.locator('.rig.b').evaluate(el => getComputedStyle(el).opacity === '1'), 'second display missing');
-    previous = current;
+    for (let i = 0; i < count; i++) {
+      const label = [viewport.width, reducedMotion, name, i].join(' ');
+      const state = await chapter.evaluate(async (el, fraction) => {
+        const story = el.closest('#story');
+        const stage = story.querySelector('.stage');
+        const rect = el.getBoundingClientRect();
+        scrollBy({ top: rect.top + fraction * rect.height - innerHeight * .55, behavior: 'instant' });
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const animations = story.getAnimations({ subtree: true });
+        await Promise.allSettled(animations.map(a => a.finished));
+        const visible = node => node.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+          node.offsetWidth > 0 && node.offsetHeight > 0;
+        const rigs = stage.querySelector('.rigs');
+        const stageStyle = getComputedStyle(rigs);
+        const marked = selector => [...el.querySelectorAll(selector)].findIndex(item => item.classList.contains('on'));
+        const screens = [...stage.querySelectorAll('.screen')];
+        return {
+          sticky: visible(stage) && getComputedStyle(stage).position === 'sticky' && visible(el.querySelector('.inner')),
+          instant: !animations.length && stageStyle.opacity === '1' && stageStyle.transform === 'none',
+          monitors: screens.map(visible),
+          desktop: screens.map(screen => screen.dataset.platform),
+          layout: marked('.cycle li'), platform: marked('.plats li'),
+          keys: [...el.querySelectorAll('.keys kbd.on')].map(key => key.textContent),
+          windows: [...stage.querySelectorAll('.win')].map(win => {
+            const box = win.getBoundingClientRect();
+            const screen = win.closest('.screen').getBoundingClientRect();
+            // Compare screen-relative positions even during the normal stage entrance.
+            return [Math.round((box.left - screen.left) * 1000 / screen.width),
+              Math.round((box.top - screen.top) * 1000 / screen.height),
+              Math.round(box.width * 1000 / screen.width), Math.round(box.height * 1000 / screen.height),
+              win.classList.contains('focus'), getComputedStyle(win).opacity];
+          }),
+        };
+      }, (i + .5) / count);
+      const { instant, ...scene } = state;
+      expect(scene.sticky && scene.monitors[0], label + ' hidden or unstuck stage');
+      if (reduced) expect(instant, label + ' animated or scaled stage');
+      expect(scene.monitors[1] === (name === 'multi'), label + ' second monitor');
+      if (name === 'layouts') expect(scene.layout === i, label + ' layout');
+      if (name === 'platforms') expect(scene.platform === i &&
+        scene.desktop.every(p => p === ['gnome','kde','xfce','macos','windows'][i]), label + ' desktop');
+      if (name === 'shortcuts') {
+        expect(scene.keys.length === 3 && scene.keys[2] === 'AKS'[i], label + ' lit shortcut');
+        expect(scene.windows.findIndex(w => w[4]) === (i ? 1 : 0), label + ' focus');
+        expect(i === 2 ? scene.windows[0][2] > 900 : scene.windows[0][3] > 900, label + ' shortcut layout');
+      }
+      const previous = states.at(-1);
+      // The first layout repeats the preceding chapter's arrangement and marks it in the list.
+      if (previous && !(name === 'layouts' && i === 0)) {
+        expect(JSON.stringify([scene.windows, scene.desktop, scene.monitors]) !==
+          JSON.stringify([previous.windows, previous.desktop, previous.monitors]), label + ' unchanged stage');
+      }
+      states.push(scene);
+    }
+  }
+  for (const setting of ['reduce', 'no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion: setting });
+    await button.waitFor({ state: setting === 'reduce' ? 'visible' : 'hidden' });
+    expect(await page.locator('#story .stage').isVisible(), 'stage lost after motion preference change');
+    const target = setting === 'reduce' ? 'multi' : 'tiling';
+    await page.locator('[data-ch=' + target + ']').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForFunction(multi => document.querySelector('#story').classList.contains('multi') === multi,
+      target === 'multi');
   }
   await context.close();
+  return states;
 }
 
 export async function checkVisitor(browser, base, expect) {
-  await checkMotion(browser, base, expect);
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const normal = await checkMotion(browser, base, expect, 'no-preference', viewport);
+    const reduced = await checkMotion(browser, base, expect, 'reduce', viewport);
+    normal.forEach((state, i) => expect(JSON.stringify(state) === JSON.stringify(reduced[i]),
+      viewport.width + ' different story state at step ' + i));
+  }
   const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
   const staticPage = await plain.newPage();
   await open(staticPage, base, '/en/');
-  await checkLanding(staticPage, 'no script', expect);
+  await checkLanding(staticPage, 'no script', expect, false);
   await plain.close();
   for (const colorScheme of ['light', 'dark']) {
     const context = await browser.newContext({ colorScheme, reducedMotion: 'reduce' });
