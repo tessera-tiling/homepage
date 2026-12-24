@@ -94,7 +94,7 @@ function checkPrompts(locale, catalog, html) {
     const item = prompts.find(m => m[1] === id)?.[0] ?? '';
     const prompt = catalog['prompt.' + id];
     const copy = item.match(/<button\b[^>]*data-copy\b[^>]*>([^<]+)<\/button>/);
-    if (!prompt || !item.includes('id="prompt-' + id + '"') || !item.includes('>' + escape(prompt) + '</q>') ||
+    if (!prompt || !item.includes('id="prompt-' + id + '"') || !normalize(item).includes('>' + escape(prompt) + '</q>') ||
         !copy || normalize(copy[1]) !== escape(catalog['prompt.copy']) ||
         !copy[0].includes('aria-describedby="prompt-' + id + '"') || !item.includes('role="status"'))
       errors.push(locale + ': missing agent prompt or copy control for ' + id);
