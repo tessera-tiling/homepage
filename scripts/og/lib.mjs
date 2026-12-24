@@ -1,0 +1,71 @@
+// Shared parts of the social card designs: the page's tokens and faces, the logo frozen in its glow, and the title setting.
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url));
+const icon = read('src/assets/app/icons/tessera-animated.svg').toString();
+// `astro build` downloads these files (astro.config.mjs `fonts`).
+const face = (family, file, style, weight) => `@font-face{font-family:"${family}";font-style:${style};font-weight:${weight};src:url(data:font/woff2;base64,${read(`node_modules/.astro/fonts/${file}.woff2`).toString('base64')})}`;
+
+/** The animated logo with every shard at the peak of its glow, cut to the tile. */
+export const logo = icon
+  .slice(icon.indexOf('<svg'))
+  .replace(/<title[\s\S]*?<\/title>|<desc[\s\S]*?<\/desc>|<style[\s\S]*?<\/style>/g, '')
+  .replace(/ style="animation[^"]*"/g, '')
+  .replace(/<svg[^>]*>/, '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="24.37 24.37 207.26 207.26">');
+
+/** The 16 shards: corner points, glass colour and glow, in the order teal, orange, pink, green (four of each). */
+const polygons = [...icon.matchAll(/<polygon (?:class="(g)" )?points="([^"]+)" fill="([^"]+)"/g)];
+export const shards = polygons.slice(0, 16).map(([, , points, fill], i) => ({
+  points: points.split(' ').map((p) => p.split(',').map(Number)), fill, glow: polygons[i + 16][3], piece: Math.floor(i / 4),
+}));
+export const defs = icon.match(/<defs>[\s\S]*?<\/defs>/)[0];
+
+/** First sentence of the page title, as phrases that a line may end after. */
+export function phrases(lang) {
+  const title = JSON.parse(read(`src/i18n/${lang}.json`))['landing.title'].replaceAll('\u2060', '');
+  const first = title.split(/(?<=[.!?。！？])/)[0];
+  // shortcut: Chinese stays in one line, use a phrase segmenter when a design needs it in two.
+  return /[\u3040-\u30ff]/.test(first) ? first.split(/(?<=[を、])/) : first.split(' ');
+}
+
+// Runs in the page: the largest type that fits data-lines="min,max" in the box, with no word alone on a line.
+function setTitle() {
+  const h1 = document.querySelector('h1');
+  const words = JSON.parse(h1.dataset.words);
+  const cjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(words.join(''));
+  const [min, max] = h1.dataset.lines.split(',').map(Number);
+  const splits = (from, n) => (n === 1 ? [[words.slice(from)]]
+    : words.slice(from + 1).flatMap((_, i) => splits(from + 1 + i, n - 1).map((rest) => [words.slice(from, from + 1 + i), ...rest])));
+  const { width, height } = h1.getBoundingClientRect();
+  let best = { size: 0 };
+  for (let n = Math.min(min, words.length); n <= Math.min(max, words.length); n += 1) {
+    for (const lines of splits(0, n)) {
+      if (!cjk && words.length > 1 && lines.some((l) => l.length < 2)) continue;
+      h1.style.fontSize = '100px';
+      h1.innerHTML = lines.map((l) => `<span>${l.join(cjk ? '' : ' ')}</span>`).join('');
+      const wide = Math.max(...[...h1.children].map((s) => s.getBoundingClientRect().width));
+      const size = Math.min(100 * width / wide, 100 * height / [...h1.children].reduce((sum, s) => sum + s.offsetHeight, 0), Number(h1.dataset.max));
+      if (size > best.size) best = { size, html: h1.innerHTML };
+    }
+  }
+  h1.innerHTML = best.html;
+  h1.style.fontSize = `${best.size}px`;
+}
+
+export function page(lang, theme, css, body, { lines, max }) {
+  return `<!doctype html><html lang="${lang}" data-theme="${theme}"><meta charset="utf-8"><style>
+${face('Instrument Serif', '0758a5bd40b322c1', 'normal', 400)}
+${face('Bricolage Grotesque', 'edec2482749ec167', 'normal', '200 800')}
+${read('src/styles/tokens.css')}
+*{box-sizing:border-box}
+body{margin:0;position:relative;width:1200px;height:630px;overflow:hidden;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+h1{position:absolute;margin:0;font:400 100px/.96 var(--font-serif);letter-spacing:-.025em}
+h1 span{display:block;width:max-content;white-space:nowrap}
+:lang(ru) h1{line-height:1.08}
+:lang(ja) h1{line-height:1.24;letter-spacing:-.04em;font-weight:600} /* the regular Mincho is too thin at 300 px */
+.logo{display:block;position:absolute}
+.name{position:absolute;font-size:30px;line-height:1;white-space:nowrap;color:var(--color-text-muted)}
+.name b{font-weight:700;color:var(--color-text);letter-spacing:-.015em}
+${css}</style><body>${body.replace('<h1>', `<h1 data-lines="${lines}" data-max="${max}" data-words='${JSON.stringify(phrases(lang))}'>`)}
+<script>document.fonts.load('10px "Instrument Serif"').then(() => document.fonts.ready).then(() => { (${setTitle})(); document.documentElement.dataset.set = ''; })</script>`;
+}
