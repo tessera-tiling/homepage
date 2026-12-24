@@ -107,7 +107,8 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .still { display: flex; gap: .75rem; align-items: center; width: min(100%, 28rem) }
 .still .monitor { flex: 1; min-width: 0 }
 .motion .still, .story:not(.motion) .stage { display: none }
-.story:not(.motion) { display: block; max-width: 76rem }
+.story:not(.motion) { display: block; padding-inline: clamp(1.2rem, 6vw, 6rem) }
+.story:not(.motion) .chapters { padding: 0 }
 .story:not(.motion) .chapter {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
   gap: 2rem; min-height: 0; padding: 2rem 0; border-top: 1px solid var(--color-hair);
@@ -119,7 +120,7 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .rig.b { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateX(60%) scale(.47) }
 .story.multi .rig.a { transform: translateX(-25.5%) scale(.47) }
 .story.multi .rig.b { opacity: 1; transform: translateX(25.5%) scale(.47) }
-.monitor { background: var(--monitor); border: 1.5px solid var(--ink); border-radius: clamp(10px, 1.6cqw, 22px); padding: 1.4%; container-type: inline-size; box-shadow: 0 40px 60px -40px var(--shadow-ink) }
+.monitor { background: light-dark(var(--monitor), var(--gray-dk-800)); border: 1.5px solid light-dark(var(--ink), var(--gray-dk-500)); border-radius: clamp(10px, 1.6cqw, 22px); padding: 1.4%; container-type: inline-size; box-shadow: 0 40px 60px -40px var(--shadow-ink) }
 .screen { position: relative; aspect-ratio: 16 / 10; border-radius: clamp(4px, .7cqw, 10px); overflow: hidden; background:
   radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--color-tile-3) 10%, var(--paper)) 0%, transparent 55%),
   radial-gradient(90% 80% at 10% 100%, color-mix(in srgb, var(--color-tile-1) 14%, var(--paper)) 0%, transparent 60%),
@@ -128,7 +129,7 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
   repeating-linear-gradient(90deg, transparent 0 calc(6.25% - 1px), var(--white-70) calc(6.25% - 1px) 6.25%),
   repeating-linear-gradient(0deg, transparent 0 calc(10% - 1px), var(--white-70) calc(10% - 1px) 10%) }
 .stand { display: block; width: 30%; margin: 0 auto; overflow: visible }
-.stand path, .stand rect { fill: var(--monitor); stroke: var(--ink); stroke-width: 1.5 }
+.stand path, .stand rect { fill: light-dark(var(--monitor), var(--gray-dk-800)); stroke: light-dark(var(--ink), var(--gray-dk-500)); stroke-width: 1.5 }
 .ground { width: 60%; height: 14px; margin: -6px auto 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 18%, transparent), transparent) }
 
 .panel { position: absolute; left: 0; right: 0; top: 0; height: 4.4%; background: var(--panel-light); display: flex; align-items: center; padding: 0 1.6%; gap: 1.4%; font-size: 1.05cqw; color: var(--ink); transition: background .4s; z-index: 20 }
@@ -191,8 +192,8 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 /* Editorial sections */
 section.plain { max-width: 1500px; margin: 0 auto; padding: clamp(2rem, 5vh, 4rem) clamp(1.2rem, 6vw, 6rem) }
 .big { margin: 0 0 1.5rem; font-size: calc(clamp(2.8rem, 7vw, 7rem) * .84); line-height: 1; letter-spacing: var(--tracking-serif); max-width: 13ch }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); counter-reset: s }
-.steps li { counter-increment: s; padding-top: 1.4rem; border-top: 1.5px solid var(--color-text); display: grid; grid-template-rows: auto auto auto 1fr }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template: repeat(4, auto) / repeat(3, 1fr); gap: 0 clamp(1.5rem, 3vw, 3rem); counter-reset: s }
+.steps li { counter-increment: s; padding-top: 1.4rem; border-top: 1.5px solid var(--color-text); display: grid; grid-row: span 4; grid-template-rows: subgrid }
 .steps li::before { content: counter(s); display: block; font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 200; line-height: 1; letter-spacing: -.05em; margin-bottom: 1.4rem; color: var(--color-tile-1) }
 .steps li:nth-child(2)::before { color: var(--color-tile-2) }
 .steps li:nth-child(3)::before { color: var(--color-tile-4) }
@@ -224,7 +225,7 @@ section.compare { padding-top: 0 }
 /* phones: the stage pins on top, chapter text scrolls under it */
 @media (max-width: 900px) {
   .story { grid-template-columns: minmax(0, 1fr); padding: 0 }
-  .stage { grid-column: 1; grid-row: 1; height: auto; top: var(--header-h, 3.75rem); padding: .8rem 1.2rem .4rem; z-index: 5; background: var(--color-bg) }
+  .stage { grid-column: 1; grid-row: 1; height: auto; top: var(--header-h, 3.75rem); padding: .8rem 1.2rem 1.4rem; z-index: 5; background: var(--color-bg) }
   .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2.5rem; background: linear-gradient(var(--color-bg), transparent); pointer-events: none }
   .story:not(.motion) .chapter { grid-template-columns: minmax(0, 1fr); gap: 1rem }
   .rigs { width: min(100%, 48svh) }
@@ -237,8 +238,8 @@ section.compare { padding-top: 0 }
   .plats li { grid-template-columns: 6rem 1fr; font-size: .92rem }
   .chapter h2 { font-size: calc(clamp(2.2rem, 11vw, 3.4rem) * .84); max-width: none }
   .chapter p { font-size: 1rem }
-  .steps { grid-template-columns: 1fr; gap: 1rem }
-  .steps li { grid-template-columns: 1fr 32%; grid-template-rows: auto auto auto; gap: .3rem 1rem; padding-top: .8rem }
+  .steps { grid-template: none / 1fr; gap: 1rem }
+  .steps li { grid-row: auto; grid-template-columns: 1fr 32%; grid-template-rows: auto auto auto; gap: .3rem 1rem; padding-top: .8rem }
   .steps li::before { font-size: 1.6rem; margin: 0 }
   .steps h3, .steps p { grid-column: 1; margin: 0 }
   .steps .mini { grid-area: 1 / 2 / 4 / 3; align-self: center; margin: 0 }
