@@ -20,7 +20,7 @@ export const limits: Partial<Record<number, string>> = {
 const all = 'GNOME · KDE Plasma · Xfce · macOS · Windows 11';
 export const accessibility = [
   ['keyboard', all],
-  ['contrast', 'GNOME'],
+  ['contrast', 'GNOME · KDE Plasma · Windows 11'],
   ['motion', 'GNOME · Xfce · macOS'],
   ['order', all],
   ['names', 'macOS · Windows 11'],

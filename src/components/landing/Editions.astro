@@ -1,29 +1,31 @@
 ---
 import product from '../../data/product.json';
 import { t, type Locale, type MessageKey } from '../../i18n';
-import { landing, pro } from '../../lib/routes';
+import { pro } from '../../lib/routes';
 
 interface Props { locale: Locale; home?: boolean }
 const { locale, home } = Astro.props;
 const m = (key: MessageKey) => t(locale, key, { price: product.price_usd });
 const benefits = ['landing.feature3.body', 'pro.presets', 'pro.sync', 'pro.profiles', 'pro.sessions', 'pro.mcp'] as const;
 ---
-<section class:list={['editions', { plain: home }]} aria-labelledby="pro">
-  <h2 class:list={[{ big: home }]} id="pro" tabindex="-1">{m('nav.editions')}</h2>
-  <div class="offers">
+<section class:list={['editions', { plain: home }]} aria-labelledby={home && 'pro'}>
+  {home && <h2 class="big" id="pro" tabindex="-1">{m('nav.editions')}</h2>}
+  <div class:list={[{ offers: home }]}>
+    {home && (
+      <div>
+        <h3>{m('landing.free')}</h3>
+        <p>{m('pro.free')}</p>
+        <a href="#features">{m('nav.features')}</a>
+      </div>
+    )}
     <div>
-      <h3>{m('landing.free')}</h3>
-      <p>{m('pro.free')}</p>
-      <a href={home ? '#features' : landing(locale) + '#features'}>{m('nav.features')}</a>
-    </div>
-    <div>
-      <h3>{m('nav.pro')}</h3>
-      <p>{m('pro.intro')}</p>
+      {home && <h3>{m('nav.pro')}</h3>}
+      <p>{m('pro.intro')}{!home && ' '}{!home && <span>{m('pro.free')}</span>}</p>
       <ul>{benefits.map(key => <li>{m(key)}</li>)}</ul>
       <p>{m('landing.pro.key')}</p>
       <p>{m('pro.flatpak')}</p>
-      <strong>{m('pro.price')}</strong>
       <div class="purchase">
+        <strong>{m('pro.price')}</strong>
         <a class={home ? 'btn' : 'pill'} href={product.payment_link ?? '/buy/'}>{m('pro.buy')}</a>
         {home && <a href={pro(locale)}>{m('nav.pro')}</a>}
       </div>
