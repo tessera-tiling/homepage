@@ -26,7 +26,8 @@ export const defs = icon.match(/<defs>[\s\S]*?<\/defs>/)[0];
 export function phrases(lang) {
   const title = JSON.parse(read(`src/i18n/${lang}.json`))['landing.title'].replaceAll('\u2060', '');
   const first = title.split(/(?<=[.!?。！？])/)[0];
-  // shortcut: Chinese stays in one line, use a phrase segmenter when a design needs it in two.
+  // Chinese has no spaces: break between words, never before a particle or punctuation.
+  if (lang.startsWith('zh')) return [...new Intl.Segmenter(lang, { granularity: 'word' }).segment(first)].map((s) => s.segment).join('|').replace(/\|(?=[了的吧。！？，、])/g, '').split('|');
   return /[\u3040-\u30ff]/.test(first) ? first.split(/(?<=[を、])/) : first.split(' ');
 }
 
@@ -43,6 +44,7 @@ function setTitle() {
   for (let n = Math.min(min, words.length); n <= Math.min(max, words.length); n += 1) {
     for (const lines of splits(0, n)) {
       if (!cjk && words.length > 1 && lines.some((l) => l.length < 2)) continue;
+      if (!cjk && lines.slice(0, -1).some((l) => /^\p{Script=Latin}{1,2}$/u.test(l.at(-1)))) continue; // no article or preposition at a line end
       h1.style.fontSize = '100px';
       h1.innerHTML = lines.map((l) => `<span>${l.join(cjk ? '' : ' ')}</span>`).join('');
       const wide = Math.max(...[...h1.children].map((s) => s.getBoundingClientRect().width));
@@ -67,11 +69,12 @@ body{margin:0;position:relative;width:1200px;height:630px;overflow:hidden;backgr
 h1{margin:0;width:100%;font:400 100px/.96 var(--font-serif);letter-spacing:-.025em}
 h1 span{display:block;width:max-content;white-space:nowrap}
 :lang(ru) h1{line-height:1.08}
+:lang(ko) h1,:lang(zh) h1{line-height:1.24;font-weight:600}
 :lang(ja) h1{line-height:1.24;letter-spacing:-.04em;font-weight:600} /* the regular Mincho is too thin at 300 px */
 .logo{display:block;position:absolute}
 .name{display:flex;flex-direction:column;gap:12px;font-size:41px;line-height:1;letter-spacing:-.01em;white-space:nowrap;color:var(--color-text-muted)}
 .name b{font-size:50px;font-weight:700;color:var(--color-text);letter-spacing:-.015em}
 ${css}</style><body>${body}
-<div class="text"><h1 data-lines="${lines}" data-max="${max}" data-words='${JSON.stringify(phrases(lang))}'></h1><div class="name"><b>Tessera</b><span>Linux · macOS · Windows 11</span></div></div>
+<div class="text"><h1 data-lines="${lines}" data-max="${max}" data-words='${JSON.stringify(phrases(lang))}'></h1><div class="name"><b>Tessera Tiling</b><span>Linux · macOS · Windows 11</span></div></div>
 <script>document.fonts.load('10px "Instrument Serif"').then(() => document.fonts.ready).then(() => { (${setTitle})(); document.documentElement.dataset.set = ''; })</script>`;
 }

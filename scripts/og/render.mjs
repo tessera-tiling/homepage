@@ -81,3 +81,9 @@ if (rest.length) {
   all.map((d, i) => text(d.toUpperCase().replaceAll('-', ' '), 22, 80, 23 + i * 670)).join(''),
   all.flatMap((_, i) => rest.map((_, j) => `<rect x="${80 + j * 830}" y="${460 + i * 670}" width="400" height="198" fill="#fff"/><rect x="${480 + j * 830}" y="${460 + i * 670}" width="400" height="198" fill="#17212b"/>`)).join(''));
 }
+// Every still in one picture, the designs of a language side by side.
+const cells = LANGS.flatMap((l) => all.map((d) => [d, l]));
+const COLUMNS = Math.max(all.length, 4);
+const at = (i) => ({ left: 30 + (i % COLUMNS) * 630, top: 50 + Math.floor(i / COLUMNS) * 375 });
+await sheet('all.png', cells.map(([d, l], i) => ({ src: file(d, l), w: 600, ...at(i) })), 30 + COLUMNS * 630, 30 + Math.ceil(cells.length / COLUMNS) * 375,
+  cells.map(([d, l], i) => text(`${l}, ${d.replaceAll('-', ' ')}`, 20, at(i).left, at(i).top - 10)).join(''));
