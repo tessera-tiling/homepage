@@ -4,9 +4,11 @@
 // canonical to its English page per DocsLayout) carries no alternates. Layout routes /<locale>/
 // carry one rel="alternate" per locale plus x-default, all targets built. Other pages with alternates (translated docs)
 // must point only at built routes. Only <head> is read.
+// Shared links: every page names the card of its language, dark under docs/ and light elsewhere, with type, size and a
+// description; the PNG is in the build, 1200x630 and under 600 KB.
 // Language menu: every page lists all locales, `lang` equals `hreflang`, each link targets a built route.
 // Exit: 0 ok, 1 failure. `--self-test` checks the checker on broken fixtures.
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { locales as expectedLocales } from '../src/lib/wiki-links.mjs';
@@ -58,6 +60,27 @@ export function checkHeadPage(page, locales, routes) {
   return errors;
 }
 
+export function checkCardPage(page, dist) {
+  const head = page.html.slice(0, page.html.indexOf('</head>'));
+  const metas = Object.fromEntries(tagAttrs(head, 'meta').map((a) => [a.property ?? a.name, a.content]));
+  const image = metas['og:image'];
+  if (!image) return [`${page.route}: no og:image`];
+  const errors = [];
+  const want = `/og/${/^docs(\/|$)/.test(page.rest ?? '') ? 'docs' : 'home'}-${page.locale ?? 'en'}.png`;
+  const path = pathOf(image);
+  if (path !== want) errors.push(`${page.route}: card ${path}, expected ${want}`);
+  for (const [name, value] of [['og:image:type', 'image/png'], ['og:image:width', '1200'], ['og:image:height', '630'], ['twitter:image', image]]) {
+    if (metas[name] !== value) errors.push(`${page.route}: ${name} is ${metas[name]}, expected ${value}`);
+  }
+  if (!metas['og:image:alt'] || metas['twitter:image:alt'] !== metas['og:image:alt']) errors.push(`${page.route}: the card has no description`);
+  const file = join(dist, path);
+  if (!existsSync(file)) return [...errors, `${page.route}: ${path} is not in the build`];
+  const png = readFileSync(file);
+  if (png.length >= 600_000) errors.push(`${path}: ${png.length} bytes, expected less than 600000`);
+  if (png.toString('latin1', 1, 4) !== 'PNG' || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) errors.push(`${path}: not a PNG of 1200x630`);
+  return errors;
+}
+
 export function checkMenuPage(page, locales, routes) {
   const start = page.html.indexOf('data-language-menu');
   if (start < 0) return [`${page.route}: no language menu`];
@@ -80,7 +103,7 @@ export function checkHead(dist, expected) {
   const errors = [];
   if (locales.join() !== [...expected].sort().join()) errors.push(`built locales ${locales.join(',')} differ from ${[...expected].sort().join(',')}`);
   const routes = new Set(pages.map((p) => p.route));
-  for (const p of pages) errors.push(...checkHeadPage(p, expected, routes), ...checkMenuPage(p, expected, routes));
+  for (const p of pages) errors.push(...checkHeadPage(p, expected, routes), ...checkMenuPage(p, expected, routes), ...checkCardPage(p, dist));
   return Object.assign(errors, { pages: pages.length });
 }
 
@@ -90,14 +113,25 @@ function selfTest() {
   const canon = (p) => `<link rel="canonical" href="https://x.example${p}">`;
   const xdef = (p) => `<link rel="alternate" hreflang="x-default" href="https://x.example/en/${p}">`;
   const menu = () => `<details data-language-menu><ul>${locales.map((l) => `<li><a href="/${l}/" lang="${l}" hreflang="${l}">${l}</a></li>`).join('')}</ul></details>`;
-  const page = (lang, head) => `<!doctype html><html lang="${lang}"><head>${head}</head><body>${menu()}</body></html>`;
+  const png = (width = 1200, size = 24) => {
+    const bytes = Buffer.alloc(size);
+    bytes.write('\x89PNG', 'latin1'); bytes.writeUInt32BE(width, 16); bytes.writeUInt32BE(630, 20);
+    return bytes;
+  };
+  const card = (lang, kind = 'home') => {
+    const url = `https://x.example/og/${kind}-${lang}.png`;
+    return Object.entries({ 'og:image': url, 'og:image:type': 'image/png', 'og:image:width': 1200, 'og:image:height': 630, 'og:image:alt': 'Card', 'twitter:image': url, 'twitter:image:alt': 'Card' })
+      .map(([name, value]) => `<meta property="${name}" content="${value}">`).join('');
+  };
+  const page = (lang, head, kind) => `<!doctype html><html lang="${lang}"><head>${head}${card(lang, kind)}</head><body>${menu()}</body></html>`;
   const translated = (l, p) => page(l, canon(`/${l}/${p}`) + alt('en', p) + alt('pt-BR', p) + xdef(p));
   const good = () => ({
     'index.html': page('en', canon('/en/')),
     'en/index.html': translated('en', ''),
     'pt-BR/index.html': translated('pt-BR', ''),
-    'pt-BR/docs/index.html': page('pt-BR', canon('/en/docs/')),
-    'en/docs/index.html': page('en', canon('/en/docs/') + alt('en', 'docs/') + alt('pt-BR', 'docs/')),
+    'pt-BR/docs/index.html': page('pt-BR', canon('/en/docs/'), 'docs'),
+    'en/docs/index.html': page('en', canon('/en/docs/') + alt('en', 'docs/') + alt('pt-BR', 'docs/'), 'docs'),
+    ...Object.fromEntries(['home', 'docs'].flatMap((kind) => locales.map((l) => [`og/${kind}-${l}.png`, png()]))),
   });
   const build = (files) => {
     const dir = mkdtempSync(join(tmpdir(), 'check-head-'));
@@ -116,13 +150,19 @@ function selfTest() {
   const cases = {
     'missing canonical': (f) => { f['en/index.html'] = f['en/index.html'].replace(canon('/en/'), ''); },
     'wrong html lang': (f) => { f['pt-BR/index.html'] = f['pt-BR/index.html'].replace('lang="pt-BR"', 'lang="en"'); },
-    'alternates on fallback page': (f) => { f['pt-BR/docs/index.html'] = page('pt-BR', canon('/en/docs/') + alt('en', 'docs/')); },
+    'alternates on fallback page': (f) => { f['pt-BR/docs/index.html'] = page('pt-BR', canon('/en/docs/') + alt('en', 'docs/'), 'docs'); },
     'missing locale alternate': (f) => { f['en/index.html'] = f['en/index.html'].replace(alt('pt-BR', ''), ''); },
     'alternate to missing route': (f) => { f['en/index.html'] = f['en/index.html'].replace(alt('pt-BR', ''), alt('pt-BR', 'nope/')); },
     'docs alternate to missing route': (f) => { f['en/docs/index.html'] = f['en/docs/index.html'].replace('/pt-BR/docs/', '/pt-BR/nope/'); },
     'missing x-default': (f) => { f['en/index.html'] = f['en/index.html'].replace(xdef(''), ''); },
-    'fallback canonical to other path': (f) => { f['pt-BR/docs/index.html'] = page('pt-BR', canon('/pt-BR/other/')); },
+    'fallback canonical to other path': (f) => { f['pt-BR/docs/index.html'] = page('pt-BR', canon('/pt-BR/other/'), 'docs'); },
     'built locale set differs': (f) => { f['de/index.html'] = page('de', canon('/de/')); },
+    'card in another language': (f) => { f['en/index.html'] = f['en/index.html'].replaceAll('home-en', 'home-pt-BR'); },
+    'light card on a docs page': (f) => { f['en/docs/index.html'] = f['en/docs/index.html'].replaceAll('docs-en.png', 'home-en.png'); },
+    'card without description': (f) => { f['en/index.html'] = f['en/index.html'].replaceAll('content="Card"', 'content=""'); },
+    'missing card file': (f) => { delete f['og/docs-en.png']; },
+    'card of another size': (f) => { f['og/home-en.png'] = png(1000); },
+    'card of 600 KB': (f) => { f['og/home-en.png'] = png(1200, 600_000); },
     'menu missing a locale': (f) => { f['en/index.html'] = f['en/index.html'].replace(/<li><a href="\/pt-BR\/" [^]*?<\/li>/, ''); },
     'menu lang differs from hreflang': (f) => { f['en/index.html'] = f['en/index.html'].replace('lang="pt-BR"', 'lang="en"'); },
     'menu link to missing route': (f) => { f['en/index.html'] = f['en/index.html'].replace('href="/pt-BR/"', 'href="/pt-BR/nope/"'); },
