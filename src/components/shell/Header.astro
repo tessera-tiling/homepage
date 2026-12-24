@@ -1,7 +1,6 @@
 ---
 import Logo from '../brand/Logo.astro';
 import { t, type Locale } from '../../i18n';
-import { PKG_URL } from '../../lib/links';
 import { landing, type NavLink } from '../../lib/routes';
 import Icon from './Icon.astro';
 import LanguageMenu from './LanguageMenu.astro';
@@ -21,7 +20,7 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
 <header class="site-header" data-site-header>
   <div class="bar">
     <slot name="leading" />
-    <a class="brand" href={landing(locale)}><Logo size="md" /></a>
+    <a class="brand" aria-label="Tessera" href={landing(locale)}><Logo size="md" /></a>
     <button class="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="site-nav" aria-label={nav}>
       <Icon name="menu" size={20} />
     </button>
@@ -29,13 +28,13 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
       {links.map((link) => (
         <a href={link.href} rel={link.external ? 'noopener' : undefined} aria-current={link.current ? 'page' : undefined}>{link.label}{link.external && <Icon name="external" size={13} />}</a>
       ))}
-      <a class="nav-download" href={PKG_URL}>{t(locale, 'landing.download')}</a>
+      <a class="nav-download" href={landing(locale) + '#install'}>{t(locale, 'landing.download')}</a>
     </nav>
     <span class="spacer"></span>
     <slot name="actions" />
     <ThemeToggle locale={locale} />
     <LanguageMenu locale={locale} label={languageLabel} hrefFor={hrefFor} />
-    <a class="download" href={PKG_URL}>{t(locale, 'landing.download')}</a>
+    <a class="download" href={landing(locale) + '#install'}>{t(locale, 'landing.download')}</a>
   </div>
 </header>
 
@@ -73,6 +72,12 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
     if (source !== 'nav' && nav.hasAttribute('data-open')) setNav(false);
     if (source !== 'language' && languages.open) languages.open = false;
   });
+  document.addEventListener('focusin', event => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (target !== button && !nav.contains(target)) setNav(false);
+    if (!languages.contains(target)) languages.open = false;
+  });
   narrow.addEventListener('change', () => setNav(false));
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
@@ -91,13 +96,13 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
 </script>
 
 <style>
-  /* Editorial glass bar: paper at 78% over a blur, one hairline below. */
+
   .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
     border-bottom: 1px solid var(--color-hair);
-    background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+    background: var(--color-bg);
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
     backdrop-filter: saturate(1.4) blur(14px);
   }
@@ -182,5 +187,19 @@ const { locale, links, nav, languageLabel, hrefFor } = Astro.props;
     :global(.js) .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 45; order: 0; width: auto; margin: 0; padding: .5rem clamp(1rem, 3vw, 2rem) 1rem; background: var(--color-bg); border-bottom: 1px solid var(--color-hair); }
     :global(.js) .nav[data-open] { display: flex; }
     :global(.js) .nav-toggle { display: inline-grid; }
+  }
+  .brand { min-height: 2.75rem; min-width: 2.75rem; justify-content: center }
+  :global(html:not(.js)) .site-header { position: static }
+  :global(html:not(.js)) .bar :global(button) { display: none }
+  @media (max-width: 1240px) {
+    .nav { max-height: 70dvh; overflow-y: auto }
+    .nav a { min-height: 2.75rem; white-space: normal; overflow-wrap: anywhere }
+  }
+  @media (max-width: 800px) {
+    .bar { padding-inline: .5rem; gap: clamp(.125rem, 1vw, .5rem) }
+    .brand :global(.wordmark) { display: none }
+    .bar :global(.language-menu summary) { padding: 0 }
+    .bar :global(.language-menu .current) { display: none }
+    :global(html:not(.js)) .nav { flex-direction: row; flex-wrap: wrap; gap: 0 }
   }
 </style>

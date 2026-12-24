@@ -236,6 +236,9 @@ function setMenu(open: boolean, restoreFocus = false) {
   body.classList.toggle('menu-open', open);
   syncSidebarVisibility();
   if (main) main.inert = open && narrow.matches;
+  for (const outside of document.querySelectorAll<HTMLElement>('.site-header, .site-footer, .skip-link')) {
+    outside.inert = open && narrow.matches;
+  }
   if (open) {
     document.dispatchEvent(new CustomEvent('tessera:menu-open', { detail: { source: 'sidebar' } }));
     sidebar.querySelector<HTMLElement>('a[aria-current], a')?.focus();
@@ -253,7 +256,15 @@ document.addEventListener('tessera:menu-open', (event) => {
   if (source !== 'sidebar' && body.classList.contains('menu-open')) setMenu(false);
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false, true);
+  if (!sidebar || !body.classList.contains('menu-open')) return;
+  if (event.key === 'Escape') setMenu(false, true);
+  if (event.key !== 'Tab') return;
+  const controls = [...sidebar.querySelectorAll<HTMLElement>('button, a[href]')].filter(el => el.getClientRects().length);
+  const first = controls[0], last = controls.at(-1);
+  if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+    event.preventDefault();
+    (event.shiftKey ? last : first)?.focus();
+  }
 });
 // Keep the drawer reachable by keyboard only while it is open on narrow screens.
 new MutationObserver(syncSidebarVisibility).observe(body, { attributes: true, attributeFilter: ['class'] });

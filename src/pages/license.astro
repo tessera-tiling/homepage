@@ -6,21 +6,16 @@ import release from '../data/release.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/shell/Header.astro';
 import Footer from '../components/shell/Footer.astro';
-import { ISSUES_URL, REPO_URL } from '../lib/links';
-import { doc, landing, pro, type NavLink } from '../lib/routes';
+import { REPO_URL } from '../lib/links';
+import { landing, navigation } from '../lib/routes';
 
 // Locale-neutral on purpose: the app's "View license" button opens /license/ with no locale prefix.
-const links: NavLink[] = [
-  { href: doc('en', 'Home'), label: 'Documentation' }, { href: doc('en', 'install'), label: 'Installation' },
-  { href: doc('en', 'configuration'), label: 'Configuration' }, { href: doc('en', 'layouts'), label: 'Layouts' },
-  { href: pro('en'), label: 'Tessera Pro' },
-  { href: ISSUES_URL, label: 'Support', external: true },
-];
+const links = navigation('en');
 // The published version, never a branch: branches come and go.
 const source = `${REPO_URL}/blob/${release.version || 'HEAD'}`;
 ---
 <BaseLayout locale="en" title="Tessera — License" description="Tessera is free to use. Its core is under the GNU GPL, the source of its Pro features is under the Elastic License 2.0, and the official programs are under the Tessera EULA." skip="Skip to content">
-  <Header locale="en" links={links} nav="Main navigation" languageLabel="Language" hrefFor={landing} />
+  <Header locale="en" links={links} nav="Main navigation" languageLabel="Homepage languages" hrefFor={landing} />
   <main id="content" tabindex="-1">
     <h1>License</h1>
     <p>Each part of Tessera has its own license:</p>
@@ -30,9 +25,11 @@ const source = `${REPO_URL}/blob/${release.version || 'HEAD'}`;
       <li>The source of the Pro features, in the folder <code>crates/tessera-pro/</code>, is public under the <a href="https://www.elastic.co/licensing/elastic-license">Elastic License 2.0</a>. This is not an open source license.</li>
       <li>The official programs are under the agreement below.</li>
     </ul>
+    <p><a href="#agreement">Read the agreement</a></p>
+    <h2 id="agreement" tabindex="-1">End user license agreement</h2>
     <pre class="eula">{text}</pre>
   </main>
-  <Footer locale="en" links={links} nav="Main navigation" />
+  <Footer homeLanguages locale="en" links={links} nav="Main navigation" />
 </BaseLayout>
 
 <style>

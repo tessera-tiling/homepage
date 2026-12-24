@@ -7,7 +7,7 @@ import Footer from '../components/shell/Footer.astro';
 import Icon from '../components/shell/Icon.astro';
 import { t, type Locale, type MessageKey } from '../i18n';
 import { ISSUES_URL, REPO_URL } from '../lib/links';
-import { doc, pro, type NavLink } from '../lib/routes';
+import { doc, navigation } from '../lib/routes';
 import { sidebarGroups, wikiRepoUrl } from '../lib/docs-ui';
 import type { PageInfo } from '../lib/wiki-pages';
 
@@ -50,14 +50,8 @@ const description = lead && lead.length > 160 ? `${lead.slice(0, 157).replace(/\
 const canonical = new URL(fallback ? doc('en', info.id) : href(info.id), Astro.site);
 // A fallback page is not a translation: no hreflang of its own, its canonical is the English page.
 const alternates = fallback ? [] : available.map((l) => ({ hreflang: l, href: new URL(doc(l, info.id), Astro.site).href }));
-const navLinks: NavLink[] = [
-  { href: href('Home'), label: m('nav.docs'), current: info.id === 'Home' },
-  // Short header labels (as on the home and Pro pages); the sidebar carries the full page titles.
-  ...([['install', 'nav.install'], ['configuration', 'nav.config']] as const).flatMap(([id, key]) =>
-    pages.some((item) => item.id === id) ? [{ href: href(id), label: m(key), current: info.id === id }] : []),
-  { href: pro(locale), label: m('nav.pro') },
-  { href: ISSUES_URL, label: m('docs.supportLabel'), external: true },
-];
+const navLinks = navigation(locale);
+if (info.id === 'Home') navLinks.find(link => link.href === href('Home'))!.current = true;
 ---
 <BaseLayout
   locale={locale}
@@ -84,10 +78,10 @@ const navLinks: NavLink[] = [
       {available.includes('en') && <link rel="alternate" hreflang="x-default" href={new URL(doc('en', info.id), Astro.site).href} />}
     </Fragment>
   )}
-  <Header locale={locale} links={navLinks} nav={m('nav.docs')} languageLabel={m('nav.language')} hrefFor={switchTo}>
+  <Header locale={locale} links={navLinks} nav={m('nav.main')} languageLabel={m('nav.language')} hrefFor={switchTo}>
     <button slot="leading" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="docs-sidebar" data-menu-button>
       <Icon name="sidebar" size={20} />
-      <span class="sr-only">{m('docs.menu')}</span>
+      <span class="sr-only">{m('nav.contents')}</span>
     </button>
     <Fragment slot="actions">
       <button class="search-btn" type="button" data-search-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">
@@ -191,7 +185,7 @@ const navLinks: NavLink[] = [
     </aside>
   </div>
 
-  <Footer locale={locale} links={navLinks} nav={m('nav.docs')} />
+  <Footer hrefFor={switchTo} locale={locale} links={navLinks} nav={m('nav.main')} />
 
   <dialog class="search-dialog" aria-label={m('docs.search')} data-search-dialog>
     <form method="dialog" class="search-box" role="search">

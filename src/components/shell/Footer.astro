@@ -1,14 +1,21 @@
 ---
 import Logo from '../brand/Logo.astro';
 import { languageNames, locales, t, type Locale, type MessageKey } from '../../i18n';
-import { landing, LICENSE_PATH, type NavLink } from '../../lib/routes';
+import { doc, landing, pro, LICENSE_PATH, type NavLink } from '../../lib/routes';
 import { REPO_URL } from '../../lib/links';
 import Icon from './Icon.astro';
 
 
-interface Props { locale: Locale; links: NavLink[]; nav: string; tagline?: string }
+interface Props { locale: Locale; links: NavLink[]; nav: string; tagline?: string; hrefFor?: (lang: Locale) => string; homeLanguages?: boolean }
 const m = (key: string) => t(locale, key as MessageKey);
-const { locale, links, nav } = Astro.props;
+const { locale, links, nav, hrefFor = landing, homeLanguages } = Astro.props;
+const destinations: NavLink[] = [
+  ...links,
+  { href: doc(locale, 'install'), label: m('nav.install') },
+  { href: doc(locale, 'configuration'), label: m('nav.config') },
+  { href: doc(locale, 'layouts'), label: m('nav.layouts') },
+  { href: pro(locale), label: m('nav.pro') },
+];
 const tagline = Astro.props.tagline ?? t(locale, 'landing.footer');
 ---
 <footer class="site-footer">
@@ -16,7 +23,7 @@ const tagline = Astro.props.tagline ?? t(locale, 'landing.footer');
     <a class="brand" href={landing(locale)}><Logo size="md" /></a>
     <p class="sign">{tagline}</p>
     <nav aria-label={nav}>
-      {links.map((link) => (
+      {destinations.map((link) => (
         <a href={link.href} rel={link.external ? 'noopener' : undefined}>{link.label}{link.external && <Icon name="external" size={13} />}</a>
       ))}
     </nav>
@@ -27,8 +34,9 @@ const tagline = Astro.props.tagline ?? t(locale, 'landing.footer');
       <a href={`${REPO_URL}/blob/main/SECURITY.md`} rel="noopener">{m('footer.security')}</a>
       <a href="mailto:contact@tesseratiling.app">{m('footer.contact')}: contact@tesseratiling.app</a>
     </nav>
-    <nav aria-label={m('footer.languages')}>
-      {locales.map((l) => <a href={landing(l)} lang={l} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{languageNames[l]}</a>)}
+    <nav aria-label={homeLanguages ? m('nav.homeLanguages') : m('footer.languages')}>
+      {homeLanguages && <span>{m('nav.homeLanguages')}</span>}
+      {locales.map((l) => <a href={hrefFor(l)} lang={l} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{languageNames[l]}</a>)}
     </nav>
   </div>
 </footer>

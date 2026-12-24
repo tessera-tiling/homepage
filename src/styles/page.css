@@ -12,3 +12,6 @@ main li + li { margin-top: .35rem; }
 main a.pill { color: var(--color-on-button); }
 main a.pill:hover { background: var(--color-brand); color: var(--color-on-brand); }
 @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+html { scroll-padding-top: calc(var(--header-h, 3.75rem) + 1rem) }
+main { overflow-wrap: anywhere }
+main a:not(.pill) { display: inline-block; min-height: 1.5rem }
