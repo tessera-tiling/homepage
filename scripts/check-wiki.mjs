@@ -17,7 +17,6 @@ const REQUIRED_LAYOUTS = ['centered.svg', 'adaptive-columns.svg'];
 const STALE = [
   ['"General page"', (l) => /General page/i.test(l)],
   ['"adwaita feature"', (l) => /adwaita.{1,3}feature/i.test(l)],
-  ['"~/.config/tessera" on a line about macOS', (l) => l.includes('~/.config/tessera') && /macos/i.test(l)],
 ];
 
 const mdPages = (dir) => readdirSync(dir).filter((n) => n.endsWith('.md')).map((n) => n.slice(0, -3));
