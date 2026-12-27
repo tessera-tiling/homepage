@@ -68,7 +68,9 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0,1fr); padding: 2rem 1.2rem }
   .hero h1 { font-size: clamp(2.3rem, 10vw, 4rem) }
-  .hero .example { grid-area: 5 / 1; margin: 2rem auto 0; width: min(100%,30rem) }
+  .hero .example { grid-area: 5 / 1; display: flex; flex-direction: column; margin: 1rem auto 0; width: min(100%, 38svh, 28rem) }
+  .hero-intro { order: -1; margin: 0 0 .75rem; font-size: .94rem }
+  html:not(.js) .hero-intro { order: 0; margin: .75rem 0 0 }
   .lede { margin: 1rem 0; font-size: 1rem; line-height: 1.5 }
   .cta { gap: .25rem 1rem }
 }
