@@ -3,7 +3,7 @@ import { doc } from '../../lib/routes';
 import { layoutCount } from './inventory';
 import { t, type Locale, type MessageKey } from '../../i18n';
 import Monitor from './Monitor.astro';
-import { CYCLE, PLATFORMS } from './story-layouts';
+import { CYCLE, LAYOUTS, PLATFORMS } from './story-layouts';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -55,7 +55,7 @@ const copy = {
   <div class="chapters">
     <section class="chapter" data-ch="problem" aria-labelledby="c1"><div class="inner">
       <h2 id="c1">{m('problem.before.title')}</h2>
-      <p>{copy.cap.problem}</p>
+      <p>{m('landing.story.before')}</p>
       </div>
       <div class="still" aria-hidden="true"><Monitor layout="pile" focus={-1} /></div>
     </section>
@@ -63,20 +63,30 @@ const copy = {
     <section class="chapter" data-ch="tiling" aria-labelledby="c2"><div class="inner">
       <h2 id="c2">{m('problem.after.title')}</h2>
       <p>{m('problem.after.body')}</p>
+      <p>{m('landing.story.after')}</p>
       </div>
       <div class="still" aria-hidden="true"><Monitor /></div>
     </section>
 
     <section class="chapter long" id="layouts" tabindex="-1" data-ch="layouts" aria-labelledby="c3"><div class="inner">
       <h2 id="c3"><a href={doc(locale, 'layouts')}>{m('nav.layouts')}</a></h2>
+      <p>{m('landing.feature1.body', { n: layoutCount })}</p>
       <p>{m('landing.story.layouts')}</p>
-      <ul class="cycle">{CYCLE.map(k => <li>{layoutName(k)}</li>)}</ul>
+      <ul class="cycle">{CYCLE.map(k => <li>
+        <svg viewBox="0 0 36 26" width="36" height="26" aria-hidden="true">
+          {LAYOUTS[k](5).map(([x, y, w, h]) => (
+            <rect x={36*x + .75} y={26*y + .75} width={36*w - 1.5} height={26*h - 1.5} rx="1" />
+          ))}
+        </svg>
+        {layoutName(k)}
+      </li>)}</ul>
       </div>
       <div class="still" aria-hidden="true"><Monitor layout="wide" /></div>
     </section>
 
     <section class="chapter long" data-ch="shortcuts" aria-labelledby="c4"><div class="inner">
       <h2 id="c4">{m('landing.feature2.title')}</h2>
+      <p>{m('landing.feature2.body')}</p>
       <p>{m('landing.story.focus')}</p>
       <b data-system>Linux</b>
       <ul class="keys">
@@ -94,6 +104,7 @@ const copy = {
 
     <section class="chapter" data-ch="rules" aria-labelledby="c5"><div class="inner">
       <h2 id="c5">{m('landing.feature7.title')}</h2>
+      <p>{m('landing.feature7.body')}</p>
       <p>{m('landing.story.float')}</p>
       </div>
       <div class="still" aria-hidden="true"><Monitor count={4} dialog /></div>
@@ -101,6 +112,7 @@ const copy = {
 
     <section class="chapter" data-ch="multi" aria-labelledby="c6"><div class="inner">
       <h2 id="c6">{m('landing.story.multi.title')}</h2>
+      <p>{m('landing.feature4.body')}</p>
       <p>{m('landing.story.multi.body')}</p>
       </div>
       <div class="still" aria-hidden="true"><Monitor /><Monitor layout="column" count={3} /></div>
@@ -109,6 +121,7 @@ const copy = {
     <section class="chapter long" data-ch="platforms" aria-labelledby="c7"><div class="inner">
       <h2 id="c7">{m('landing.story.platforms.title')}</h2>
       <p>{m('landing.story.platforms.body')}</p>
+      <p>{m('how.step3.body')}</p>
       <ul class="plats">{PLATFORMS.map((p, i) => (
         <li><b>{plats[i]}</b><span>{m(`landing.desktop.${p}`)}</span></li>
       ))}</ul>
@@ -118,6 +131,7 @@ const copy = {
 
     <section class="chapter" data-ch="pro" aria-labelledby="c8"><div class="inner">
       <h2 id="c8">{m('landing.feature3.title')}</h2>
+      <p>{m('landing.story.custom')}</p>
       <p><a href="#pro">{m('nav.pro')}</a></p>
       </div>
       <div class="still" aria-hidden="true"><Monitor layout="spiral" focus={1} /></div>
@@ -201,7 +215,7 @@ const copy = {
     platforms: () => go({ layout: 'grid', n: 4, dialog: false, multi: false, focus: 0 }),
     pro: () => go({ ...solo, layout: 'spiral', n: 5, focus: 1 }, copy.cap.pro, copy.cap.hud),
   };
-  // Long chapters scrub through steps as they scroll; `step` remembers the last one shown.
+  // Long chapters scrub through steps as they scroll; `step` tracks scroll independently of manual selection.
   const step: Record<string, number> = {};
   const keys = $$('.keys li');
   const system = desktopSystem(navigator) ?? 'Linux';
@@ -231,10 +245,43 @@ const copy = {
       go({ platform: PLATFORMS[i] }, fill(copy.cap.platforms, { name: copy.plats[i] }));
     },
   };
-  const steps: Record<string, number> = { layouts: CYCLE.length, shortcuts: keys.length, platforms: PLATFORMS.length };
+  const controls: Record<string, HTMLElement[]> = { layouts: cycle, shortcuts: keys, platforms: plats };
+  function select(chapter: string, index: number) {
+    controls[chapter].forEach((row, i) => {
+      row.querySelector('button')!.setAttribute('aria-pressed', String(i === index));
+    });
+    SCRUB[chapter](index);
+  }
+
+  // Enhance the static lists only when the interactive monitor is available.
+  for (const [chapter, rows] of Object.entries(controls)) {
+    rows.forEach((row, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      button.append(...row.childNodes);
+      row.append(button);
+      button.addEventListener('click', () => {
+        if (active?.dataset.ch !== chapter) {
+          active = row.closest<HTMLElement>('.chapter')!;
+          CH[chapter]?.();
+        }
+        select(chapter, index);
+      });
+    });
+  }
 
   const chapters = $$('.chapter');
   const rigs = story.querySelector<HTMLElement>('.rigs')!;
+  // Reveal incoming copy before the monitor switches to its chapter.
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('on');
+      observer.unobserve(entry.target);
+    }
+  });
+  chapters.forEach(ch => reveal.observe(ch));
   let active: HTMLElement | undefined;
   function tick() {
     const line = innerHeight * .55;
@@ -243,14 +290,13 @@ const copy = {
       if (active?.dataset.ch === 'shortcuts') $$('.keys kbd.on').forEach(cap => cap.classList.remove('on'));
       active = hit;
       for (const k in step) delete step[k];
-      // A chapter, once reached, stays revealed: faded text would fail contrast.
-      if (hit) { hit.classList.add('on'); CH[hit.dataset.ch!]?.(); }
+      if (hit) CH[hit.dataset.ch!]?.();
     }
     const k = hit?.dataset.ch;
     if (hit && k && SCRUB[k]) {
       const r = hit.getBoundingClientRect();
-      const i = Math.min(steps[k] - 1, Math.floor(((line - r.top) / r.height) * steps[k]));
-      if (step[k] !== i) { step[k] = i; SCRUB[k](i); }
+      const i = Math.min(controls[k].length - 1, Math.floor(((line - r.top) / r.height) * controls[k].length));
+      if (step[k] !== i) { step[k] = i; select(k, i); }
     }
     if (reduce.matches) return;
     // The stage eases in from the hero as the story arrives.

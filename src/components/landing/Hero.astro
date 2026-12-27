@@ -1,4 +1,5 @@
 ---
+import InstallCommand from './InstallCommand.astro';
 import Monitor from './Monitor.astro';
 import iconSvg from '../../assets/app/icons/app.tesseratiling.Tessera.svg?raw';
 import animated from '../../assets/app/icons/tessera-animated.svg?url';
@@ -40,6 +41,7 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
   </h1>
   <Monitor sample />
   <p class="lede">{m('landing.intro')}</p>
+  <InstallCommand locale={locale} />
   <div class="cta">
     <a class="btn" href="#install" data-packages={JSON.stringify(packages)}>{m('landing.download')}</a>
     <a class="editions-link" href="#pro">{m('nav.editions')} <span aria-hidden="true">↓</span></a>

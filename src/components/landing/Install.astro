@@ -1,5 +1,6 @@
 ---
 import { t, type Locale, type MessageKey } from '../../i18n';
+import InstallCommand from './InstallCommand.astro';
 import { PKG_URL } from '../../lib/links';
 import { doc } from '../../lib/routes';
 
@@ -16,23 +17,41 @@ const systems = [
 ---
 <section class="plain" aria-labelledby="install">
   <h2 class="big" id="install" tabindex="-1">{m('install.title')}</h2>
-  <h3>Linux</h3>
-  <p>{m('landing.session')} {m('install.rpm')} {m('install.flatpak')}</p>
-  {systems.map(([name, profile, key, command], i) => (
-    <div class="system">
-      <h3><a href={doc(locale, 'profile-' + profile)}>{name}</a></h3>
-      <div>{m(key)} {command && <code>{command}</code>}
-      </div>
-      <a href={doc(locale, 'install') + '#' + (i < 3 ? 'linux' : profile)}>{m('nav.install')} · {i < 3 ? 'Linux' : name}</a>
-    </div>
-  ))}
-  <p><a class="btn" href={PKG_URL}>{m('install.packages')} ↗</a></p>
-  <a href={doc(locale, 'Support')}>{m('install.support')}</a>
+  <InstallCommand locale={locale} />
+  <div class="actions">
+    <a class="btn" href={PKG_URL}>{m('install.packages')} ↗</a>
+    <a href={doc(locale, 'Support')}>{m('install.support')}</a>
+  </div>
+  {['linux', 'macos', 'windows'].map(os => {
+    const rows = systems.filter(([, profile]) => os === 'linux' ? !['macos', 'windows'].includes(profile) : profile === os);
+    const title = os === 'linux' ? 'Linux' : rows[0][0];
+    return (
+      <details>
+        <summary>{title}</summary>
+        {os === 'linux' && <p>{m('landing.session')}</p>}
+        {rows.map(([name, profile, key, command]) => (
+          <div class="system">
+            <a href={doc(locale, 'profile-' + profile)}>{name}</a>
+            <div>{m(key)} {command && <code>{command}</code>}</div>
+          </div>
+        ))}
+        {os === 'linux' && <p>{m('install.rpm')} {m('install.flatpak')}</p>}
+        <a href={doc(locale, 'install') + '#' + os}>{m('nav.install')} · {title} →</a>
+      </details>
+    );
+  })}
 </section>
 
 <style>
-  .system { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--color-hair) }
-  h3 { margin: 0; font-size: 1.4rem }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-bottom: 2rem }
+  details { border-top: 1px solid var(--color-hair) }
+  details[open] { padding-bottom: 1.5rem }
+  summary { display: flex; align-items: center; justify-content: space-between; font-size: 1.4rem; cursor: pointer; padding-block: 1rem }
+  summary::-webkit-details-marker { display: none }
+  summary::after { content: "+" }
+  details[open] summary::after { content: "−" }
+  summary:hover { text-decoration: underline }
+  .system { display: grid; grid-template-columns: 10rem 1fr; gap: .5rem; margin-bottom: 1rem }
   code { display: block; font: .92rem/1.6 var(--font-mono) }
-  @media (max-width: 48rem) { .system { grid-template-columns: 1fr; gap: .4rem } }
+  @media (max-width: 48rem) { .system { grid-template-columns: 1fr } }
 </style>

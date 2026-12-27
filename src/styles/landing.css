@@ -45,6 +45,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 .hero h1 .l2 { display: block; font-style: italic; color: var(--color-text-muted); letter-spacing: var(--tracking-serif) }
 .hero h1 .w { display: inline-block; max-width: 100%; overflow-wrap: anywhere }
 /* Longer titles are smaller, so that the download stays in the first screen. */
+.hero:lang(pt) { --title: .72 }
 .hero:lang(de), .hero:lang(fr), .hero:lang(ja), .hero:lang(ko), .hero:lang(ru) { --title: .66; --sample: 80% }
 /* The title keeps its full width. The example stands in the space that its second sentence and the text leave free. */
 .hero-intro, .hero h1, .hero .lede { grid-column: 1 }
@@ -86,11 +87,11 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .story { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); max-width: 1500px; margin: 0 auto; padding: 0 clamp(1.2rem, 4vw, 3rem) }
 .chapters { grid-column: 1; grid-row: 1; counter-reset: ch }
 .stage { overflow: clip; min-width: 0; grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; display: grid; place-items: center; align-content: center; padding: 5rem 0 2rem }
-.chapter { --c: var(--color-tile-1); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 2rem 4rem 0 }
+.chapter { --c: var(--color-tile-1); min-height: 68vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 2rem 4rem 0 }
 .chapter:nth-child(4n+2) { --c: var(--color-tile-2) }
 .chapter:nth-child(4n+3) { --c: var(--color-tile-3) }
 .chapter:nth-child(4n+4) { --c: var(--color-tile-4) }
-.live .chapter.long { min-height: 240vh; justify-content: flex-start }
+.live .chapter.long { min-height: 160vh; justify-content: flex-start }
 .live .chapter.long .inner { position: sticky; top: 26vh }
 .chapter h2 { margin: 0 0 1.3rem; font-size: calc(clamp(2.6rem, 5.2vw, 5.4rem) * .84); line-height: 1; letter-spacing: var(--tracking-serif); max-width: 13ch; hyphens: manual }
 .chapter p { max-width: 36ch; color: var(--color-text-muted); margin: 0 0 .9rem; font-size: 1.1rem; line-height: 1.6; text-wrap: pretty }
@@ -98,21 +99,39 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .chapter .inner { position: relative }
 .chapter .inner::before { counter-increment: ch; content: counter(ch, decimal-leading-zero) " / 08"; display: flex; margin-bottom: 1.1rem; padding-left: 1.05rem; font: 400 .8rem/1 var(--font-mono); letter-spacing: .06em; color: var(--color-text-muted) }
 .chapter .inner::after { content: ""; position: absolute; left: 0; top: .1rem; width: .6rem; height: .6rem; border-radius: 2px; background: var(--c) }
-.live .chapter .inner { opacity: 0; transform: translateY(1.2rem); transition: opacity .6s, transform .8s var(--ease) }
+.live .chapter .inner { opacity: 0; transform: translateY(1.2rem); transition: opacity .32s, transform .45s var(--ease) }
 .live .chapter .inner::after { transform: scale(.4); opacity: 0; transition: transform .5s .15s, opacity .5s .15s }
 .live .chapter.on .inner, .live .chapter.on .inner::after { opacity: 1; transform: none }
 
-.cycle { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .5rem; max-width: 30rem }
-.cycle li { font-size: .92rem; padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--color-hair); color: var(--color-text-muted); transition: background .3s, color .3s, border-color .3s }
-.cycle li.on { background: var(--color-button); border-color: var(--color-button); color: var(--color-on-button) }
+.chapter :where(li button) { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; width: 100%; min-height: 44px; text-align: start; cursor: pointer }
+.chapter li button:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px }
+#layouts:focus { outline: none }
+.chapter h2 a { color: inherit; text-decoration: none }
+.chapter h2 a:hover { text-decoration: underline; text-decoration-thickness: .05em }
+.chapter h2 a::after { content: "↗"; display: inline-block; margin-left: .3em; vertical-align: top; font: 400 .46em/1.3 var(--font-sans); color: var(--color-text-muted) }
+.cycle { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; max-width: 30rem }
+.cycle li { display: grid }
+.cycle button, .story:not(.live) .cycle li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .65rem; font-size: .9rem; line-height: 1.25; overflow-wrap: anywhere; padding: .65rem; border-radius: .65rem; border: 1px solid var(--color-hair); background: var(--color-surface); color: var(--color-text); transition: background .2s, color .2s, border-color .2s }
+.cycle svg { fill: currentColor; color: var(--color-text-muted) }
+.cycle rect:not(:first-child) { opacity: .48 }
+@media (hover: hover) {
+  .cycle button:hover { border-color: var(--color-text-muted) }
+  :is(.keys,.plats) button:hover { background: var(--color-surface) }
+}
+.cycle li.on button { background: var(--color-button); border-color: var(--color-button); color: var(--color-on-button) }
+.cycle li.on svg { color: inherit }
+@media (max-width: 500px) {
+  .cycle button { padding: .5rem; gap: .45rem; font-size: .83rem }
+  .cycle svg { width: 28px }
+}
 .plats { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .15rem; max-width: 30rem }
-.plats li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .65rem 0; border-top: 1px solid var(--color-hair); color: var(--color-text-muted); transition: color .3s }
+.plats button, .story:not(.live) .plats li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .65rem 0; border-top: 1px solid var(--color-hair); color: var(--color-text-muted); transition: color .3s }
 .plats li b { font-weight: 600 }
-.plats li.on { color: var(--color-text) }
+.plats li.on button { color: var(--color-text) }
 .plats li.on b { box-shadow: inset 0 -.35em 0 color-mix(in srgb, var(--color-tile-1) 16%, var(--color-surface)) }
 .keys { display: grid; gap: .9rem; list-style: none; margin: .65rem 0 0; padding: 0 }
-.keys li { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: center; line-height: 1.35 }
-.keys li > :first-child { display: flex; gap: .2rem }
+.keys button, .story:not(.live) .keys li { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: center; line-height: 1.35 }
+.keys button > :first-child, .story:not(.live) .keys li > :first-child { display: flex; gap: .2rem }
 .keys kbd { flex: 0 1 auto; font-family: var(--font-sans); font-size: .9rem; font-weight: 600; min-width: 1.8rem; text-align: center; padding: .36rem; border-radius: 6px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-hair); box-shadow: 0 3px 0 var(--color-hair); transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-base), color var(--dur-base) }
 .keys kbd.on { transform: translateY(3px); box-shadow: none; background: var(--color-button); color: var(--color-on-button) }
 
@@ -248,12 +267,12 @@ section.compare { padding-top: 0 }
   .rigs { width: min(100%, 48svh) }
   .caption { margin-top: .5rem; font-size: .85rem }
   .chapters { grid-column: 1; grid-row: 2; padding: 0 1.2rem }
-  .chapter { min-height: 85svh; padding: 2.4rem 0 4rem; justify-content: flex-start }
+  .chapter { min-height: 54svh; padding: 2.4rem 0 1.6rem; justify-content: flex-start }
   .chapter .inner::before { margin-bottom: .8rem }
-  .live .chapter.long { min-height: 200svh }
-  .live .chapter.long .inner { top: 52svh }
+  .live .chapter.long { min-height: 140svh }
+  .live .chapter.long .inner { top: 44svh }
   .keys { font-size: .9rem; gap: .65rem }
-  .plats li { grid-template-columns: 6rem 1fr; font-size: .92rem }
+  .plats button, .story:not(.live) .plats li { grid-template-columns: 6rem 1fr; font-size: .92rem }
   .chapter h2 { font-size: calc(clamp(2.2rem, 11vw, 3.4rem) * .84); max-width: none }
   .chapter p { font-size: 1rem }
   .steps { grid-template: none / 1fr; gap: 1rem }
@@ -264,8 +283,8 @@ section.compare { padding-top: 0 }
   .mini.grid b { display: none }
   .note { margin-top: 1.5rem }
   section.plain { padding-block: 2rem }
-  .live .chapter:focus-within { scroll-margin-top: 48svh }
-  .live .chapter a { scroll-margin-top: 48svh }
+  .live .chapter:focus-within { scroll-margin-top: 32svh }
+  .live .chapter a { scroll-margin-top: 32svh }
 }
 @media (max-width: 420px) {
   .hero .cta .btn { flex: 1 1 100%; justify-content: center }
