@@ -73,6 +73,9 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
   .cta { gap: .25rem 1rem }
 }
 
+.story-divider { max-width: 1440px; margin: 0 auto; padding: clamp(.75rem, 2vh, 1.75rem) clamp(1rem, 3vw, 2rem); color: var(--color-border-control) }
+.story-divider svg { display: block; width: 100%; height: clamp(1.5rem, 3vw, 2.5rem) }
+
 /* story: sticky stage beside scrolling chapters */
 .story { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); max-width: 1440px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem) }
 .chapters { grid-column: 1; grid-row: 1; counter-reset: ch }
@@ -80,7 +83,6 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .chapter { --c: var(--color-tile-1); min-height: min(68vh, 42rem); display: flex; flex-direction: column; justify-content: center; padding: 4rem 2rem 4rem 0 }
 @media (min-width: 901px) {
   .story { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6% }
-  .story::before { content: ""; position: absolute; inset: 0 clamp(1rem,3vw,2rem) auto; border-top: 1px solid var(--color-hair) }
   .stage { height: min(100vh, 41rem); top: max(0px, 50vh - 20.5rem); padding-block: 3rem 5rem }
   .chapter:first-child { min-height: min(60vh, 34rem); padding-block: 3rem }
 }

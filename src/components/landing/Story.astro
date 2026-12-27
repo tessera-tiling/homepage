@@ -35,6 +35,12 @@ const copy = {
   },
 };
 ---
+<div class="story-divider" aria-hidden="true">
+  <svg viewBox="0 0 1000 40" preserveAspectRatio="none">
+    <path fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"
+      d="M0 20 C60 20 90 6 160 6 S290 32 360 32 S480 9 550 9 S740 34 810 34 S940 20 1000 20" />
+  </svg>
+</div>
 <div class="story" id="story" tabindex="-1" data-story={JSON.stringify(copy)}>
   <div class="stage" aria-hidden="true">
     <div class="rigs">
@@ -142,6 +148,21 @@ const copy = {
 <script>
   import { desktopSystem } from '../../lib/download.mjs';
   import { boxes, CYCLE, PLATFORMS } from './story-layouts';
+
+  // Vary the crests once per visit. Horizontal tangents keep the joins smooth.
+  const wave = ['M0 20'];
+  const segments = 6 + Math.floor(Math.random() * 3);
+  let x = 0, y = 20;
+  for (let i = 1; i <= segments; i++) {
+    const last = i === segments;
+    const nextX = last ? 1000 : (i + Math.random() * .4 - .2) * 1000 / segments;
+    const nextY = last ? 20 : 20 + (i % 2 ? -1 : 1) * (7 + Math.random() * 10);
+    const mid = (x + nextX) / 2;
+    wave.push(`C${mid} ${y} ${mid} ${nextY} ${nextX} ${nextY}`);
+    x = nextX;
+    y = nextY;
+  }
+  document.querySelector('.story-divider path')?.setAttribute('d', wave.join(' '));
 
   const story = document.querySelector<HTMLElement>('[data-story]')!;
   const copy = JSON.parse(story.dataset.story!);
