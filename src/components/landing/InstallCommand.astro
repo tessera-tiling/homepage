@@ -10,7 +10,7 @@ const { locale } = Astro.props;
   </div>
   <div class="line">
     <span aria-hidden="true">$</span>
-    <code>curl -fsSL https://<wbr />tesseratiling.app/install | sh</code>
+    <code>curl -fsSL https://<wbr />pkg.tesseratiling.app/install | sh</code>
     <button type="button" hidden aria-live="polite" data-done={t(locale, 'docs.copied')} data-manual={t(locale, 'prompt.manual')}>
       <span>{t(locale, 'docs.copy')}</span>
       <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -44,17 +44,27 @@ const { locale } = Astro.props;
   :global(.hero) button:hover { background: var(--color-surface-2) }
   button svg, button svg > path, button.copied g { display: none }
   button.copied svg > path { display: block }
-  @container (max-width: 29rem) {
+  @container (max-width: 35rem) {
     :global(.hero) .line { font-size: .78rem; gap: .4rem }
     :global(.hero) button { width: 44px; padding: 0 }
     :global(.hero) button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
     :global(.hero) button svg { display: block; margin: auto }
     :global(.hero) .line > span { display: none }
   }
+  @container (min-width: 28rem) and (max-width: 35rem) {
+    :global(.hero) .line { padding-inline: .55rem; gap: .25rem; font-size: .75rem }
+  }
 </style>
 <script>
+import { desktopSystem } from '../../lib/download.mjs';
+
+const windows = desktopSystem(navigator) === 'Windows';
 document.querySelectorAll<HTMLButtonElement>('.quick-install button').forEach(button => {
   const command = button.parentElement!.querySelector('code')!;
+  if (windows) {
+    command.textContent = 'irm https://pkg.tesseratiling.app/install.ps1 | iex';
+    button.closest('.quick-install')!.querySelector('.bar')!.textContent = 'Windows 11 · PowerShell';
+  }
   const status = button.querySelector('span')!;
   const label = status.textContent;
   button.hidden = false;

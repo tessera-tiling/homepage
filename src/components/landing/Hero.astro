@@ -38,8 +38,10 @@ const packages = Object.fromEntries(channels.flatMap(channel => {
   <p class="lede">{m('landing.intro')}</p>
   <div class="cta">
     <a class="btn" href="#install" data-packages={JSON.stringify(packages)}>{m('landing.download')}</a>
-    <a class="systems" href="#install">{m('landing.systems')}</a>
-    <a class="editions-link" href="#pro">{m('nav.editions')}</a>
+    <div class="secondary">
+      <a class="systems" href="#install">{m('landing.systems')}</a>
+      <a class="editions-link" href="#pro">{m('nav.editions')}</a>
+    </div>
   </div>
   <div class="example">
     <Monitor sample />

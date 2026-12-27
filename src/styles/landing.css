@@ -32,7 +32,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 /* hero */
 .hero {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); align-content: center;
-  overflow: clip; column-gap: 6%; padding: clamp(2rem, 4.5vh, 3.5rem) clamp(1.2rem, 6vw, 6rem) 1.5rem;
+  overflow: clip; column-gap: 6%; padding: clamp(2rem, 4.5vh, 3.5rem) clamp(1.2rem, 6vw, 6rem) clamp(3rem, 5.5vh, 4.5rem);
   max-width: 1500px; margin: auto;
 }
 .hero h1, .hero .lede, .hero .cta { grid-column: 1 }
@@ -58,6 +58,7 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 .sample .win:not(.term) .ln:not(.a,.b,.c) { background: color-mix(in srgb, var(--color-text) 22%, transparent) }
 .lede { max-width: 47ch; font-size: clamp(1rem,1.25vw,1.16rem); color: var(--color-text-muted); margin: 1.4rem 0 1.7rem; text-wrap: pretty }
 .cta { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; align-items: center }
+.hero .secondary { display: flex; flex-wrap: wrap; column-gap: 1.1rem }
 .hero .cta a:not(.btn) { color: var(--color-text-muted); font-size: .94rem; text-decoration: none }
 .hero .cta a:not(.btn):hover { text-decoration: underline }
 main { overflow-wrap: anywhere }
@@ -78,7 +79,7 @@ main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-hei
 .chapter { --c: var(--color-tile-1); min-height: 68vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 2rem 4rem 0 }
 @media (min-width: 901px) {
   .story { padding-inline: clamp(1.2rem, 6vw, 6rem) }
-  .stage { height: min(100vh, 38rem); top: max(0px, 50vh - 19rem); padding-block: 3rem 2rem }
+  .stage { height: min(100vh, 41rem); top: max(0px, 50vh - 20.5rem); padding-block: 3rem 5rem }
   .chapter:first-child { min-height: min(52vh, 26rem); padding-block: 3rem }
 }
 .chapter:nth-child(4n+2) { --c: var(--color-tile-2) }
