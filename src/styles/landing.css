@@ -31,56 +31,44 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: var(--weight-serif); t
 
 /* hero */
 .hero {
-  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-content: center;
-  overflow: clip; column-gap: 5%; padding: clamp(2rem, 7vh, 5rem) clamp(1.2rem, 6vw, 6rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .94fr); align-content: center;
+  overflow: clip; column-gap: 6%; padding: clamp(3rem, 9vh, 7rem) clamp(1.2rem, 6vw, 6rem);
   max-width: 1500px; margin: auto;
 }
-.hero-intro { display: flex; align-items: center; gap: 1rem; margin: 0 0 clamp(1rem, 2vw, 1.6rem) -.4% }
-.hero-intro button { font: inherit; font-size: .9rem; min-height: 32px; padding: .35rem .9rem; border: 1px solid var(--color-border-control); border-radius: 999px; color: var(--color-text); background: var(--color-surface); cursor: pointer }
-.hero-intro button[aria-disabled] { cursor: default; color: var(--color-text-muted) }
-.hero-mark { flex: none; width: clamp(60px, 6vw, 92px); aspect-ratio: 1; display: block }
-.hero-mark svg, .hero-mark img { width: 100%; height: 100%; display: block; overflow: visible }
-.hero-mark polygon { transform-box: fill-box; transform-origin: 50% 50% }
-.hero h1 { margin: 0; font-size: calc(clamp(3.3rem, 10.4vw, 10.5rem) * var(--title, .84)); line-height: .92; letter-spacing: -.025em }
+.hero h1, .hero .lede, .hero .cta { grid-column: 1 }
+.hero h1 { margin: 0; font-size: clamp(3rem, 5.1vw, 5.5rem); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance }
 .hero h1 .l2 { display: block; font-style: italic; color: var(--color-text-muted); letter-spacing: var(--tracking-serif) }
 .hero h1 .w { display: inline-block; max-width: 100%; overflow-wrap: anywhere }
-/* Longer titles are smaller, so that the download stays in the first screen. */
-.hero:lang(pt) { --title: .72 }
-.hero:lang(de), .hero:lang(fr), .hero:lang(ja), .hero:lang(ko), .hero:lang(ru) { --title: .66; --sample: 80% }
-/* The title keeps its full width. The example stands in the space that its second sentence and the text leave free. */
-.hero-intro, .hero h1, .hero .lede { grid-column: 1 }
-.hero h1 { grid-column: 1 / -1; grid-row: 2 }
-.hero h1 .l2 { max-width: 59% }
-.hero .sample { grid-column: 2; grid-row: 2 / 4; align-self: end; justify-self: end; width: var(--sample, 100%); margin-bottom: 1.4rem }
+.hero:is(:lang(ja),:lang(zh),:lang(ko)) h1 { font-size: clamp(2rem,3.6vw,4rem); line-height: 1.2 }
+.hero .example { grid-column: 2; grid-row: 1 / 5; align-self: center; min-width: 0 }
+.hero .sample { width: 100% }
+.hero-intro { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .85rem }
+.hero-intro button { width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: var(--color-text-muted); cursor: pointer }
+.hero-intro button:hover { background: var(--color-surface-2); color: var(--color-text) }
+.hero-intro button svg { display: block; margin: auto }
+.hero-intro button[aria-disabled] { cursor: default }
+.hero-mark { flex: none; width: 36px; aspect-ratio: 1 }
+.hero-mark svg, .hero-mark img { width: 100%; height: 100%; display: block; overflow: visible }
+.hero-mark polygon { transform-box: fill-box; transform-origin: 50% 50% }
+.hero .hero-intro a { gap: .5rem; font-weight: 600 }
 .sample.monitor { background: var(--color-surface); border-color: var(--color-hair) }
 .sample .screen { background: var(--color-surface-2) }
 .sample .panel { background: var(--color-surface); color: var(--color-text-muted) }
 .sample .win:not(.term) { background: var(--color-surface); border-color: var(--color-hair) }
 .sample .win:not(.term) .ln:not(.a,.b,.c) { background: color-mix(in srgb, var(--color-text) 22%, transparent) }
-.lede { max-width: 45ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--color-text-muted); margin: 1.4rem 0; text-wrap: pretty }
-.cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center }
-.hero .cta .systems { display: block; padding-block: .7rem; font-size: .94rem }
-.systems span { white-space: nowrap }
+.lede { max-width: 47ch; font-size: clamp(1rem,1.25vw,1.16rem); color: var(--color-text-muted); margin: 1.4rem 0 1.7rem; text-wrap: pretty }
+.cta { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; align-items: center }
+.hero .cta a:not(.btn) { color: var(--color-text-muted); font-size: .94rem; text-decoration: none }
+.hero .cta a:not(.btn):hover { text-decoration: underline }
 main { overflow-wrap: anywhere }
 main a:not(.btn) { color: var(--color-link); text-decoration: underline; text-underline-offset: .18em }
 main a:not(.btn,.compare a) { display: inline-flex; align-items: center; min-height: 2.75rem }
-@media (min-width: 801px) {
-  .hero:is(:lang(ja), :lang(zh)) { --title: .57 }
-  .hero:is(:lang(ja), :lang(zh)) h1 { grid-column: 1; line-height: 1.1 }
-  .hero:is(:lang(ja), :lang(zh)) h1 .l2 { max-width: none }
-}
-
-@media (max-width: 800px) {
-  .hero { grid-template-columns: minmax(0,1fr); padding-block: 1rem }
-  .hero-intro { margin-bottom: .65rem }
-  .hero-intro button { min-height: 44px }
-  .hero-mark { width: clamp(38px, 12vw, 60px) }
-  .hero h1 { grid-row: auto; font-size: clamp(2rem, 9vw, 4rem); line-height: 1.01 }
-  .hero h1 .l2 { max-width: none }
-  .hero .sample { grid-area: auto; justify-self: start; margin-bottom: 0; width: min(80%, 17rem); margin-top: .9rem }
-  .cta { gap: .55rem 1rem }
-  .hero .cta .systems { padding-block: .35rem; font-size: clamp(.85rem, 3.8vw, .94rem) }
-  .lede { margin: .85rem 0; font-size: 1rem; line-height: 1.45 }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0,1fr); padding-block: 2rem }
+  .hero h1 { font-size: clamp(2.3rem, 10vw, 4rem) }
+  .hero .example { grid-area: 5 / 1; margin: 2rem auto 0; width: min(100%,30rem) }
+  .lede { margin: 1rem 0; font-size: 1rem; line-height: 1.5 }
+  .cta { gap: .25rem 1rem }
 }
 
 /* story: sticky stage beside scrolling chapters */
