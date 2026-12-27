@@ -39,7 +39,7 @@ const copy = {
   <div class="stage" aria-hidden="true">
     <div class="rigs">
       <div class="rig a">
-        <Monitor screen="a" />
+        <Monitor screen="a" layout="pile" focus={-1} />
         <svg class="stand" viewBox="0 0 300 70"><path d="M120 0 L112 56 L188 56 L180 0" /><rect x="40" y="56" width="220" height="10" rx="5" /></svg>
         <div class="ground"></div>
       </div>
@@ -49,7 +49,7 @@ const copy = {
         <div class="ground"></div>
       </div>
     </div>
-    <p class="caption" data-caption>{copy.cap.tiling}</p>
+    <p class="caption" data-caption>{copy.cap.problem}</p>
   </div>
 
   <div class="chapters">
@@ -155,7 +155,7 @@ const copy = {
   const caption = story.querySelector<HTMLElement>('[data-caption]')!;
 
   type State = { layout: string; n: number; focus: number; dialog: boolean; multi: boolean; platform: string };
-  let S: State = { layout: 'tall', n: 5, focus: 0, dialog: false, multi: false, platform: 'plain' };
+  let S: State = { layout: "pile", n: 5, focus: -1, dialog: false, multi: false, platform: 'plain' };
 
   // FLIP: set each final box once, then animate only transform and opacity from the old box.
   function place(m: { screen: HTMLElement; wins: HTMLElement[] }, layout: string, n: number, platform: string) {
@@ -301,8 +301,8 @@ const copy = {
     if (reduce.matches) return;
     // The stage eases in from the hero as the story arrives.
     const p = Math.min(1, Math.max(0, (innerHeight - story.getBoundingClientRect().top) / (innerHeight * .85)));
-    rigs.style.transform = `translateY(${60 * (1 - p)}px) scale(${.86 + .14 * p})`;
-    rigs.style.opacity = String(.2 + .8 * p);
+    rigs.style.transform = `translateY(${24 * (1 - p)}px)`;
+    rigs.style.opacity = String(.75 + .25 * p);
   }
   let queued = false;
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
