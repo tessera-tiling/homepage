@@ -27,7 +27,7 @@ const { locale } = Astro.props;
   .bar { background: var(--color-surface-2); border-bottom: 1px solid var(--color-hair); color: var(--color-text-muted); font-size: .84rem; font-weight: 600 }
   .tiles { width: 1rem; height: 1rem; border-radius: .22rem; background: conic-gradient(var(--color-tile-2) 25%,var(--color-tile-3) 0 50%,var(--color-tile-4) 0 75%,var(--color-tile-1) 0) }
   .line { font: .92rem/1.6 var(--font-mono); padding-right: .6rem }
-  .line span { color: var(--color-brand); font-weight: 700 }
+  .line > span { color: var(--color-brand); font-weight: 700 }
   code { user-select: all; overflow-wrap: anywhere; font: inherit }
   button { margin-left: auto; cursor: pointer; border: 0; background: var(--color-button); color: var(--color-on-button); font: 600 .88rem var(--font-sans); padding: .5rem .9rem; border-radius: .6rem; min-height: 44px }
   button:hover { background: var(--color-brand); color: var(--color-on-brand) }
