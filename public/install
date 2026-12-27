@@ -1,0 +1,10 @@
+#!/bin/sh
+# Compatibility entry point for the original installation URL.
+set -eu
+run_installer() {
+    file=$(mktemp)
+    trap 'rm -f "$file"' EXIT
+    curl --proto '=https' -fsSL https://pkg.tesseratiling.app/install -o "$file"
+    sh "$file" "$@"
+}
+run_installer "$@"

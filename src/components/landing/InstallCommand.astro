@@ -1,0 +1,85 @@
+---
+import { t, type Locale } from '../../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<div class="quick-install">
+  <div class="bar">
+    <span class="tiles" aria-hidden="true"></span>
+    Linux · macOS
+  </div>
+  <div class="line">
+    <span aria-hidden="true">$</span>
+    <code>curl -fsSL https://<wbr />pkg.tesseratiling.app/install | sh</code>
+    <button type="button" hidden aria-live="polite" data-done={t(locale, 'docs.copied')} data-manual={t(locale, 'prompt.manual')}>
+      <span>{t(locale, 'docs.copy')}</span>
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <g><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></g>
+        <path d="m4 12 5 5L20 6"/>
+      </svg>
+    </button>
+  </div>
+</div>
+<style>
+  .quick-install { grid-column: 1 / -1; width: min(100%, 40rem); margin: 1rem 0 1.25rem; border: 1px solid var(--color-hair); border-radius: .9rem; background: var(--color-surface); overflow: hidden }
+
+  .bar, .line { display: flex; align-items: center; gap: .7rem; padding: .55rem 1rem }
+  .bar { background: var(--color-surface-2); border-bottom: 1px solid var(--color-hair); color: var(--color-text-muted); font-size: .84rem; font-weight: 600 }
+  .tiles { width: 1rem; height: 1rem; border-radius: .22rem; background: conic-gradient(var(--color-tile-2) 25%,var(--color-tile-3) 0 50%,var(--color-tile-4) 0 75%,var(--color-tile-1) 0) }
+  .line { font: .92rem/1.6 var(--font-mono); padding-right: .6rem }
+  .line span { color: var(--color-brand); font-weight: 700 }
+  code { user-select: all; overflow-wrap: anywhere; font: inherit }
+  button { margin-left: auto; cursor: pointer; border: 0; background: var(--color-button); color: var(--color-on-button); font: 600 .88rem var(--font-sans); padding: .5rem .9rem; border-radius: .6rem; min-height: 44px }
+  button:hover { background: var(--color-brand); color: var(--color-on-brand) }
+  @media(max-width: 40rem) {
+    .quick-install { position: relative }
+    .bar { min-height: 3.25rem }
+    button { position: absolute; top: .25rem; right: .35rem; max-width: 54%; font-size: .8rem }
+    .line { align-items: baseline; font-size: .78rem; padding: .75rem; gap: .4rem }
+  }
+  :global(.hero) .quick-install { grid-column: 1; margin: 1.2rem 0 0; container-type: inline-size }
+  :global(.hero) .bar { display: none }
+  :global(.hero) .line { padding: .4rem .55rem .4rem .9rem; align-items: center; font-size: .84rem }
+  :global(.hero) button { position: static; flex-shrink: 0; background: transparent; color: var(--color-brand) }
+  :global(.hero) button:hover { background: var(--color-surface-2) }
+  button svg, button svg > path, button.copied g { display: none }
+  button.copied svg > path { display: block }
+  @container (max-width: 35rem) {
+    :global(.hero) .line { font-size: .78rem; gap: .4rem }
+    :global(.hero) button { width: 44px; padding: 0 }
+    :global(.hero) button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    :global(.hero) button svg { display: block; margin: auto }
+    :global(.hero) .line > span { display: none }
+  }
+  @container (min-width: 28rem) and (max-width: 35rem) {
+    :global(.hero) .line { padding-inline: .55rem; gap: .25rem; font-size: .75rem }
+  }
+</style>
+<script>
+import { desktopSystem } from '../../lib/download.mjs';
+
+const windows = desktopSystem(navigator) === 'Windows';
+document.querySelectorAll<HTMLButtonElement>('.quick-install button').forEach(button => {
+  const command = button.parentElement!.querySelector('code')!;
+  if (windows) {
+    command.textContent = 'irm https://pkg.tesseratiling.app/install.ps1 | iex';
+    button.closest('.quick-install')!.querySelector('.bar')!.textContent = 'Windows 11 · PowerShell';
+  }
+  const status = button.querySelector('span')!;
+  const label = status.textContent;
+  button.hidden = false;
+  let reset: number;
+  button.addEventListener('click', async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(command.textContent!);
+      status.textContent = button.dataset.done!;
+      button.classList.add('copied');
+    } catch {
+      getSelection()?.selectAllChildren(command);
+      status.textContent = button.dataset.manual!;
+    }
+    reset = window.setTimeout(() => { button.classList.remove('copied'); status.textContent = label; }, 2400);
+  });
+});
+</script>
